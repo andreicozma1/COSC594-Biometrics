@@ -1,0 +1,38 @@
+{
+  "bot": {
+    "ordinary-off": {
+      "metrics": "14b579d6fce55d9d1ea79be8366b56eec046e98aaff4196189659148f95fe6d1",
+      "per_query": "c72563d2b638918567bd71b141af439fa1f0f356b6ea383923c3820a50a2b75e"
+    },
+    "ordinary-on": {
+      "metrics": "2fce4f827519dd8ce2b62d0122203d3d324aca88f8599ae718f82a590fa0ddcc",
+      "per_query": "c5fc3eb5831e47bed37e268e7b67a756ad8efc00b5e0ad7814849084f3a03974"
+    },
+    "camera-off": {
+      "metrics": "1fe57903c9ff8d05116b1d70ec783220e615c0be4f356151c2747c6f785bab9a",
+      "per_query": "804f468a19f9f392627f89fad1b0e3336fd9a122d26ffc0c1d6502794d2c8e11"
+    },
+    "camera-on": {
+      "metrics": "d1cfef86c9799bd6bf19a3a295934324222b1193244519ac62d957d9649acd73",
+      "per_query": "aab64eee35b7041b91c70bbb15633173b22e93ed2e8353f3b6b505f71328a6fa"
+    }
+  },
+  "osnet": {
+    "ordinary-off": {
+      "metrics": "ace91c140ed484d9f9fb47197021132d20f7e89cb2a893dbf0d5faa11a455c85",
+      "per_query": "a832be341249df993ecdfda9f3167ad3c008a8a2af8c4bc495e40bc96af2e4f1"
+    },
+    "ordinary-on": {
+      "metrics": "fa2546dd73f56e2c089a2c21282c31e2ba1219b10e9caf07917ffeb2f8551f55",
+      "per_query": "b0f2c8c8fdd9055667137d10ab6fa6240ac7c9f949735ef7e9b5437c262087a3"
+    },
+    "camera-off": {
+      "metrics": "176a102ca7a78fb0c591ba79a036fde9a260f97b12cb8796e8feec8e9b601d07",
+      "per_query": "8fad2c9d66e2754b3c6188f24af31c63db7f69ea0513a94c02f41743777a44f2"
+    },
+    "camera-on": {
+      "metrics": "af7ec32d8f47f8868b0a36d620f40d3b5ddfe0b9a104b7eb61429297d801b8d8",
+      "per_query": "6a81be19f814634e8cbd2c6bac681b9168e58a4ff8c4b385bbc73bfa8b5ffd8c"
+    }
+  }
+}

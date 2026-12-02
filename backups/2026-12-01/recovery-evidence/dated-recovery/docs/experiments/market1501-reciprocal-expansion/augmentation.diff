@@ -1,0 +1,47 @@
+--- src/reid_baseline/ca_jaccard.py
++++ augmentation-kernel.py
+@@ -51,6 +51,8 @@
+     gallery_gallery: np.ndarray,
+     cameras: np.ndarray,
+     settings: RerankingSettings,
++    *,
++    augment_reciprocal_sets: bool,
+ ) -> NDArray[np.float32]:
+     """Return CA-Jaccard query-gallery distances for independently selected components.
+ 
+@@ -88,8 +90,9 @@
+             raise ValueError("Re-ranking normalization is undefined or nonfinite.") from error
+     original = original.T
+     global_rank = None
+-    if camera.neighbors is NeighborMode.GLOBAL or camera.expansion is NeighborMode.GLOBAL:
+-        width = max(settings.k1 + 1 if camera.neighbors is NeighborMode.GLOBAL else 0,
++    needs_global_reciprocal = camera.neighbors is NeighborMode.GLOBAL or augment_reciprocal_sets
++    if needs_global_reciprocal or camera.expansion is NeighborMode.GLOBAL:
++        width = max(settings.k1 + 1 if needs_global_reciprocal else 0,
+                     settings.k2 if camera.expansion is NeighborMode.GLOBAL else 0)
+         global_rank = _global_rank(original, width)
+     intra_rank = inter_rank = None
+@@ -110,13 +113,16 @@
+                                        _reciprocal(inter_rank, index, camera.k1_inter))
+             case NeighborMode.GLOBAL:
+                 assert global_rank is not None
+-                reciprocal = _reciprocal(global_rank, index, settings.k1)
+-                expanded = [reciprocal]
+-                for candidate in reciprocal:
+-                    half = _reciprocal(global_rank, candidate, int(np.around(settings.k1 / 2.0)))
+-                    if len(np.intersect1d(half, reciprocal)) > 2 / 3 * len(half):
+-                        expanded.append(half)
+-                neighbors = np.unique(np.concatenate(expanded))
++                neighbors = _reciprocal(global_rank, index, settings.k1)
++        if augment_reciprocal_sets:
++            assert global_rank is not None
++            reciprocal = neighbors
++            expanded = [reciprocal]
++            for candidate in reciprocal:
++                half = _reciprocal(global_rank, candidate, int(np.around(settings.k1 / 2.0)))
++                if len(np.intersect1d(half, reciprocal)) > 2 / 3 * len(half):
++                    expanded.append(half)
++            neighbors = np.unique(np.concatenate(expanded))
+         weight = np.exp(-original[index, neighbors])
+         encoding[index, neighbors] = weight / np.sum(weight)
+     input_rows = original[:query_count].copy()

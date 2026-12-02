@@ -1,0 +1,3143 @@
+{
+  "bootstrap": {
+    "method": "BCa",
+    "settings": {
+      "resamples": 10000,
+      "confidence_level": 0.95,
+      "seed": 0
+    },
+    "resampling_unit": "identity",
+    "paired": true,
+    "score_weighting": "query"
+  },
+  "score_units": "fractions",
+  "ap_change_tolerance": 1e-12,
+  "population": {
+    "dataset": "Market-1501",
+    "queries": 3368,
+    "identities": 750,
+    "gallery": 15913,
+    "skipped_queries": 0,
+    "ordered_gallery_sha256": "a124d5172b79f1d8750d3777158c072f8c8008ae98d7dcc4e3b64c4fc1a7260e"
+  },
+  "scope": {
+    "intervals": "Approximate and pointwise; conditional on fixed gallery, checkpoint, settings and graph.",
+    "multiple_comparison_adjustment": null,
+    "hybrid": "Post-hoc exploratory diagnostic.",
+    "checkpoint_comparisons": "Different training recipes, architecture and/or distance; descriptive performance contrasts."
+  },
+  "software": {
+    "python": "3.12.12",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "analysis_implementation": {
+    "base_code_revision": "e58edf20904cc690c232c4be26f60e0521a57b73",
+    "analysis_module_sha256": "6a2e57b6e03a3299838d79b8c9d1ae5eb4616f176d38846d54ae5dc30ab2d6e6"
+  },
+  "hybrid_protocol": {
+    "model": "osnet_x1_0",
+    "distance": "squared_euclidean",
+    "checkpoint_sha256": "2809d3227f7d078f6045f7feb874a34d0684f0e0057b264b99adccf7d4519154",
+    "embeddings_sha256": "42d8c22a9c3daf894822d99a356824b7296234eb828afbb08d1aa92ea5e94b07",
+    "base_code_revision": "e58edf20904cc690c232c4be26f60e0521a57b73",
+    "base_ca_jaccard_sha256": "eac45c38e897c46bb873a991c1ff08a7fcf1412b78e7442c38ed818c0765b428",
+    "settings": {
+      "method": "ca_jaccard",
+      "k1": 20,
+      "k2": 6,
+      "lambda_value": 0.3,
+      "camera_aware": {
+        "neighbors": "camera_aware",
+        "expansion": "global",
+        "k1_intra": 5,
+        "k1_inter": 20,
+        "k2_intra": 2,
+        "k2_inter": 4
+      }
+    },
+    "intervention": "For camera-aware reciprocal union C, append each candidate global half-k1 reciprocal set H when |H intersect C| > (2/3)|H|. Test against original C; one pass, then deduplicate and recompute the same normalized exponential weights.",
+    "intervention_diff": "hybrid/reciprocal-expansion.diff"
+  },
+  "sources": {
+    "bot-direct": {
+      "directory": "docs/experiments/market1501-bot-direct/bot",
+      "metrics_sha256": "730053837172e077f42f4679a147a6120da0147dc53253a45071e4b4a4862245",
+      "per_query_sha256": "9baa147472ee19160c809ff983b4c1f608e9053ceb93225385e1d34f43698a40"
+    },
+    "bot-k-reciprocal": {
+      "directory": "docs/experiments/market1501-bot-k-reciprocal",
+      "metrics_sha256": "b2992a0f84c4a62a734b335b03bbb64595ffd6b0fff182e39f078fcb2a5da938",
+      "per_query_sha256": "e8873d908bd5e5a31f06e25f6166bb12f1d29223f58427d189711257c93efeba"
+    },
+    "bot-neighborhoods": {
+      "directory": "docs/experiments/market1501-bot-ca-jaccard/neighborhoods",
+      "metrics_sha256": "ad129fc6b5736ccc7327e36f1ed3ce1e3bafa6822407c85da6681725d0cc3d38",
+      "per_query_sha256": "bbe6a1f2e0f738f2dd5d4c7845bebeaa8923f5f57dc15d44987855f7434ffa93"
+    },
+    "bot-expansion": {
+      "directory": "docs/experiments/market1501-bot-ca-jaccard/expansion",
+      "metrics_sha256": "2fce4f827519dd8ce2b62d0122203d3d324aca88f8599ae718f82a590fa0ddcc",
+      "per_query_sha256": "c5fc3eb5831e47bed37e268e7b67a756ad8efc00b5e0ad7814849084f3a03974"
+    },
+    "bot-full": {
+      "directory": "docs/experiments/market1501-bot-ca-jaccard/both",
+      "metrics_sha256": "1fe57903c9ff8d05116b1d70ec783220e615c0be4f356151c2747c6f785bab9a",
+      "per_query_sha256": "804f468a19f9f392627f89fad1b0e3336fd9a122d26ffc0c1d6502794d2c8e11"
+    },
+    "osnet-direct": {
+      "directory": "docs/experiments/market1501-bot-direct/osnet-market-reference",
+      "metrics_sha256": "f324b8d543a3bbd6e58c5a0fc501126f2ed974ba679597192f036bb9ddc4e01c",
+      "per_query_sha256": "ad1d3057e5e316bc9aef48e8577aaa42ad50ec8ab8f1888a5a67e51230675ef1"
+    },
+    "osnet-k-reciprocal": {
+      "directory": "docs/experiments/market1501-osnet-k-reciprocal",
+      "metrics_sha256": "d59f8dd469e6334e1dd979074eb7238c292d537524d3a7f0543fd27dbbf7dd89",
+      "per_query_sha256": "50db50f5997aa7a620ce649e21aa67204c421a6ba87cc50b19f1f17cc50ab5e9"
+    },
+    "osnet-neighborhoods": {
+      "directory": "docs/experiments/market1501-osnet-ca-jaccard/neighborhoods",
+      "metrics_sha256": "9536bd04af5fca1f1fe1db96328b7ad97be24f557983d5f88b6e00f60584797a",
+      "per_query_sha256": "4b1319687fee5f8d83ecfd3d0322a0ca6db16e692d3afbab6d96f89ab35e64d5"
+    },
+    "osnet-expansion": {
+      "directory": "docs/experiments/market1501-osnet-ca-jaccard/expansion",
+      "metrics_sha256": "fa2546dd73f56e2c089a2c21282c31e2ba1219b10e9caf07917ffeb2f8551f55",
+      "per_query_sha256": "b0f2c8c8fdd9055667137d10ab6fa6240ac7c9f949735ef7e9b5437c262087a3"
+    },
+    "osnet-full": {
+      "directory": "docs/experiments/market1501-osnet-ca-jaccard/both",
+      "metrics_sha256": "176a102ca7a78fb0c591ba79a036fde9a260f97b12cb8796e8feec8e9b601d07",
+      "per_query_sha256": "8fad2c9d66e2754b3c6188f24af31c63db7f69ea0513a94c02f41743777a44f2"
+    },
+    "osnet-hybrid": {
+      "directory": "docs/experiments/market1501-paired-comparisons/hybrid",
+      "metrics_sha256": "2723fa77a87567cb6960a3e52799d819b7bcb9dfd831cd4c967b341c84f20192",
+      "per_query_sha256": "b9f0aadc1a5838cc191b417fe33a8211badf73c5e2702fcd0288c103747da2f1"
+    },
+    "msmt-plain": {
+      "directory": "docs/experiments/market1501-osnet-transfer/msmt17-osnet",
+      "metrics_sha256": "34de79c66f24f17451e0ae1e209cf79b3700c797cd9129847bb42696fd1e523d",
+      "per_query_sha256": "7645daf574d84f13406fe59f550ee2f9edb77581b068e4e19960598991f0b952"
+    },
+    "msmt-ain": {
+      "directory": "docs/experiments/market1501-osnet-transfer/msmt17-osnet-ain",
+      "metrics_sha256": "3e244922d99092352c48db0881ee88d7fe9f0470ebd15e85b29dfd43bddf7417",
+      "per_query_sha256": "c4b036ac2baa59d62707edd8faf1d6fcc052c520b823732bac67f0d4b4f0a239"
+    },
+    "multi-plain": {
+      "directory": "docs/experiments/market1501-osnet-transfer/multi-source-osnet",
+      "metrics_sha256": "ff64c30915e9ac870f20eba145145086811d8f3961811b193cad050ea48466cf",
+      "per_query_sha256": "5e0611470fe96a2c720886b3a7d1c8a217d602330b1e862a90484249ae2e4ae5"
+    },
+    "multi-ain": {
+      "directory": "docs/experiments/market1501-osnet-transfer/multi-source-osnet-ain",
+      "metrics_sha256": "d53b83ec62bdeb5796571bf2cfec99d1f2e95e70e4abf1bcc79367670b88b2db",
+      "per_query_sha256": "99590c86964ea41d354fbf7f1672abd149d08d3d1fe50ae1c29c4c77a7798005"
+    }
+  },
+  "comparisons": [
+    {
+      "name": "bot-k-reciprocal-vs-direct",
+      "reference": "bot-direct",
+      "candidate": "bot-k-reciprocal",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.8594719002816958,
+            "lower": 0.8464581490970995,
+            "upper": 0.8710241652175663,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9416160757697186,
+            "lower": 0.9306753393756574,
+            "upper": 0.9507823176819532,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0821441754880225,
+            "lower": 0.07565931899227435,
+            "upper": 0.08902747394370743,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9462589073634204,
+            "lower": 0.9351346009092265,
+            "upper": 0.9554367201426025,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9542755344418052,
+            "lower": 0.9435951885265842,
+            "upper": 0.9626476677545335,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.008016627078384799,
+            "lower": 0.002098853279471101,
+            "upper": 0.013955728318498466,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9658551068883611,
+            "lower": 0.9570283595710447,
+            "upper": 0.9726745247364748,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9694180522565321,
+            "lower": 0.9611140712159045,
+            "upper": 0.9758386696967101,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0035629453681710215,
+            "lower": -0.000892325996430696,
+            "upper": 0.007945022369595647,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9735748218527316,
+            "lower": 0.9661767149207615,
+            "upper": 0.9792899408284024,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9741686460807601,
+            "lower": 0.9673396674584323,
+            "upper": 0.9796039862579546,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0005938242280285036,
+            "lower": -0.0032339102558479335,
+            "upper": 0.0041741204531902205,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.982185273159145,
+            "lower": 0.9760604779669081,
+            "upper": 0.9866974679780175,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9783254156769596,
+            "lower": 0.9723560770285027,
+            "upper": 0.9830907078483243,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.003859857482185273,
+            "lower": -0.0077699605881580945,
+            "upper": 0.0,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9899049881235155,
+            "lower": 0.985651634689987,
+            "upper": 0.993010194319235,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9842636579572447,
+            "lower": 0.979179609664205,
+            "upper": 0.9882110226937815,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0056413301662707836,
+            "lower": -0.009592430087522686,
+            "upper": -0.002080856123662307,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 2235,
+        "regressed": 170,
+        "unchanged": 963,
+        "mean_delta": 0.08214417548802248,
+        "positive_contribution": 0.08442234312091601,
+        "negative_contribution": -0.0022781676328935364,
+        "quantiles": {
+          "minimum": -0.27813663533432587,
+          "p05": -8.060886230176518e-08,
+          "p25": 0.0,
+          "median": 0.02532781228433406,
+          "p75": 0.11415954218745654,
+          "p95": 0.3775877091737521,
+          "maximum": 0.9836065573770492
+        }
+      },
+      "first_match_changes": {
+        "improved": 95,
+        "regressed": 95,
+        "unchanged": 3178,
+        "rank1_gained": 61,
+        "rank1_lost": 34
+      }
+    },
+    {
+      "name": "bot-neighborhoods-vs-k-reciprocal",
+      "reference": "bot-k-reciprocal",
+      "candidate": "bot-neighborhoods",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9416160757697186,
+            "lower": 0.9306753393756574,
+            "upper": 0.9507823176819532,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9436782518165956,
+            "lower": 0.932993547664253,
+            "upper": 0.9526119701132435,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.002062176046877042,
+            "lower": 0.00035273999103706066,
+            "upper": 0.003944876135795687,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9542755344418052,
+            "lower": 0.9435951885265842,
+            "upper": 0.9626476677545335,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.956353919239905,
+            "lower": 0.9459459459459459,
+            "upper": 0.9645199761478831,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0020783847980997625,
+            "lower": -0.000891000891000891,
+            "upper": 0.005101598901256463,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9694180522565321,
+            "lower": 0.9611140712159045,
+            "upper": 0.9758386696967101,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9706057007125891,
+            "lower": 0.9620757142851967,
+            "upper": 0.9770255858779474,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0011876484560570072,
+            "lower": -0.000297000297000297,
+            "upper": 0.0030146648526007784,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9741686460807601,
+            "lower": 0.9673396674584323,
+            "upper": 0.9796039862579546,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9750593824228029,
+            "lower": 0.9681132034810254,
+            "upper": 0.9804444415324075,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.0008915304606240713,
+            "upper": 0.0029719299405811988,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9783254156769596,
+            "lower": 0.9723560770285027,
+            "upper": 0.9830907078483243,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9792161520190024,
+            "lower": 0.9732453142008288,
+            "upper": 0.9839044420163059,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.001178089972521879,
+            "upper": 0.0032305433186490457,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9842636579572447,
+            "lower": 0.979179609664205,
+            "upper": 0.9882110226937815,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.981067757063844,
+            "upper": 0.9898749255509232,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017814726840855108,
+            "lower": 0.0,
+            "upper": 0.0039051787942374905,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 496,
+        "regressed": 350,
+        "unchanged": 2522,
+        "mean_delta": 0.0020621760468770432,
+        "positive_contribution": 0.006232305984378543,
+        "negative_contribution": -0.004170129937501499,
+        "quantiles": {
+          "minimum": -0.5119614373608682,
+          "p05": -0.015180530652579271,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.03526578658101402,
+          "maximum": 0.5240662002135459
+        }
+      },
+      "first_match_changes": {
+        "improved": 58,
+        "regressed": 44,
+        "unchanged": 3266,
+        "rank1_gained": 17,
+        "rank1_lost": 10
+      }
+    },
+    {
+      "name": "bot-expansion-vs-k-reciprocal",
+      "reference": "bot-k-reciprocal",
+      "candidate": "bot-expansion",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9416160757697186,
+            "lower": 0.9306753393756574,
+            "upper": 0.9507823176819532,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9448628052450506,
+            "lower": 0.9339993163104088,
+            "upper": 0.9536035166514879,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.003246729475331457,
+            "lower": 0.0006662524866648785,
+            "upper": 0.005889477550838385,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9542755344418052,
+            "lower": 0.9435951885265842,
+            "upper": 0.9626476677545335,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9643705463182898,
+            "lower": 0.9558693142377703,
+            "upper": 0.9713320080460595,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.010095011876484561,
+            "lower": 0.004851107091346918,
+            "upper": 0.016008428549780237,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9694180522565321,
+            "lower": 0.9611140712159045,
+            "upper": 0.9758386696967101,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9747624703087886,
+            "lower": 0.9679696071728165,
+            "upper": 0.9801892371377883,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.005344418052256532,
+            "lower": 0.001509072351693228,
+            "upper": 0.009863630810674841,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9741686460807601,
+            "lower": 0.9673396674584323,
+            "upper": 0.9796039862579546,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9765439429928741,
+            "lower": 0.970448543268172,
+            "upper": 0.9815969130305728,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0023752969121140144,
+            "lower": -0.0011771007248490076,
+            "upper": 0.006452030479604982,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9783254156769596,
+            "lower": 0.9723560770285027,
+            "upper": 0.9830907078483243,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9795130641330166,
+            "lower": 0.9736320530092832,
+            "upper": 0.9841195643055921,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0011876484560570072,
+            "lower": -0.0014924055683017696,
+            "upper": 0.004153341716400391,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9842636579572447,
+            "lower": 0.979179609664205,
+            "upper": 0.9882110226937815,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9851543942992874,
+            "lower": 0.9802649585988007,
+            "upper": 0.9890403206616795,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.00205761316872428,
+            "upper": 0.004142011834319527,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 491,
+        "regressed": 430,
+        "unchanged": 2447,
+        "mean_delta": 0.003246729475331457,
+        "positive_contribution": 0.009862037333306114,
+        "negative_contribution": -0.0066153078579746566,
+        "quantiles": {
+          "minimum": -0.9565217391304348,
+          "p05": -0.021828389484310328,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.048319198932299426,
+          "maximum": 0.8683514118073867
+        }
+      },
+      "first_match_changes": {
+        "improved": 90,
+        "regressed": 67,
+        "unchanged": 3211,
+        "rank1_gained": 62,
+        "rank1_lost": 28
+      }
+    },
+    {
+      "name": "bot-full-vs-k-reciprocal",
+      "reference": "bot-k-reciprocal",
+      "candidate": "bot-full",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9416160757697186,
+            "lower": 0.9306753393756574,
+            "upper": 0.9507823176819532,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9454466588181276,
+            "lower": 0.9346561083303784,
+            "upper": 0.9542539499975908,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0038305830484082846,
+            "lower": 0.0009625687308650421,
+            "upper": 0.00700865546566448,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9542755344418052,
+            "lower": 0.9435951885265842,
+            "upper": 0.9626476677545335,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9625890736342043,
+            "lower": 0.9528749259039715,
+            "upper": 0.9701896110548855,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.00831353919239905,
+            "lower": 0.0032653487925555676,
+            "upper": 0.013940971715511341,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9694180522565321,
+            "lower": 0.9611140712159045,
+            "upper": 0.9758386696967101,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9723871733966746,
+            "lower": 0.9651337541328524,
+            "upper": 0.9781662982563235,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0029691211401425177,
+            "lower": -0.0005967811243756061,
+            "upper": 0.0069930243712555615,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9741686460807601,
+            "lower": 0.9673396674584323,
+            "upper": 0.9796039862579546,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9701864820015896,
+            "upper": 0.9813664596273292,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0020783847980997625,
+            "lower": -0.0014775413711583924,
+            "upper": 0.0059049306170652505,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9783254156769596,
+            "lower": 0.9723560770285027,
+            "upper": 0.9830907078483243,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9812945368171021,
+            "lower": 0.975857185314515,
+            "upper": 0.9857219282049098,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0029691211401425177,
+            "lower": 0.0,
+            "upper": 0.00655933214072749,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9842636579572447,
+            "lower": 0.979179609664205,
+            "upper": 0.9882110226937815,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.9812007559814258,
+            "upper": 0.9898017876278522,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017814726840855108,
+            "lower": -0.0014710208884966167,
+            "upper": 0.005542590431738623,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 539,
+        "regressed": 449,
+        "unchanged": 2380,
+        "mean_delta": 0.003830583048408281,
+        "positive_contribution": 0.01176070633029727,
+        "negative_contribution": -0.007930123281888987,
+        "quantiles": {
+          "minimum": -0.9565217391304348,
+          "p05": -0.030255038574723572,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.06235331217040124,
+          "maximum": 0.8683514118073867
+        }
+      },
+      "first_match_changes": {
+        "improved": 99,
+        "regressed": 63,
+        "unchanged": 3206,
+        "rank1_gained": 59,
+        "rank1_lost": 31
+      }
+    },
+    {
+      "name": "bot-full-vs-neighborhoods",
+      "reference": "bot-neighborhoods",
+      "candidate": "bot-full",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9436782518165956,
+            "lower": 0.932993547664253,
+            "upper": 0.9526119701132435,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9454466588181276,
+            "lower": 0.9346561083303784,
+            "upper": 0.9542539499975908,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017684070015312405,
+            "lower": -0.00048067867080202803,
+            "upper": 0.004158006411824776,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.956353919239905,
+            "lower": 0.9459459459459459,
+            "upper": 0.9645199761478831,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9625890736342043,
+            "lower": 0.9528749259039715,
+            "upper": 0.9701896110548855,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.006235154394299287,
+            "lower": 0.0014898688915375446,
+            "upper": 0.011740522743786052,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9706057007125891,
+            "lower": 0.9620757142851967,
+            "upper": 0.9770255858779474,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9723871733966746,
+            "lower": 0.9651337541328524,
+            "upper": 0.9781662982563235,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017814726840855108,
+            "lower": -0.0017983479516176784,
+            "upper": 0.005719603604008437,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9750593824228029,
+            "lower": 0.9681132034810254,
+            "upper": 0.9804444415324075,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9701864820015896,
+            "upper": 0.9813664596273292,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0011876484560570072,
+            "lower": -0.0017825311942959,
+            "upper": 0.004488330341113106,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9792161520190024,
+            "lower": 0.9732453142008288,
+            "upper": 0.9839044420163059,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9812945368171021,
+            "lower": 0.975857185314515,
+            "upper": 0.9857219282049098,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0020783847980997625,
+            "lower": -0.0005955855888588355,
+            "upper": 0.005392317473739084,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.981067757063844,
+            "upper": 0.9898749255509232,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.9812007559814258,
+            "upper": 0.9898017876278522,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0,
+            "lower": -0.0026562409941592972,
+            "upper": 0.002972651605231867,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 464,
+        "regressed": 460,
+        "unchanged": 2444,
+        "mean_delta": 0.001768407001531238,
+        "positive_contribution": 0.008580006408348863,
+        "negative_contribution": -0.006811599406817625,
+        "quantiles": {
+          "minimum": -0.9565217391304348,
+          "p05": -0.023913462496490078,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.04145487571369951,
+          "maximum": 0.869895642965071
+        }
+      },
+      "first_match_changes": {
+        "improved": 88,
+        "regressed": 59,
+        "unchanged": 3221,
+        "rank1_gained": 48,
+        "rank1_lost": 27
+      }
+    },
+    {
+      "name": "bot-full-vs-expansion",
+      "reference": "bot-expansion",
+      "candidate": "bot-full",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9448628052450506,
+            "lower": 0.9339993163104088,
+            "upper": 0.9536035166514879,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9454466588181276,
+            "lower": 0.9346561083303784,
+            "upper": 0.9542539499975908,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0005838535730768222,
+            "lower": -0.0006907504377412552,
+            "upper": 0.0019803267790247823,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9643705463182898,
+            "lower": 0.9558693142377703,
+            "upper": 0.9713320080460595,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9625890736342043,
+            "lower": 0.9528749259039715,
+            "upper": 0.9701896110548855,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0017814726840855108,
+            "lower": -0.005669949268874963,
+            "upper": 0.0011781867346744624,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9747624703087886,
+            "lower": 0.9679696071728165,
+            "upper": 0.9801892371377883,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9723871733966746,
+            "lower": 0.9651337541328524,
+            "upper": 0.9781662982563235,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0023752969121140144,
+            "lower": -0.004732260987688542,
+            "upper": -0.0005938751436962316,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9765439429928741,
+            "lower": 0.970448543268172,
+            "upper": 0.9815969130305728,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9701864820015896,
+            "upper": 0.9813664596273292,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0002969121140142518,
+            "lower": -0.002380952380952381,
+            "upper": 0.0017824751014984895,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9795130641330166,
+            "lower": 0.9736320530092832,
+            "upper": 0.9841195643055921,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9812945368171021,
+            "lower": 0.975857185314515,
+            "upper": 0.9857219282049098,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017814726840855108,
+            "lower": 0.0,
+            "upper": 0.004233489678474858,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9851543942992874,
+            "lower": 0.9802649585988007,
+            "upper": 0.9890403206616795,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.9812007559814258,
+            "upper": 0.9898017876278522,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.0005875591156792764,
+            "upper": 0.0026733796383418733,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 432,
+        "regressed": 400,
+        "unchanged": 2536,
+        "mean_delta": 0.000583853573076824,
+        "positive_contribution": 0.004166091209082801,
+        "negative_contribution": -0.003582237636005977,
+        "quantiles": {
+          "minimum": -0.30416514735510636,
+          "p05": -0.01548859149248289,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.01930555555555538,
+          "maximum": 0.4236176991830783
+        }
+      },
+      "first_match_changes": {
+        "improved": 57,
+        "regressed": 42,
+        "unchanged": 3269,
+        "rank1_gained": 12,
+        "rank1_lost": 18
+      }
+    },
+    {
+      "name": "osnet-k-reciprocal-vs-direct",
+      "reference": "osnet-direct",
+      "candidate": "osnet-k-reciprocal",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.8254964170473802,
+            "lower": 0.8119067754058652,
+            "upper": 0.8379741992298133,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9291008648336316,
+            "lower": 0.9177148827270518,
+            "upper": 0.9385976735530386,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.10360444778625237,
+            "lower": 0.09576204347624978,
+            "upper": 0.11170407039871205,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9435866983372921,
+            "lower": 0.9331607536072977,
+            "upper": 0.9525810324129651,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9510095011876485,
+            "lower": 0.9408969408969409,
+            "upper": 0.9594658353133027,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.007422802850356294,
+            "lower": 0.0008896165571087408,
+            "upper": 0.013921800947867298,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9616983372921615,
+            "lower": 0.9530982166107801,
+            "upper": 0.9688612099644128,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9667458432304038,
+            "lower": 0.9580737714332127,
+            "upper": 0.9735629670429584,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.005047505938242281,
+            "lower": -0.0002938617179895809,
+            "upper": 0.01015228426395939,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9711995249406176,
+            "lower": 0.9641403770986778,
+            "upper": 0.9770765108663293,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9650524252803708,
+            "upper": 0.9776918500892327,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.003227041538114407,
+            "upper": 0.0052095082048199525,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9783254156769596,
+            "lower": 0.9722222222222221,
+            "upper": 0.9832791165397233,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.975356294536817,
+            "lower": 0.9689759036144578,
+            "upper": 0.9804096170970615,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0029691211401425177,
+            "lower": -0.00685744991094859,
+            "upper": 0.0008955223880597015,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.9810002825281305,
+            "upper": 0.989908985990288,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9740595669770978,
+            "upper": 0.9844071785819359,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.006235154394299287,
+            "lower": -0.01010677286423903,
+            "upper": -0.002978850163836759,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 2324,
+        "regressed": 255,
+        "unchanged": 789,
+        "mean_delta": 0.10360444778625241,
+        "positive_contribution": 0.10676914865844571,
+        "negative_contribution": -0.0031647008721933036,
+        "quantiles": {
+          "minimum": -0.46603531865949427,
+          "p05": -0.009550689898552503,
+          "p25": 0.0,
+          "median": 0.0429885854885855,
+          "p75": 0.1487747926712972,
+          "p95": 0.43947435074334074,
+          "maximum": 0.8844432734497154
+        }
+      },
+      "first_match_changes": {
+        "improved": 94,
+        "regressed": 115,
+        "unchanged": 3159,
+        "rank1_gained": 65,
+        "rank1_lost": 40
+      }
+    },
+    {
+      "name": "osnet-neighborhoods-vs-k-reciprocal",
+      "reference": "osnet-k-reciprocal",
+      "candidate": "osnet-neighborhoods",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9291008648336316,
+            "lower": 0.9177148827270518,
+            "upper": 0.9385976735530386,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9285626159657727,
+            "lower": 0.9173978493881234,
+            "upper": 0.9380255332896493,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0005382488678591223,
+            "lower": -0.002870964423392585,
+            "upper": 0.0017039071942862266,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9510095011876485,
+            "lower": 0.9408969408969409,
+            "upper": 0.9594658353133027,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9530878859857482,
+            "lower": 0.9433005073112504,
+            "upper": 0.9611391084782809,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0020783847980997625,
+            "lower": -0.0014841199168892849,
+            "upper": 0.005658022496535117,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9667458432304038,
+            "lower": 0.9580737714332127,
+            "upper": 0.9735629670429584,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9679334916864608,
+            "lower": 0.9599287622439893,
+            "upper": 0.9742679680567878,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0011876484560570072,
+            "lower": -0.001478762130367272,
+            "upper": 0.004134672179562906,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9650524252803708,
+            "upper": 0.9776918500892327,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9651751529433048,
+            "upper": 0.977718060279267,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0,
+            "lower": -0.0023703703703703703,
+            "upper": 0.0023710729104919974,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.975356294536817,
+            "lower": 0.9689759036144578,
+            "upper": 0.9804096170970615,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9697508896797153,
+            "upper": 0.9814323607427056,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.0015030472437405993,
+            "upper": 0.0032554010062148565,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9740595669770978,
+            "upper": 0.9844071785819359,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9809976247030879,
+            "lower": 0.975382802201604,
+            "upper": 0.9854618365706387,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0011876484560570072,
+            "lower": -0.0008894159501927068,
+            "upper": 0.0035566093657379964,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 634,
+        "regressed": 563,
+        "unchanged": 2171,
+        "mean_delta": -0.0005382488678591229,
+        "positive_contribution": 0.0072334593066332815,
+        "negative_contribution": -0.007771708174492404,
+        "quantiles": {
+          "minimum": -0.6242495976894656,
+          "p05": -0.04140437181661226,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.04107200827733451,
+          "maximum": 0.4767945889895437
+        }
+      },
+      "first_match_changes": {
+        "improved": 77,
+        "regressed": 56,
+        "unchanged": 3235,
+        "rank1_gained": 25,
+        "rank1_lost": 18
+      }
+    },
+    {
+      "name": "osnet-expansion-vs-k-reciprocal",
+      "reference": "osnet-k-reciprocal",
+      "candidate": "osnet-expansion",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9291008648336316,
+            "lower": 0.9177148827270518,
+            "upper": 0.9385976735530386,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.929048710280475,
+            "lower": 0.9173522314408407,
+            "upper": 0.9386024710021391,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -5.215455315788769e-05,
+            "lower": -0.0025759231795138044,
+            "upper": 0.002295896284917741,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9510095011876485,
+            "lower": 0.9408969408969409,
+            "upper": 0.9594658353133027,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9572446555819477,
+            "lower": 0.9478317841671675,
+            "upper": 0.9648993362471056,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.006235154394299287,
+            "lower": 0.0014586271230202026,
+            "upper": 0.011369722357799199,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9667458432304038,
+            "lower": 0.9580737714332127,
+            "upper": 0.9735629670429584,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9673396674584323,
+            "lower": 0.9589234460836411,
+            "upper": 0.9739489012795096,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0005938242280285036,
+            "lower": -0.0032554010062148565,
+            "upper": 0.004440969395448366,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9650524252803708,
+            "upper": 0.9776918500892327,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9645312120391678,
+            "upper": 0.9780154486036838,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0,
+            "lower": -0.0038980509745127436,
+            "upper": 0.00392617692007976,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.975356294536817,
+            "lower": 0.9689759036144578,
+            "upper": 0.9804096170970615,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9697083704918248,
+            "upper": 0.9814197091721417,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.002058823529411765,
+            "upper": 0.003859857482185273,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9740595669770978,
+            "upper": 0.9844071785819359,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9795130641330166,
+            "lower": 0.9733283858880887,
+            "upper": 0.9842636579572446,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0002969121140142518,
+            "lower": -0.002967304517134197,
+            "upper": 0.002090800477897252,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 622,
+        "regressed": 625,
+        "unchanged": 2121,
+        "mean_delta": -5.2154553157887485e-05,
+        "positive_contribution": 0.008517177690852768,
+        "negative_contribution": -0.008569332244010656,
+        "quantiles": {
+          "minimum": -0.9099264705882353,
+          "p05": -0.037971826150299086,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.04148371077532073,
+          "maximum": 0.7144184866929226
+        }
+      },
+      "first_match_changes": {
+        "improved": 88,
+        "regressed": 72,
+        "unchanged": 3208,
+        "rank1_gained": 48,
+        "rank1_lost": 27
+      }
+    },
+    {
+      "name": "osnet-full-vs-k-reciprocal",
+      "reference": "osnet-k-reciprocal",
+      "candidate": "osnet-full",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9291008648336316,
+            "lower": 0.9177148827270518,
+            "upper": 0.9385976735530386,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9271766199169066,
+            "lower": 0.9158912906857459,
+            "upper": 0.9368579284729049,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0019242449167256247,
+            "lower": -0.005033410619231784,
+            "upper": 0.0010986450456158929,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9510095011876485,
+            "lower": 0.9408969408969409,
+            "upper": 0.9594658353133027,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9557600950118765,
+            "lower": 0.9462412591982714,
+            "upper": 0.9635823051172803,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.004750593824228029,
+            "lower": -0.00058910753678789,
+            "upper": 0.010380532394840948,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9667458432304038,
+            "lower": 0.9580737714332127,
+            "upper": 0.9735629670429584,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9658551068883611,
+            "lower": 0.9573562271874779,
+            "upper": 0.9726985316352591,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0008907363420427554,
+            "lower": -0.005049810031421135,
+            "upper": 0.0030051280407058832,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9650524252803708,
+            "upper": 0.9776918500892327,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9709026128266033,
+            "lower": 0.9634401862349834,
+            "upper": 0.9767347228389668,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0011876484560570072,
+            "lower": -0.00507311250373023,
+            "upper": 0.0026785714285714286,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.975356294536817,
+            "lower": 0.9689759036144578,
+            "upper": 0.9804096170970615,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9698135543060076,
+            "upper": 0.9813609467455622,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0008907363420427554,
+            "lower": -0.0023567279668611245,
+            "upper": 0.004462436325057563,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9740595669770978,
+            "upper": 0.9844071785819359,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9792161520190024,
+            "lower": 0.9733023122480767,
+            "upper": 0.9840425531914894,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0005938242280285036,
+            "lower": -0.003302311618132693,
+            "upper": 0.0023619722468261,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 676,
+        "regressed": 703,
+        "unchanged": 1989,
+        "mean_delta": -0.001924244916725621,
+        "positive_contribution": 0.010271540399367325,
+        "negative_contribution": -0.012195785316092948,
+        "quantiles": {
+          "minimum": -0.9285714285714286,
+          "p05": -0.05839043619605368,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.05329890343850407,
+          "maximum": 0.7764933166248955
+        }
+      },
+      "first_match_changes": {
+        "improved": 95,
+        "regressed": 80,
+        "unchanged": 3193,
+        "rank1_gained": 51,
+        "rank1_lost": 35
+      }
+    },
+    {
+      "name": "osnet-full-vs-neighborhoods",
+      "reference": "osnet-neighborhoods",
+      "candidate": "osnet-full",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9285626159657727,
+            "lower": 0.9173978493881234,
+            "upper": 0.9380255332896493,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9271766199169066,
+            "lower": 0.9158912906857459,
+            "upper": 0.9368579284729049,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0013859960488665022,
+            "lower": -0.0036164904669447667,
+            "upper": 0.0007542066566962187,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9530878859857482,
+            "lower": 0.9433005073112504,
+            "upper": 0.9611391084782809,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9557600950118765,
+            "lower": 0.9462412591982714,
+            "upper": 0.9635823051172803,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.002672209026128266,
+            "lower": -0.0020388375380379943,
+            "upper": 0.007746432480959278,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9679334916864608,
+            "lower": 0.9599287622439893,
+            "upper": 0.9742679680567878,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9658551068883611,
+            "lower": 0.9573562271874779,
+            "upper": 0.9726985316352591,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0020783847980997625,
+            "lower": -0.0059382422802850355,
+            "upper": 0.0017767249037607344,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9651751529433048,
+            "upper": 0.977718060279267,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9709026128266033,
+            "lower": 0.9634401862349834,
+            "upper": 0.9767347228389668,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0011876484560570072,
+            "lower": -0.0044589774078478,
+            "upper": 0.0020753038837829827,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9697508896797153,
+            "upper": 0.9814323607427056,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9698135543060076,
+            "upper": 0.9813609467455622,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0,
+            "lower": -0.002937780402646525,
+            "upper": 0.0030137133331053717,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9809976247030879,
+            "lower": 0.975382802201604,
+            "upper": 0.9854618365706387,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9792161520190024,
+            "lower": 0.9733023122480767,
+            "upper": 0.9840425531914894,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0017814726840855108,
+            "lower": -0.004228329809725159,
+            "upper": 0.0005931198102016608,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 634,
+        "regressed": 682,
+        "unchanged": 2052,
+        "mean_delta": -0.001385996048866499,
+        "positive_contribution": 0.007672868682306632,
+        "negative_contribution": -0.00905886473117313,
+        "quantiles": {
+          "minimum": -0.9285714285714286,
+          "p05": -0.04014634409689268,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.03409288936372261,
+          "maximum": 0.6611662814927581
+        }
+      },
+      "first_match_changes": {
+        "improved": 77,
+        "regressed": 80,
+        "unchanged": 3211,
+        "rank1_gained": 39,
+        "rank1_lost": 30
+      }
+    },
+    {
+      "name": "osnet-full-vs-expansion",
+      "reference": "osnet-expansion",
+      "candidate": "osnet-full",
+      "interpretation": "fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.929048710280475,
+            "lower": 0.9173522314408407,
+            "upper": 0.9386024710021391,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9271766199169066,
+            "lower": 0.9158912906857459,
+            "upper": 0.9368579284729049,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0018720903635677363,
+            "lower": -0.003942696354913521,
+            "upper": -2.474342850392664e-05,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9572446555819477,
+            "lower": 0.9478317841671675,
+            "upper": 0.9648993362471056,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9557600950118765,
+            "lower": 0.9462412591982714,
+            "upper": 0.9635823051172803,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0014845605700712589,
+            "lower": -0.00477754553598089,
+            "upper": 0.002086452822396996,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9673396674584323,
+            "lower": 0.9589234460836411,
+            "upper": 0.9739489012795096,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9658551068883611,
+            "lower": 0.9573562271874779,
+            "upper": 0.9726985316352591,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0014845605700712589,
+            "lower": -0.004176734801540401,
+            "upper": 0.0014749262536873156,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9645312120391678,
+            "upper": 0.9780154486036838,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9709026128266033,
+            "lower": 0.9634401862349834,
+            "upper": 0.9767347228389668,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0011876484560570072,
+            "lower": -0.003894668970796319,
+            "upper": 0.001195888522811302,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9697083704918248,
+            "upper": 0.9814197091721417,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9698135543060076,
+            "upper": 0.9813609467455622,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0,
+            "lower": -0.0020623444297805304,
+            "upper": 0.0020744413918331434,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9795130641330166,
+            "lower": 0.9733283858880887,
+            "upper": 0.9842636579572446,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9792161520190024,
+            "lower": 0.9733023122480767,
+            "upper": 0.9840425531914894,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0002969121140142518,
+            "lower": -0.0017965034473287258,
+            "upper": 0.0011908306043465317,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 591,
+        "regressed": 623,
+        "unchanged": 2154,
+        "mean_delta": -0.0018720903635677344,
+        "positive_contribution": 0.005295319339341054,
+        "negative_contribution": -0.007167409702908788,
+        "quantiles": {
+          "minimum": -0.7063509724065065,
+          "p05": -0.04023129783711735,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.028997015563239418,
+          "maximum": 0.3798844346400195
+        }
+      },
+      "first_match_changes": {
+        "improved": 56,
+        "regressed": 69,
+        "unchanged": 3243,
+        "rank1_gained": 15,
+        "rank1_lost": 20
+      }
+    },
+    {
+      "name": "osnet-hybrid-vs-k-reciprocal",
+      "reference": "osnet-k-reciprocal",
+      "candidate": "osnet-hybrid",
+      "interpretation": "post_hoc_fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9291008648336316,
+            "lower": 0.9177148827270518,
+            "upper": 0.9385976735530386,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9315204944106623,
+            "lower": 0.9204763050702776,
+            "upper": 0.9408846150647437,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0024196295770296753,
+            "lower": 0.00045454556941438,
+            "upper": 0.004440675001990457,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9510095011876485,
+            "lower": 0.9408969408969409,
+            "upper": 0.9594658353133027,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.952790973871734,
+            "lower": 0.9428698608585175,
+            "upper": 0.9610609755742878,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017814726840855108,
+            "lower": -0.0020609430434869705,
+            "upper": 0.005377150146347356,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9667458432304038,
+            "lower": 0.9580737714332127,
+            "upper": 0.9735629670429584,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9685273159144893,
+            "lower": 0.96072069528345,
+            "upper": 0.974753743606652,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0017814726840855108,
+            "lower": -0.0005950609937518596,
+            "upper": 0.004958257339842901,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9650524252803708,
+            "upper": 0.9776918500892327,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9714964370546318,
+            "lower": 0.9645046117347862,
+            "upper": 0.9771871623560983,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0005938242280285036,
+            "lower": -0.002963841138114997,
+            "upper": 0.0017591388132259162,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.975356294536817,
+            "lower": 0.9689759036144578,
+            "upper": 0.9804096170970615,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9744655581947743,
+            "lower": 0.9680618696146874,
+            "upper": 0.9796410586790985,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0008907363420427554,
+            "lower": -0.002697841726618705,
+            "upper": 0.0005993407252022775,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9740595669770978,
+            "upper": 0.9844071785819359,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9741488468966233,
+            "upper": 0.9844542241824367,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0,
+            "lower": -0.001786877290092688,
+            "upper": 0.0017857142857142854,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 705,
+        "regressed": 444,
+        "unchanged": 2219,
+        "mean_delta": 0.0024196295770296736,
+        "positive_contribution": 0.007589312549523919,
+        "negative_contribution": -0.005169682972494246,
+        "quantiles": {
+          "minimum": -0.5935960197457524,
+          "p05": -0.023809523809523836,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.03944994462441619,
+          "maximum": 0.4996542652546799
+        }
+      },
+      "first_match_changes": {
+        "improved": 67,
+        "regressed": 61,
+        "unchanged": 3240,
+        "rank1_gained": 25,
+        "rank1_lost": 19
+      }
+    },
+    {
+      "name": "osnet-hybrid-vs-neighborhoods",
+      "reference": "osnet-neighborhoods",
+      "candidate": "osnet-hybrid",
+      "interpretation": "post_hoc_fixed_features",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.9285626159657727,
+            "lower": 0.9173978493881234,
+            "upper": 0.9380255332896493,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9315204944106623,
+            "lower": 0.9204763050702776,
+            "upper": 0.9408846150647437,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.002957878444888795,
+            "lower": 0.0018918490416111725,
+            "upper": 0.00433838216831769,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.9530878859857482,
+            "lower": 0.9433005073112504,
+            "upper": 0.9611391084782809,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.952790973871734,
+            "lower": 0.9428698608585175,
+            "upper": 0.9610609755742878,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0002969121140142518,
+            "lower": -0.00267033023185363,
+            "upper": 0.002039186531907608,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.9679334916864608,
+            "lower": 0.9599287622439893,
+            "upper": 0.9742679680567878,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9685273159144893,
+            "lower": 0.96072069528345,
+            "upper": 0.974753743606652,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0005938242280285036,
+            "lower": -0.0008944543828264759,
+            "upper": 0.002374746724073504,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.9720902612826603,
+            "lower": 0.9651751529433048,
+            "upper": 0.977718060279267,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9714964370546318,
+            "lower": 0.9645046117347862,
+            "upper": 0.9771871623560983,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0005938242280285036,
+            "lower": -0.0023752969121140144,
+            "upper": 0.0008973975471133712,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.9762470308788599,
+            "lower": 0.9697508896797153,
+            "upper": 0.9814323607427056,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9744655581947743,
+            "lower": 0.9680618696146874,
+            "upper": 0.9796410586790985,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0017814726840855108,
+            "lower": -0.003882915173237754,
+            "upper": -0.0002940990783370854,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9809976247030879,
+            "lower": 0.975382802201604,
+            "upper": 0.9854618365706387,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9798099762470309,
+            "lower": 0.9741488468966233,
+            "upper": 0.9844542241824367,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": -0.0011876484560570072,
+            "lower": -0.0029691211401425177,
+            "upper": 0.0,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 659,
+        "regressed": 358,
+        "unchanged": 2351,
+        "mean_delta": 0.0029578784448887965,
+        "positive_contribution": 0.005125073811437976,
+        "negative_contribution": -0.00216719536654918,
+        "quantiles": {
+          "minimum": -0.3208333333333333,
+          "p05": -0.007122496890719375,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.027183587149978036,
+          "maximum": 0.4638625263625263
+        }
+      },
+      "first_match_changes": {
+        "improved": 27,
+        "regressed": 62,
+        "unchanged": 3279,
+        "rank1_gained": 8,
+        "rank1_lost": 9
+      }
+    },
+    {
+      "name": "osnet-market-vs-msmt",
+      "reference": "msmt-plain",
+      "candidate": "osnet-direct",
+      "interpretation": "different_checkpoints_and_recipes",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.37367918204910583,
+            "lower": 0.3575793305744835,
+            "upper": 0.39061537794577483,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8254964170473802,
+            "lower": 0.8119067754058652,
+            "upper": 0.8379741992298133,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.45181723499827353,
+            "lower": 0.4366658256858166,
+            "upper": 0.46688679198675387,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.6633016627078385,
+            "lower": 0.6417379875529375,
+            "upper": 0.6841949862117416,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9435866983372921,
+            "lower": 0.9331607536072977,
+            "upper": 0.9525810324129651,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.28028503562945367,
+            "lower": 0.2598079841357386,
+            "upper": 0.3005234860514631,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.7315914489311164,
+            "lower": 0.7116616889120212,
+            "upper": 0.7509501924768514,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9616983372921615,
+            "lower": 0.9530982166107801,
+            "upper": 0.9688612099644128,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.23010688836104512,
+            "lower": 0.21154918169529888,
+            "upper": 0.24881267333224047,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.7681116389548693,
+            "lower": 0.7494836778398325,
+            "upper": 0.7863247863247863,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9711995249406176,
+            "lower": 0.9641403770986778,
+            "upper": 0.9770765108663293,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.20308788598574823,
+            "lower": 0.1859587561758219,
+            "upper": 0.22096207841217358,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.8028503562945368,
+            "lower": 0.7857780422493306,
+            "upper": 0.8194259703901478,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9783254156769596,
+            "lower": 0.9722222222222221,
+            "upper": 0.9832791165397233,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.1754750593824228,
+            "lower": 0.15907072791555554,
+            "upper": 0.19220514377375675,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.8574821852731591,
+            "lower": 0.8431372549019608,
+            "upper": 0.8708578805401848,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9860451306413301,
+            "lower": 0.9810002825281305,
+            "upper": 0.989908985990288,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.12856294536817103,
+            "lower": 0.11548633558624744,
+            "upper": 0.14243173763085903,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 3234,
+        "regressed": 107,
+        "unchanged": 27,
+        "mean_delta": 0.45181723499827336,
+        "positive_contribution": 0.4550779384205134,
+        "negative_contribution": -0.003260703422240033,
+        "quantiles": {
+          "minimum": -0.7123834142170306,
+          "p05": 0.00993189868540007,
+          "p25": 0.2456010110711851,
+          "median": 0.44698642126315363,
+          "p75": 0.6677593010059455,
+          "p95": 0.9008980428191966,
+          "maximum": 0.9992434031787775
+        }
+      },
+      "first_match_changes": {
+        "improved": 1087,
+        "regressed": 71,
+        "unchanged": 2210,
+        "rank1_gained": 985,
+        "rank1_lost": 41
+      }
+    },
+    {
+      "name": "osnet-msmt-ain-vs-plain",
+      "reference": "msmt-plain",
+      "candidate": "msmt-ain",
+      "interpretation": "different_checkpoints_and_recipes",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.37367918204910583,
+            "lower": 0.3575793305744835,
+            "upper": 0.39061537794577483,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.43282370316493873,
+            "lower": 0.4158816424313303,
+            "upper": 0.45075775769034876,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.059144521115832044,
+            "lower": 0.05146909754366417,
+            "upper": 0.06678042787865476,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.6633016627078385,
+            "lower": 0.6417379875529375,
+            "upper": 0.6841949862117416,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.6983372921615202,
+            "lower": 0.6782410031348327,
+            "upper": 0.717870521456718,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.03503562945368171,
+            "lower": 0.01995470841415172,
+            "upper": 0.05102791979486685,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.7315914489311164,
+            "lower": 0.7116616889120212,
+            "upper": 0.7509501924768514,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7651425178147269,
+            "lower": 0.7466742059091949,
+            "upper": 0.78280239283908,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.03355106888361045,
+            "lower": 0.0192568123069657,
+            "upper": 0.04847205349386649,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.7681116389548693,
+            "lower": 0.7494836778398325,
+            "upper": 0.7863247863247863,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8007719714964371,
+            "lower": 0.7837066697224355,
+            "upper": 0.8173021434355218,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.032660332541567694,
+            "lower": 0.018556519306096236,
+            "upper": 0.04620489599387038,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.8028503562945368,
+            "lower": 0.7857780422493306,
+            "upper": 0.8194259703901478,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8396674584323041,
+            "lower": 0.8245011310274641,
+            "upper": 0.854024393517024,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.03681710213776722,
+            "lower": 0.024024546417575315,
+            "upper": 0.04988018817261863,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.8574821852731591,
+            "lower": 0.8431372549019608,
+            "upper": 0.8708578805401848,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8845011876484561,
+            "lower": 0.8714708620145076,
+            "upper": 0.8969423734420465,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.027019002375296912,
+            "lower": 0.01667270271902013,
+            "upper": 0.038229668430852966,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 2180,
+        "regressed": 1164,
+        "unchanged": 24,
+        "mean_delta": 0.05914452111583192,
+        "positive_contribution": 0.09506697951969384,
+        "negative_contribution": -0.0359224584038619,
+        "quantiles": {
+          "minimum": -0.8105205296973738,
+          "p05": -0.20727226468931997,
+          "p25": -0.026913593847495657,
+          "median": 0.03598648698280115,
+          "p75": 0.1496895964679383,
+          "p95": 0.3797495546025379,
+          "maximum": 0.9969040247678018
+        }
+      },
+      "first_match_changes": {
+        "improved": 767,
+        "regressed": 565,
+        "unchanged": 2036,
+        "rank1_gained": 373,
+        "rank1_lost": 255
+      }
+    },
+    {
+      "name": "osnet-multi-vs-msmt-plain",
+      "reference": "msmt-plain",
+      "candidate": "multi-plain",
+      "interpretation": "different_checkpoints_and_recipes",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.37367918204910583,
+            "lower": 0.3575793305744835,
+            "upper": 0.39061537794577483,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.4430274397404801,
+            "lower": 0.42651336173133925,
+            "upper": 0.4603278229466887,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.06934825769137375,
+            "lower": 0.06030712316628101,
+            "upper": 0.07848639677071338,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.6633016627078385,
+            "lower": 0.6417379875529375,
+            "upper": 0.6841949862117416,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7262470308788599,
+            "lower": 0.7070450269143562,
+            "upper": 0.7444907683144729,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.06294536817102138,
+            "lower": 0.047476858763810095,
+            "upper": 0.07888567988781066,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.7315914489311164,
+            "lower": 0.7116616889120212,
+            "upper": 0.7509501924768514,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7906769596199525,
+            "lower": 0.7728779387136787,
+            "upper": 0.8070620492179964,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.05908551068883611,
+            "lower": 0.04420617824415561,
+            "upper": 0.07406309106927828,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.7681116389548693,
+            "lower": 0.7494836778398325,
+            "upper": 0.7863247863247863,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8236342042755345,
+            "lower": 0.8078356070711215,
+            "upper": 0.8386336866902238,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.05552256532066508,
+            "lower": 0.04105071622575391,
+            "upper": 0.07008937290815216,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.8028503562945368,
+            "lower": 0.7857780422493306,
+            "upper": 0.8194259703901478,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8592636579572447,
+            "lower": 0.844405288456052,
+            "upper": 0.8725672686774345,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.05641330166270784,
+            "lower": 0.043052256532066506,
+            "upper": 0.07012809275961844,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.8574821852731591,
+            "lower": 0.8431372549019608,
+            "upper": 0.8708578805401848,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9038004750593824,
+            "lower": 0.8918435605024092,
+            "upper": 0.9142433234421365,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.04631828978622328,
+            "lower": 0.035504193892713955,
+            "upper": 0.05754483892798553,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 2234,
+        "regressed": 1117,
+        "unchanged": 17,
+        "mean_delta": 0.06934825769137382,
+        "positive_contribution": 0.11035292694194603,
+        "negative_contribution": -0.04100466925057221,
+        "quantiles": {
+          "minimum": -0.8152470733394974,
+          "p05": -0.2318717245206921,
+          "p25": -0.02867710809038388,
+          "median": 0.053486750233055685,
+          "p75": 0.16948812161554683,
+          "p95": 0.4141717091438487,
+          "maximum": 0.9969040247678018
+        }
+      },
+      "first_match_changes": {
+        "improved": 837,
+        "regressed": 487,
+        "unchanged": 2044,
+        "rank1_gained": 447,
+        "rank1_lost": 235
+      }
+    },
+    {
+      "name": "osnet-multi-vs-msmt-ain",
+      "reference": "msmt-ain",
+      "candidate": "multi-ain",
+      "interpretation": "different_checkpoints_and_recipes",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.43282370316493873,
+            "lower": 0.4158816424313303,
+            "upper": 0.45075775769034876,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.4580336288634995,
+            "lower": 0.4406641713514719,
+            "upper": 0.47544939252527807,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.025209925698560884,
+            "lower": 0.01729559047982584,
+            "upper": 0.03284958624268888,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.6983372921615202,
+            "lower": 0.6782410031348327,
+            "upper": 0.717870521456718,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7301068883610451,
+            "lower": 0.7097841855836288,
+            "upper": 0.7485967503692762,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.03176959619952494,
+            "lower": 0.017129012881143692,
+            "upper": 0.04692098844799666,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.7651425178147269,
+            "lower": 0.7466742059091949,
+            "upper": 0.78280239283908,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7951306413301663,
+            "lower": 0.7766730058222404,
+            "upper": 0.8124705487595554,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.02998812351543943,
+            "lower": 0.016041426080214204,
+            "upper": 0.043711787182669104,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.8007719714964371,
+            "lower": 0.7837066697224355,
+            "upper": 0.8173021434355218,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8280878859857482,
+            "lower": 0.8112767413634476,
+            "upper": 0.8436558456675947,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.027315914489311165,
+            "lower": 0.014380170639051153,
+            "upper": 0.040211892951110544,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.8396674584323041,
+            "lower": 0.8245011310274641,
+            "upper": 0.854024393517024,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8654988123515439,
+            "lower": 0.8512911843276937,
+            "upper": 0.8788028667443846,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.025831353919239904,
+            "lower": 0.01469449631170617,
+            "upper": 0.0371900826446281,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.8845011876484561,
+            "lower": 0.8714708620145076,
+            "upper": 0.8969423734420465,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9049881235154394,
+            "lower": 0.8925280217612678,
+            "upper": 0.9159062613537072,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.020486935866983372,
+            "lower": 0.010702074518883208,
+            "upper": 0.030388469128082247,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 1927,
+        "regressed": 1394,
+        "unchanged": 47,
+        "mean_delta": 0.02520992569856089,
+        "positive_contribution": 0.07549626454116613,
+        "negative_contribution": -0.05028633884260525,
+        "quantiles": {
+          "minimum": -0.6666666666666667,
+          "p05": -0.2593353239294408,
+          "p25": -0.06093884763406805,
+          "median": 0.016187434326902728,
+          "p75": 0.11157136508016091,
+          "p95": 0.31970732581337036,
+          "maximum": 0.8888888888888888
+        }
+      },
+      "first_match_changes": {
+        "improved": 711,
+        "regressed": 494,
+        "unchanged": 2163,
+        "rank1_gained": 346,
+        "rank1_lost": 239
+      }
+    },
+    {
+      "name": "osnet-multi-ain-vs-plain",
+      "reference": "multi-plain",
+      "candidate": "multi-ain",
+      "interpretation": "different_checkpoints_and_recipes",
+      "metrics": [
+        {
+          "metric": "mAP",
+          "reference": {
+            "estimate": 0.4430274397404801,
+            "lower": 0.42651336173133925,
+            "upper": 0.4603278229466887,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.4580336288634995,
+            "lower": 0.4406641713514719,
+            "upper": 0.47544939252527807,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.015006189123019018,
+            "lower": 0.008364705930032867,
+            "upper": 0.02175138411338854,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank1",
+          "reference": {
+            "estimate": 0.7262470308788599,
+            "lower": 0.7070450269143562,
+            "upper": 0.7444907683144729,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7301068883610451,
+            "lower": 0.7097841855836288,
+            "upper": 0.7485967503692762,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.003859857482185273,
+            "lower": -0.009031063043499911,
+            "upper": 0.017109059340892744,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank2",
+          "reference": {
+            "estimate": 0.7906769596199525,
+            "lower": 0.7728779387136787,
+            "upper": 0.8070620492179964,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.7951306413301663,
+            "lower": 0.7766730058222404,
+            "upper": 0.8124705487595554,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.004453681710213777,
+            "lower": -0.00818449501226851,
+            "upper": 0.017009802298002752,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank3",
+          "reference": {
+            "estimate": 0.8236342042755345,
+            "lower": 0.8078356070711215,
+            "upper": 0.8386336866902238,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8280878859857482,
+            "lower": 0.8112767413634476,
+            "upper": 0.8436558456675947,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.004453681710213777,
+            "lower": -0.007674144037780401,
+            "upper": 0.015976798220324107,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank5",
+          "reference": {
+            "estimate": 0.8592636579572447,
+            "lower": 0.844405288456052,
+            "upper": 0.8725672686774345,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.8654988123515439,
+            "lower": 0.8512911843276937,
+            "upper": 0.8788028667443846,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.006235154394299287,
+            "lower": -0.003840291166317028,
+            "upper": 0.0165107059131819,
+            "status": "estimated"
+          }
+        },
+        {
+          "metric": "rank10",
+          "reference": {
+            "estimate": 0.9038004750593824,
+            "lower": 0.8918435605024092,
+            "upper": 0.9142433234421365,
+            "status": "estimated"
+          },
+          "candidate": {
+            "estimate": 0.9049881235154394,
+            "lower": 0.8925280217612678,
+            "upper": 0.9159062613537072,
+            "status": "estimated"
+          },
+          "difference": {
+            "estimate": 0.0011876484560570072,
+            "lower": -0.006800711645792549,
+            "upper": 0.009526644834772254,
+            "status": "estimated"
+          }
+        }
+      ],
+      "ap_changes": {
+        "improved": 1814,
+        "regressed": 1504,
+        "unchanged": 50,
+        "mean_delta": 0.015006189123019003,
+        "positive_contribution": 0.06092700400278008,
+        "negative_contribution": -0.04592081487976108,
+        "quantiles": {
+          "minimum": -0.8915343915343915,
+          "p05": -0.23143853885329627,
+          "p25": -0.05750685737214245,
+          "median": 0.00616688897631901,
+          "p75": 0.08616538749051028,
+          "p95": 0.27083829724561026,
+          "maximum": 0.9811320754716981
+        }
+      },
+      "first_match_changes": {
+        "improved": 573,
+        "regressed": 542,
+        "unchanged": 2253,
+        "rank1_gained": 266,
+        "rank1_lost": 253
+      }
+    }
+  ]
+}

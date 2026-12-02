@@ -1,0 +1,976 @@
+diff --git a/README.md b/README.md
+index 8a48880..410c9a4 100644
+--- a/README.md
++++ b/README.md
+@@ -15,6 +15,7 @@ reproduce CA-Jaccard re-ranking and investigate its camera-aware components.
+ - [Retrieval curves](#6-plot-retrieval-curves)
+ - [Benchmark results](#7-benchmark-results)
+ - [CA-Jaccard reproduction](docs/ca-jaccard-reproduction.md)
++- [Project 3 results](docs/project-3.md)
+ - [Experiment log](docs/experiment-log.md)
+ - [Paired comparisons](docs/paired-comparisons.md)
+ - [Dataset reference](docs/contender-datasets.md)
+@@ -220,6 +221,8 @@ The evaluation directory contains:
+ - `per-query.json`: AP and the one-based first correct rank for every query, in
+   query order.
+ - `camera-metrics.json`: counts, mAP, and Rank-1/2/3/5/10 for each query camera.
++- `result-provenance.json`: ordered gallery records and fingerprints for the saved scores.
++- `manifest.json`: file sizes and hashes for the evaluation outputs.
+ 
+ Aggregate and camera reports also save the re-ranking parameters when enabled.
+ Evaluation saves metric fractions and prints overall and query-camera scores as percentages.
+@@ -298,6 +301,24 @@ uv run reid-baseline status --run results/first-benchmark
+   or invalid results. Valid pending, running, failed, and cancelled records return 0.
+ - A recorded running state does not confirm that the process is still alive.
+ 
++### 4.6. Compare saved evaluations
++
++Use two evaluations with the same queries, gallery, and scoring protocol.
++Choose a new output directory.
++
++```bash
++uv run reid-baseline compare-evaluations \
++  --reference docs/experiments/market1501-bot-k-reciprocal \
++  --candidate docs/experiments/market1501-bot-ca-jaccard/both \
++  --output results/bot-full-vs-k-reciprocal-analysis
++```
++
++The command checks query alignment and rejects conflicting gallery fingerprints.
++Older exports without gallery provenance produce an explicit warning.
++It saves paired identity-bootstrap intervals and query-level changes.
++See the [paired comparisons guide](docs/paired-comparisons.md) for settings,
++outputs, and interpretation.
++
+ ## 5. Evaluation
+ 
+ ### 5.1. Comparing checkpoints
+@@ -349,16 +370,17 @@ uv run reid-baseline plot \
+ 
+ - Writes two PNGs: ranks 1–50 and the full range with a logarithmic horizontal axis.
+ - Reads saved metrics and per-query results; model weights and original images are unnecessary.
++- Checks that per-query scores agree with the summary metrics and available manifests.
+ - Supports direct and re-ranked evaluations; legends identify the re-ranking method.
+ - Comparisons require matching query populations and skipped-query status.
+ - Optionally repeat `--label` once per curve to supply shorter legend labels.
+ - Use descriptive labels for standalone evaluations, which do not record the model architecture.
+ - The output directory must be new. Filenames group plots by dataset, models, and view.
+ 
+-### 6.2. Compare saved evaluations
++### 6.2. Plot CMC curves for multiple evaluations
+ 
+-Repeat `--run` to compare separate evaluation or checkpoint directories.
+-Provide labels in the same order as the results:
++Repeat `--run` to plot separate evaluation or checkpoint directories together.
++Provide labels in the same order as the curves.
+ 
+ ```bash
+ uv run reid-baseline plot \
+@@ -444,31 +466,26 @@ includes all rank metrics, query changes, and CMC curves.
+ 
+ ### 7.5. Paired intervals and AP changes
+ 
+-Compare evaluations with the same queries, gallery, and scoring protocol:
+-
+-```bash
+-uv run reid-baseline compare-evaluations \
+-  --reference docs/experiments/market1501-bot-k-reciprocal \
+-  --candidate docs/experiments/market1501-bot-ca-jaccard/both \
+-  --output results/bot-full-vs-k-reciprocal-analysis
+-```
+-
+-The command saves paired identity-bootstrap intervals and query-level changes.
+-Intervals are conditional on the fixed gallery and ranking graph.
++The paired intervals are conditional on the fixed gallery and ranking graph.
+ 
+ - BoT full-method mAP and Rank-1 gains remain positive within the conditional intervals.
+ - OSNet full-method mAP and Rank-1 difference intervals include zero.
+ - The exploratory OSNet hybrid improves mAP but reduces Rank-5 against camera-aware neighborhoods.
+ 
+ The [results record](docs/experiments/market1501-paired-comparisons/README.md)
+-contains all 19 comparisons. See the [method guide](docs/paired-comparisons.md)
+-for settings, outputs, and interpretation.
++contains all 19 comparisons. To run one, see
++[Compare saved evaluations](#46-compare-saved-evaluations).
++
++### 7.6. OSNet CA-Jaccard follow-ups
++
++The follow-ups vary distance, shuffle camera groups, trace changes to neighbors,
++and repeat one comparison with MSMT17-trained OSNet. See the
++[results and reproduction commands](docs/experiments/market1501-ca-jaccard-followups/README.md).
+ 
+ ## 8. Ideas and potential next steps
+ 
+ ### 8.1. Research
+ 
+-- Investigate [CA-Jaccard transfer, normalization, and camera-label controls](docs/ca-jaccard-reproduction.md#7-further-investigations).
+ - Compare [CAS re-ranking](docs/reranking-literature-review.md#28-cluster-aware-similarity-diffusion) with the existing k-reciprocal and CA-Jaccard baselines.
+ - Investigate SOLIDER and CLIP-ReID as additional person re-identification methods.
+ - Evaluate Duke-trained original BoT ResNet-50/BNNeck on Market-1501 for cross-dataset transfer.
+diff --git a/docs/ca-jaccard-reproduction.md b/docs/ca-jaccard-reproduction.md
+index 20b4773..f6140db 100644
+--- a/docs/ca-jaccard-reproduction.md
++++ b/docs/ca-jaccard-reproduction.md
+@@ -41,6 +41,17 @@ CA-Jaccard changes **matching and ranking** after feature extraction:
+ - **Camera-aware reciprocal neighborhoods:** select neighbors from separate within-camera and cross-camera rankings.
+ - **Camera-aware local query expansion:** combine neighborhood encodings using camera relationships.
+ 
++The paper used the same defaults for clustering and re-ranking. Its reciprocal
++cutoffs are **5 within-camera** and **20 cross-camera**. Local query expansion
++uses **2 within-camera** and **4 cross-camera** neighbors. The authors selected
++these values using mAP sweeps on Market-1501 and MSMT17. The best split for
++top-five camera coverage remains open. [Implementation details](https://arxiv.org/html/2311.10605v2#S4.SS2) · [Parameter analysis](https://arxiv.org/html/2311.10605v2#S4.SS6)
++
++The reference-style implementation reads `k+1` slots from each ranking. A
++cross-camera list excludes the image itself, so a cutoff of 20 examines
++21 candidates. The exact-budget comparison uses five same-camera and
++20 cross-camera candidates, all excluding self.
++
+ The resulting encodings define contextual distances for ranking gallery images.
+ The study keeps pretrained features fixed while comparing ranking methods.
+ Market-trained **Bag of Tricks (BoT)** reproduces the paper’s starting baseline.
+@@ -94,6 +105,11 @@ The comparison reused saved BoT features and supplied identical cosine-distance
+ matrices, camera labels, and recorded settings. This sample check establishes
+ implementation agreement on those inputs; the full-split discrepancy remains unresolved.
+ 
++With custom expansion sizes, this implementation selects the nearest neighbors
++specified by Equation 12. The author code can reach beyond its sorted prefix
++when those sizes exceed the neighborhood partition. The agreement check used
++the recorded study settings.
++
+ Using normalized squared Euclidean inputs instead of cosine changed re-ranked
+ distances by at most `4.2e-7` on this sample. Three query rankings changed, but
+ AP and first-correct ranks remained identical for every query.
+@@ -235,31 +251,52 @@ Potential avenues for exploration appear in the
+ 
+ ## 7. Further investigations
+ 
+-- Keep parameter exploration separate from reproductions using published settings.
+-- Repeat matched direct and ordinary k-reciprocal controls when normalization or distance changes.
++These follow-ups use saved OSNet embeddings and the original Market-1501 gallery.
++The [results record](experiments/market1501-ca-jaccard-followups/README.md)
++contains the measured effects, commands, and settings for each question below.
++
++### 7.1. Distance on fixed embeddings
++
++Does the distance choice change what CA-Jaccard adds over ordinary
++k-reciprocal? Cosine may change which correct cross-camera matches enter the
++neighborhoods, altering the effect of each camera-aware component.
++
++Repeat the five OSNet ranking conditions with cosine on the same embeddings,
++queries, and gallery. Keep filtering and re-ranking settings fixed. Compare each
++variant with ordinary k-reciprocal under the same distance, then compare those
++gains and losses across distances. Testing whether distance explains part of the
++BoT–OSNet difference requires both checkpoints under both distances.
+ 
+-### 7.1. OSNet checkpoint transfer
++### 7.2. Real and shuffled camera groups
+ 
+-Does camera-aware re-ranking behave differently with features transferred from another training dataset?
++Do real camera groups improve retrieval beyond arbitrary groups of the same
++size? The hypothesis is that real groups recover useful cross-camera matches.
+ 
+-- Evaluate MSMT17-trained OSNet-x1.0 on Market-1501 across all five ranking conditions.
+-- Compare direct retrieval, ordinary k-reciprocal, each camera-aware component, and full CA-Jaccard.
+-- Use Market-trained OSNet as the same-architecture reference and fix the distance configuration.
+-- Account for differing training recipes when interpreting checkpoint-transfer comparisons.
++Compare full CA-Jaccard with true assignments, several fixed image-level
++shuffles that preserve group sizes, and ordinary k-reciprocal. Use shuffled
++assignments only in re-ranking and keep true camera IDs for scoring. The
++shuffled runs test whether the actual grouping matters. The ordinary control
++shows whether using camera groups improves on the existing method.
+ 
+-### 7.2. Normalization and distance
++### 7.3. Which neighbors change the ranking?
+ 
+-Do the OSNet gains and regressions change when scoring uses normalized features?
++What changes when we add camera-aware reciprocal neighborhoods to camera-aware
++query expansion? Expansion alone had the highest observed Rank-1 on both
++checkpoints, but the paired Rank-1 intervals against the full method include zero.
+ 
+-- Compare raw squared Euclidean and cosine distances across all five OSNet ranking conditions.
+-- Hold the checkpoint, embeddings, query/gallery population, filtering, and re-ranking parameters fixed.
+-- Assess whether normalization changes gains and regressions relative to ordinary k-reciprocal.
++One hypothesis is that camera-aware neighborhoods drop some correct matches
++that ordinary reciprocal-set expansion would retain. Compare the full method
++with expansion alone, trace correct and incorrect neighbors added or removed,
++and check first-match rank and AP across gains and losses. The earlier
++505 AP regressions describe [neighborhoods-only versus ordinary re-ranking](experiment-log.md#camera-aware-neighborhoods-interpretation).
+ 
+-### 7.3. Camera-label control
++### 7.4. OSNet checkpoint transfer
+ 
+-Do meaningful camera relationships improve ranking beyond arbitrary groups?
++Does a finding from Market-trained OSNet repeat with MSMT17-trained OSNet-x1.0?
++A result that persists with the second checkpoint would show that the effect
++extends beyond the original feature set on Market-1501.
+ 
+-- Compare full CA-Jaccard using true camera assignments and fixed random assignment shuffles.
+-- Preserve camera-group sizes and include ordinary k-reciprocal as the control.
+-- Shuffle assignments only for neighborhood construction; retain true camera labels for evaluation filtering.
+-- Reassign labels across images; renaming camera IDs leaves group membership unchanged.
++Choose the finding and freeze the settings before evaluating the second
++checkpoint. Use the same Market-1501 queries, gallery, and scoring protocol.
++This compares training setups on the same target dataset, with differences
++between training recipes still in play.
+diff --git a/docs/experiment-log.md b/docs/experiment-log.md
+index 198e4c1..6c8e184 100644
+--- a/docs/experiment-log.md
++++ b/docs/experiment-log.md
+@@ -13,6 +13,8 @@
+ | [9](#9-bot-ca-jaccard-ablations) | BoT with full CA-Jaccard | 94.54% | 96.26% |
+ | [10](#10-osnet-ca-jaccard-ablations) | Market-trained OSNet with full CA-Jaccard | 92.72% | 95.58% |
+ | [11](#11-osnet-reciprocal-set-expansion) | OSNet camera-aware neighborhoods with restored reciprocal-set expansion | 93.15% | 95.28% |
++| [12](#12-osnet-ca-jaccard-follow-ups) | OSNet distance, camera groups, neighbor changes, and checkpoint transfer | See results | See results |
++| [13](#13-project-3-expansion-and-query-cameras) | BoT expansion ablation and OSNet query-camera effects | See results | See results |
+ 
+ ## Evaluation setup
+ 
+@@ -392,6 +394,34 @@ comparison on another feature configuration would test its broader usefulness.
+ The [experiment record](experiments/market1501-paired-comparisons/README.md#restored-expansion-diagnostic)
+ includes the saved outcomes and exact code change.
+ 
++## 12. OSNet CA-Jaccard follow-ups
++
++These comparisons reused the same Market-1501 queries and gallery.
++
++- Cosine did not clearly change the CA-Jaccard effects relative to ordinary re-ranking.
++- Real camera groups beat three fixed shuffles by 0.30–0.35 mAP points.
++- At unchanged first rank, 528 queries gained AP and 561 lost AP.
++- Queries losing AP added more other-identity neighbors than queries gaining AP.
++- The mAP point estimate changed sign on MSMT17-trained OSNet.
++
++The [follow-up record](experiments/market1501-ca-jaccard-followups/README.md)
++contains the paired intervals, query examples, and commands.
++
++## 13. Project 3 expansion and query cameras
++
++On BoT, reciprocal-set expansion increased mAP by **0.189 points** with ordinary
++neighborhoods and **0.179 points** with camera-aware neighborhoods. This repeats
++the OSNet mAP gain on the same Market-1501 split. Both BoT comparisons gained
++six net correct first matches, with Rank-1 intervals that include zero.
++
++On OSNet, camera 4 had the only negative mAP point estimates for camera-aware
++versus ordinary neighborhoods at both expansion settings. With expansion on,
++larger AP losses outweighed the more frequent gains. Both intervals include
++zero, making camera 4 a lead for error analysis. Camera 3 gained mAP and net
++correct first matches at both settings.
++
++The [Project 3 results](project-3.md) give the full comparisons and link to the replay.
++
+ ## Reproduce the OSNet comparison
+ 
+ The [compact transfer records](experiments/market1501-osnet-transfer/README.md)
+diff --git a/docs/paired-comparisons.md b/docs/paired-comparisons.md
+index 348ea91..596e2c7 100644
+--- a/docs/paired-comparisons.md
++++ b/docs/paired-comparisons.md
+@@ -16,8 +16,11 @@ uv run reid-baseline compare-evaluations \
+ ```
+ 
+ Both directories need `metrics.json` and `per-query.json`. The command checks
+-that query filenames, identities, cameras, and skip status match. Confirm that
+-both evaluations used the same gallery and scoring protocol.
++that query filenames, identities, cameras, and skip status match. When both
++results record the gallery, their ordered fingerprints must also match. For
++older exports without gallery provenance, the command warns and records that
++gallery identity is unverified. Confirm the gallery and scoring protocol from
++the experiment record before interpreting those results.
+ 
+ ## Read the results
+ 
+diff --git a/src/reid_baseline/analysis.py b/src/reid_baseline/analysis.py
+index b12c383..4441de5 100644
+--- a/src/reid_baseline/analysis.py
++++ b/src/reid_baseline/analysis.py
+@@ -23,12 +23,11 @@ from scipy.stats import bootstrap, DegenerateDataWarning
+ from .artifacts import (
+     ANALYSIS_FILE,
+     FileInfo,
+-    METRICS_FILE,
+-    PER_QUERY_FILE,
+     QUERY_CHANGES_FILE,
+     write_json,
+ )
+ from .evaluation import QueryResult
++from .results import read_saved_scores
+ 
+ AP_CHANGE_TOLERANCE = 1e-12
+ _BATCH_SIZE = 128
+@@ -430,49 +429,21 @@ class AnalysisSource:
+     directory: str
+     metrics: FileInfo
+     per_query: FileInfo
++    gallery_sha256: str | None
++    gallery_status: str
+ 
+ 
+ def _read_scores(directory: Path) -> tuple[tuple[QueryResult, ...], AnalysisSource]:
+     try:
+-        metrics_bytes = (directory / METRICS_FILE).read_bytes()
+-        query_bytes = (directory / PER_QUERY_FILE).read_bytes()
+-        metrics = json.loads(metrics_bytes)
+-        queries = tuple(QueryResult(**row) for row in json.loads(query_bytes))
+-        _validate_queries(queries)
+-        valid = [q for q in queries if q.ap is not None]
+-        if any(
+-            type(metrics[name]) is not int or metrics[name] < 0
+-            for name in ("total_queries", "valid_queries", "skipped_queries")
+-        ):
+-            raise ValueError("Saved query counts must be nonnegative integers.")
+-        counts = (len(queries), len(valid), len(queries) - len(valid))
+-        if counts != (
+-            metrics["total_queries"],
+-            metrics["valid_queries"],
+-            metrics["skipped_queries"],
+-        ):
+-            raise ValueError("Saved counts disagree with query outcomes.")
+-        if not valid:
+-            raise ValueError("At least one evaluated query is required.")
+-        scores = _score_matrix(valid).mean(axis=0)
+-        for name, score in zip(RetrievalMetric, scores, strict=True):
+-            if (
+-                name is RetrievalMetric.MAP
+-                or name is RetrievalMetric.RANK1
+-                or name in metrics
+-            ):
+-                recorded = metrics[name]
+-                if (
+-                    isinstance(recorded, bool)
+-                    or not isinstance(recorded, (float, int))
+-                    or not math.isfinite(recorded)
+-                    or abs(recorded - score) > 1e-12
+-                ):
+-                    raise ValueError(f"Saved {name} disagrees with query outcomes.")
++        saved = read_saved_scores(directory)
++        metrics_bytes, query_bytes = saved.metrics_bytes, saved.query_bytes
++        queries = saved.queries
+         return queries, AnalysisSource(
+             str(directory),
+             FileInfo(len(metrics_bytes), hashlib.sha256(metrics_bytes).hexdigest()),
+             FileInfo(len(query_bytes), hashlib.sha256(query_bytes).hexdigest()),
++            saved.gallery_sha256,
++            saved.gallery_status,
+         )
+     except (OSError, ValueError, TypeError, KeyError) as error:
+         raise ValueError(
+@@ -489,9 +460,9 @@ def save_paired_analysis(
+     """Read saved scores, write a new analysis directory, and print paired changes.
+ 
+     Requires metrics.json and per-query.json in both input directories. Validates
+-    supplied metric values against query outcomes, deriving additional ranks
+-    directly from first matches. Query alignment does not verify the gallery or
+-    scoring implementation. No inputs, original metrics, or manifests are changed.
++    aggregates and available manifests, and rejects known gallery disagreement.
++    Legacy outputs without gallery identity remain usable with an explicit warning.
++    No inputs, original metrics, or manifests are changed.
+ 
+     Raises:
+         ValueError: Inputs, settings, counts, or paired populations disagree.
+@@ -504,14 +475,26 @@ def save_paired_analysis(
+         )
+     a, a_source = _read_scores(reference.expanduser().resolve())
+     b, b_source = _read_scores(candidate.expanduser().resolve())
++    if a_source.gallery_sha256 and b_source.gallery_sha256:
++        if a_source.gallery_sha256 != b_source.gallery_sha256:
++            raise ValueError("Paired analysis requires the same ordered gallery.")
++    if (
++        a_source.gallery_status != "verified"
++        or b_source.gallery_status != "verified"
++    ):
++        warnings.warn(
++            "Gallery compatibility is unverified for at least one legacy result or metadata-only output.",
++            stacklevel=2,
++        )
+     result = analyze_pairs(a, b, settings)
+     record = asdict(result)
+     queries = record.pop("queries")
+     scope = (
+         f"Approximate {settings.confidence_level * 100:g}% pointwise paired identity-bootstrap intervals; "
+         "conditional on the fixed gallery, checkpoint, settings and ranking graph. "
+-        "Query identity/camera/skip alignment is verified; gallery and scoring compatibility "
+-        "must be established from run records. No training-seed or cross-identity graph uncertainty."
++        "Query identity/camera/skip and available gallery records are checked; legacy gallery "
++        "identity may be unverified. Scoring compatibility depends on recorded settings. "
++        "No training-seed or cross-identity graph uncertainty."
+     )
+     payload = {
+         "scope": scope,
+@@ -520,6 +503,16 @@ def save_paired_analysis(
+         "ap_change_tolerance": AP_CHANGE_TOLERANCE,
+         "reference": asdict(a_source),
+         "candidate": asdict(b_source),
++        "gallery_verification": {
++            "status": (
++                "verified match"
++                if a_source.gallery_sha256 and b_source.gallery_sha256
++                and a_source.gallery_status == b_source.gallery_status == "verified"
++                else "unverified"
++            ),
++            "reference": a_source.gallery_status,
++            "candidate": b_source.gallery_status,
++        },
+         "software": {
+             "python": platform.python_version(),
+             "numpy": np.__version__,
+@@ -555,8 +548,6 @@ def save_paired_analysis(
+     print(
+         f"AP: {changes.improved} improved | {changes.regressed} regressed | {changes.unchanged} unchanged"
+     )
+-    print(
+-        "Intervals assume compatible galleries and scoring; rankings were not recomputed."
+-    )
++    print("Intervals use saved rankings; scoring settings were not recomputed.")
+     print(f"Saved analysis: {output}")
+     return result
+diff --git a/src/reid_baseline/artifacts.py b/src/reid_baseline/artifacts.py
+index e7448df..3acba01 100644
+--- a/src/reid_baseline/artifacts.py
++++ b/src/reid_baseline/artifacts.py
+@@ -23,10 +23,95 @@ CAMERA_METRICS_FILE = "camera-metrics.json"
+ COMPARISON_FILE = "comparison.json"
+ EXECUTION_FILE = "execution.json"
+ MANIFEST_FILE = "manifest.json"
++RESULT_PROVENANCE_FILE = "result-provenance.json"
+ ANALYSIS_FILE = "analysis.json"
+ QUERY_CHANGES_FILE = "query-changes.json"
+ 
+ 
++def _canonical_gallery(records: list[Any]) -> list[dict[str, Any]]:
++    """Return ordered path and identity fields used to bind rankings to a gallery."""
++    return [
++        {"path": record["path"], "pid": record["pid"], "camera": record["camera"]}
++        if isinstance(record, Mapping)
++        else {"path": record.path, "pid": record.pid, "camera": record.camera}
++        for record in records
++    ]
++
++
++def gallery_fingerprint(records: list[Any]) -> str:
++    """Hash ordered gallery paths and labels using stable JSON encoding."""
++    encoded = json.dumps(_canonical_gallery(records), separators=(",", ":"), ensure_ascii=True)
++    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
++
++
++def write_result_provenance(
++    directory: Path, gallery: list[Any], *, include_gallery: bool = True
++) -> None:
++    """Bind metric bytes to a gallery, optionally storing its ordered records."""
++    payload = {
++        "schema_version": 1,
++        "gallery_sha256": gallery_fingerprint(gallery),
++        "results": {
++            name: asdict(FileInfo.read(directory / name))
++            for name in (METRICS_FILE, PER_QUERY_FILE)
++        },
++    }
++    if include_gallery:
++        payload["gallery"] = _canonical_gallery(gallery)
++    write_json(directory / RESULT_PROVENANCE_FILE, payload)
++
++
++def read_result_provenance(directory: Path) -> tuple[str | None, str]:
++    """Validate available integrity data and return gallery fingerprint and status.
++
++    New outputs require a manifest. Legacy directories without provenance remain
++    readable, with ordered image metadata used when available.
++    """
++    manifest = directory / MANIFEST_FILE
++    provenance = directory / RESULT_PROVENANCE_FILE
++    images = directory / IMAGES_FILE
++    try:
++        if manifest.is_file():
++            required = {METRICS_FILE, PER_QUERY_FILE, CAMERA_METRICS_FILE}
++            if provenance.is_file():
++                required.add(RESULT_PROVENANCE_FILE)
++            if images.is_file():
++                required.add(IMAGES_FILE)
++            verify_manifest(directory, required)
++        elif (directory / EXECUTION_FILE).is_file():
++            execution = json.loads((directory / EXECUTION_FILE).read_text())
++            if execution.get("state") == "completed":
++                raise ValueError("completed result is missing its integrity manifest")
++        if provenance.is_file():
++            if not manifest.is_file():
++                raise ValueError("result provenance is missing its integrity manifest")
++            value = json.loads(provenance.read_text())
++            if value.get("schema_version") != 1:
++                raise ValueError("unsupported result provenance schema")
++            recorded_fingerprint = value["gallery_sha256"]
++            if "gallery" in value:
++                fingerprint = gallery_fingerprint(value["gallery"])
++            elif images.is_file():
++                fingerprint = gallery_fingerprint(json.loads(images.read_text())["gallery"])
++            else:
++                raise ValueError("gallery records are missing from provenance and images")
++            if fingerprint != recorded_fingerprint:
++                raise ValueError("gallery fingerprint does not match its ordered records")
++            if set(value["results"]) != {METRICS_FILE, PER_QUERY_FILE}:
++                raise ValueError("result provenance must bind metrics and per-query files")
++            for name, expected in value["results"].items():
++                if name not in {METRICS_FILE, PER_QUERY_FILE} or FileInfo.read(directory / name) != FileInfo(**expected):
++                    raise ValueError(f"result provenance does not match {name}")
++            return fingerprint, "verified"
++        if images.is_file():
++            value = json.loads(images.read_text())
++            fingerprint = gallery_fingerprint(value["gallery"])
++            return fingerprint, "verified" if manifest.is_file() else "legacy metadata only (unverified)"
++        return None, "unavailable (legacy output has no gallery identity)"
++    except (OSError, KeyError, TypeError, ValueError) as error:
++        raise ValueError(f"Cannot validate result provenance in {directory}: {error}") from error
++
++
+ def write_json(path: Path, value: Any) -> None:
+     """Serialize a record and create a new JSON file.
+ 
+diff --git a/src/reid_baseline/ca_jaccard.py b/src/reid_baseline/ca_jaccard.py
+index 489c3bf..3036f30 100644
+--- a/src/reid_baseline/ca_jaccard.py
++++ b/src/reid_baseline/ca_jaccard.py
+@@ -31,7 +31,13 @@ def _reciprocal(rank: NDArray[np.int32], index: int, size: int) -> np.ndarray:
+ def _camera_rank(
+     distances: np.ndarray, cameras: np.ndarray, *, within: bool, width: int,
+ ) -> NDArray[np.int32]:
+-    """Retain only the ordered prefix needed from the reference's masked ranking."""
++    """Retain the masked ranking prefix used by the reference implementation.
++
++    Parity with the author's unsorted ``argpartition`` is checked at the study
++    defaults. For custom ``k2`` values, the selected expansion prefix follows
++    this implementation's requested width and is not claimed to match the
++    author's partition ordering.
++    """
+     rank = np.empty((len(cameras), width), dtype=np.int32)
+     positions = range(min(width + 1, len(cameras)))
+     for start in range(0, len(cameras), _RANK_BLOCK_SIZE):
+@@ -123,7 +129,9 @@ def camera_aware_distances(
+     del original
+ 
+     # Even one ranked neighbor need not be self when distances tie.
++    nonempty_encoding = np.any(encoding, axis=1)
+     expanded_encoding = np.empty_like(encoding)
++    unit_mass_expansion = np.empty(count, dtype=bool)
+     for index in range(count):
+         match camera.expansion:
+             case NeighborMode.CAMERA_AWARE:
+@@ -134,9 +142,13 @@ def camera_aware_distances(
+                 assert global_rank is not None
+                 neighbors = global_rank[index, :settings.k2]
+         expanded_encoding[index] = np.mean(encoding[neighbors], axis=0)
++        unit_mass_expansion[index] = bool(np.all(nonempty_encoding[neighbors]))
+     encoding = expanded_encoding
+     del global_rank, intra_rank, inter_rank
+ 
++    # Expanded encodings can have less than unit mass (or be empty) when tied
++    # rankings omit self. Keep their actual mass for weighted Jaccard unions.
++    row_mass = np.asarray(np.sum(encoding, axis=1, dtype=np.float32))
+     inverted = [np.flatnonzero(encoding[:, index]) for index in range(count)]
+     contextual = np.empty((query_count, count), dtype=np.float32)
+     for index in range(query_count):
+@@ -144,7 +156,17 @@ def camera_aware_distances(
+         for neighbor in np.flatnonzero(encoding[index]):
+             shared = inverted[neighbor]
+             overlap[shared] += np.minimum(encoding[index, neighbor], encoding[shared, neighbor])
+-        contextual[index] = 1 - overlap / (2 - overlap)
++        # Preserve the reference's float32 operation for guaranteed unit-mass
++        # averages. Tied neighborhoods can omit empty rows, so use true weighted
++        # union for all other pairs. A zero union means no shared evidence and
++        # receives maximum contextual distance.
++        union = row_mass[index] + row_mass - overlap
++        unit_pairs = unit_mass_expansion[index] & unit_mass_expansion
++        union[unit_pairs] = 2 - overlap[unit_pairs]
++        jaccard = np.zeros(count, dtype=np.float32)
++        positive_union = union > 0
++        jaccard[positive_union] = overlap[positive_union] / union[positive_union]
++        contextual[index] = 1 - jaccard
+     contextual *= 1 - settings.lambda_value
+     contextual += input_rows * settings.lambda_value
+     result = contextual[:, query_count:]
+diff --git a/src/reid_baseline/configuration.py b/src/reid_baseline/configuration.py
+index 04fd7d6..af4d64f 100644
+--- a/src/reid_baseline/configuration.py
++++ b/src/reid_baseline/configuration.py
+@@ -101,8 +101,19 @@ class NeighborMode(StrEnum):
+ class CameraAwareSettings:
+     """Select CA-Jaccard components and their camera-specific neighborhood sizes.
+ 
+-    Defaults follow the paper: reciprocal sizes 5/20 and expansion sizes 2/4.
+-    Either component can use the global ranking for a controlled ablation.
++    Chen et al. (CVPR 2024, Secs. 4.2 and 4.6) used the same defaults for
++    unsupervised clustering and retrieval re-ranking.
++
++    - Reciprocal cutoffs are k1_intra=5 and k1_inter=20 neighbors.
++    - Local query expansion uses k2_intra=2 and k2_inter=4 neighbors.
++
++    The larger cross-camera cutoff gives more candidate slots to other
++    cameras. The paper selected these values using mAP sweeps on Market-1501
++    and MSMT17. The best split for top-five camera coverage remains open.
++
++    This implementation's reciprocal helper reads k+1 entries. A cross-camera
++    list excludes self, so k1_inter=20 examines 21 candidates. Either component
++    can use the global ranking for a controlled ablation.
+     """
+ 
+     neighbors: NeighborMode = NeighborMode.CAMERA_AWARE
+diff --git a/src/reid_baseline/evaluation.py b/src/reid_baseline/evaluation.py
+index ff7e227..c844f5b 100644
+--- a/src/reid_baseline/evaluation.py
++++ b/src/reid_baseline/evaluation.py
+@@ -204,6 +204,19 @@ def _distance_matrix(
+     return result
+ 
+ 
++def _direct_distance_block(
++    query_features: np.ndarray,
++    gallery_features: np.ndarray | torch.Tensor,
++    metric: DistanceMetric,
++) -> np.ndarray:
++    """Score one direct-ranking block through the evaluation distance path."""
++    return _distance_matrix(
++        torch.as_tensor(query_features, dtype=torch.float32),
++        torch.as_tensor(gallery_features, dtype=torch.float32),
++        metric,
++    )
++
++
+ def eligible_gallery_indices(query: ImageRecord, gallery: Sequence[ImageRecord]) -> np.ndarray:
+     """Select gallery entries allowed by the Market-1501 protocol.
+ 
+@@ -308,10 +321,9 @@ def evaluate(
+     results: list[QueryResult] = []
+     for start in range(0, len(queries), batch_size):
+         if contextual is None:
+-            query_tensor = torch.as_tensor(
+-                query_features[start : start + batch_size], dtype=torch.float32,
++            block = _direct_distance_block(
++                query_features[start : start + batch_size], gallery_tensor, distance,
+             )
+-            block = _distance_matrix(query_tensor, gallery_tensor, distance)
+         else:
+             block = contextual[start : start + batch_size]
+         for offset, distances in enumerate(block):
+diff --git a/src/reid_baseline/pipeline.py b/src/reid_baseline/pipeline.py
+index 0417020..3b3a954 100644
+--- a/src/reid_baseline/pipeline.py
++++ b/src/reid_baseline/pipeline.py
+@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
+ import numpy as np
+ from numpy.typing import NDArray
+ 
++from .artifacts import CAMERA_METRICS_FILE, METRICS_FILE, PER_QUERY_FILE, RESULT_PROVENANCE_FILE, write_manifest, write_result_provenance
+ from .configuration import (
+     BenchmarkOptions,
+     CheckpointSpec,
+@@ -444,6 +445,11 @@ def evaluate_extraction(options: EmbeddingEvaluationOptions) -> None:
+     # Invalid inputs and unscorable queries should not leave an empty output directory.
+     output.mkdir(parents=True, exist_ok=False)
+     save_metrics(output, evaluation)
++    write_result_provenance(output, extraction.gallery)
++    write_manifest(
++        output,
++        {CAMERA_METRICS_FILE, METRICS_FILE, PER_QUERY_FILE, RESULT_PROVENANCE_FILE},
++    )
+ 
+     metrics = evaluation.metrics
+     print(f"Ranking method: {evaluation.reranking.label}")
+diff --git a/src/reid_baseline/plotting.py b/src/reid_baseline/plotting.py
+index 0d90d3e..53cc086 100644
+--- a/src/reid_baseline/plotting.py
++++ b/src/reid_baseline/plotting.py
+@@ -1,12 +1,13 @@
+ """Plot CMC curves from saved Market-1501 evaluation results.
+ 
+-Only metric summaries and per-query results are read. Comparisons require the
+-same query population and exclude queries skipped by evaluation.
++Saved result integrity, gallery identity, metric summaries, and per-query scores
++are checked. Comparisons require matching queries and ordered galleries.
+ """
+ 
+ import json
+ import math
+ import re
++import warnings
+ from collections.abc import Sequence
+ from dataclasses import dataclass, replace
+ from pathlib import Path
+@@ -18,9 +19,10 @@ from matplotlib.figure import Figure
+ from matplotlib.ticker import PercentFormatter
+ from numpy.typing import NDArray
+ 
+-from .artifacts import COMPARISON_FILE, METRICS_FILE, PER_QUERY_FILE, SETTINGS_FILE
++from .artifacts import COMPARISON_FILE, SETTINGS_FILE
+ from .configuration import CameraAwareSettings, DistanceMetric, ModelArchitecture, RerankingMethod, RerankingSettings
+ from .evaluation import QueryResult
++from .results import read_saved_scores
+ 
+ 
+ # Keep the two views comparable; color and line style both distinguish curves.
+@@ -43,6 +45,9 @@ class CmcCurve:
+     model: ModelArchitecture | None = None
+     reranking: RerankingMethod = RerankingMethod.NONE
+     camera_aware: CameraAwareSettings | None = None
++    gallery_sha256: str | None = None
++    gallery_status: str = "unavailable (legacy output has no gallery identity)"
++    summary: dict[str, object] | None = None
+ 
+     @property
+     def valid_queries(self) -> int:
+@@ -79,9 +84,9 @@ def _read_curve(directory: Path, label: str, model: ModelArchitecture | None) ->
+     and a distance enum, independent of unrelated summary fields.
+     """
+     try:
+-        metrics = json.loads((directory / METRICS_FILE).read_text())
+-        rows = json.loads((directory / PER_QUERY_FILE).read_text())
+-        queries = tuple(QueryResult(**row) for row in rows)
++        saved = read_saved_scores(directory)
++        gallery_sha256, gallery_status = saved.gallery_sha256, saved.gallery_status
++        metrics, queries = saved.metrics, saved.queries
+         if model is None and (directory / SETTINGS_FILE).is_file():
+             settings = json.loads((directory / SETTINGS_FILE).read_text())
+             model = ModelArchitecture(settings["model"])
+@@ -89,25 +94,9 @@ def _read_curve(directory: Path, label: str, model: ModelArchitecture | None) ->
+         curve = CmcCurve(
+             label, DistanceMetric(metrics["distance"]), queries, model,
+             reranking.method, reranking.camera_aware,
++            gallery_sha256, gallery_status, metrics,
+         )
+ 
+-        for query in queries:
+-            rank = query.first_match_rank
+-            if rank is None:
+-                if query.ap is not None:
+-                    raise ValueError("Skipped queries must have null AP and first-match rank.")
+-            elif type(rank) is not int or rank < 1:
+-                raise ValueError(f"Invalid first-match rank for {query.filename}: {rank}")
+-            elif query.ap is None or not math.isfinite(query.ap) or not 0 <= query.ap <= 1:
+-                raise ValueError(f"Invalid AP for evaluated query: {query.filename}")
+-
+-        if len({q.filename for q in queries}) != len(queries):
+-            raise ValueError("Saved query filenames must be unique.")
+-        counts = (len(queries), curve.valid_queries, curve.skipped_queries)
+-        if counts != (metrics["total_queries"], metrics["valid_queries"], metrics["skipped_queries"]):
+-            raise ValueError("Saved query counts disagree with the metric summary.")
+-        if not curve.valid_queries:
+-            raise ValueError("CMC requires at least one evaluated query.")
+         return curve
+     except (OSError, KeyError, TypeError, ValueError) as error:
+         raise ValueError(f"Cannot read CMC results in {directory}: {error}") from error
+@@ -139,7 +128,35 @@ def load_cmc_curves(
+                         raise ValueError("Benchmark entries must name direct subdirectories.")
+                     model = ModelArchitecture(row["architecture"])
+                     label = f"{model} | {Path(row['checkpoint']).stem}"
+-                    curves.append(_read_curve(child, label, model))
++                    curve = _read_curve(child, label, model)
++                    if "distance" in row and DistanceMetric(row["distance"]) is not curve.distance:
++                        raise ValueError("Benchmark comparison distance disagrees with its child result.")
++                    for name, expected in (curve.summary or {}).items():
++                        if name not in row or name not in {
++                            "mAP", "rank1", "rank2", "rank3", "rank5", "rank10",
++                            "total_queries", "valid_queries", "skipped_queries",
++                        }:
++                            continue
++                        observed = row[name]
++                        if name in {"total_queries", "valid_queries", "skipped_queries"}:
++                            if type(observed) is not int or observed != expected:
++                                raise ValueError(f"Benchmark {name} disagrees with its child result.")
++                        elif (
++                            isinstance(observed, bool)
++                            or not isinstance(observed, (int, float))
++                            or not math.isfinite(observed)
++                            or not isinstance(expected, (int, float))
++                            or abs(observed - expected) > 1e-12
++                        ):
++                            raise ValueError(f"Benchmark {name} disagrees with its child result.")
++                    settings_path = child / SETTINGS_FILE
++                    if settings_path.is_file():
++                        settings = json.loads(settings_path.read_text())
++                        if "model" in settings and ModelArchitecture(settings["model"]) is not model:
++                            raise ValueError("Benchmark architecture disagrees with child settings.")
++                        if "checkpoint" in settings and Path(settings["checkpoint"]).name != row["checkpoint"]:
++                            raise ValueError("Benchmark checkpoint disagrees with child settings.")
++                    curves.append(curve)
+             else:
+                 curves.append(_read_curve(directory, directory.name, None))
+     except (OSError, KeyError, TypeError, ValueError) as error:
+@@ -147,6 +164,16 @@ def load_cmc_curves(
+ 
+     if not curves:
+         raise ValueError("Provide at least one saved evaluation to plot.")
++    known_galleries = [curve.gallery_sha256 for curve in curves if curve.gallery_sha256]
++    if known_galleries and any(value != known_galleries[0] for value in known_galleries[1:]):
++        raise ValueError("CMC comparisons require the same ordered gallery.")
++    if len(known_galleries) != len(curves) or any(
++        curve.gallery_status != "verified" for curve in curves
++    ):
++        warnings.warn(
++            "Gallery compatibility is unverified for at least one legacy result or metadata-only output.",
++            stacklevel=2,
++        )
+     if labels is not None:
+         if len(labels) != len(curves) or any(not label.strip() for label in labels):
+             raise ValueError("Provide one nonempty --label per plotted curve.")
+diff --git a/src/reid_baseline/query.py b/src/reid_baseline/query.py
+index f648f54..7c69c87 100644
+--- a/src/reid_baseline/query.py
++++ b/src/reid_baseline/query.py
+@@ -14,7 +14,7 @@ from numpy.typing import NDArray
+ from .artifacts import EXECUTION_FILE, METRICS_FILE, SCHEMA_VERSION
+ from .configuration import DistanceMetric, RerankingMethod, RerankingSettings
+ from .data import ImageRecord
+-from .evaluation import pairwise_distances, rank_gallery
++from .evaluation import _direct_distance_block, rank_gallery
+ from .execution import ExecutionState
+ from .results import SavedExtraction, load_extraction
+ from .visualization import save_match_grid
+@@ -63,11 +63,20 @@ def rank_query(
+         raise ValueError(f"Query filename is not in the saved query split: {filename}")
+ 
+     query = extraction.queries[index]
+-    scores = pairwise_distances(
+-        extraction.query_features[index : index + 1],
++    # Match the saved evaluation's query block shape. CPU float32 matrix
++    # multiplication can order near-ties differently for a one-row call.
++    batch_size = extraction.settings.batch_size
++    if type(batch_size) is not int or batch_size < 1:
++        raise ValueError(
++            f"Saved extraction has an invalid scoring batch size: {batch_size!r}."
++        )
++    start = (index // batch_size) * batch_size
++    stop = min(start + batch_size, len(extraction.queries))
++    scores = _direct_distance_block(
++        extraction.query_features[start:stop],
+         extraction.gallery_features,
+         distance,
+-    )[0]
++    )[index - start]
+     # Reuse evaluation filtering and tie-breaking before any per-camera selection.
+     order = rank_gallery(query, extraction.gallery, scores)
+     return QueryRanking(query, order, scores[order])
+diff --git a/src/reid_baseline/results.py b/src/reid_baseline/results.py
+index 1e5a014..2d73a56 100644
+--- a/src/reid_baseline/results.py
++++ b/src/reid_baseline/results.py
+@@ -5,6 +5,7 @@ files and writes aggregate and per-query results as JSON.
+ """
+ 
+ import json
++import math
+ from collections.abc import Mapping
+ from dataclasses import asdict, dataclass
+ from pathlib import Path
+@@ -22,9 +23,12 @@ from .artifacts import (
+     MANIFEST_FILE,
+     METRICS_FILE,
+     PER_QUERY_FILE,
++    RESULT_PROVENANCE_FILE,
+     SETTINGS_FILE,
+     verify_manifest,
++    write_result_provenance,
+     write_manifest,
++    read_result_provenance,
+ )
+ from .configuration import (
+     CheckpointSpec,
+@@ -34,7 +38,7 @@ from .configuration import (
+     RerankingMethod,
+ )
+ from .data import ImageRecord, Market1501, MarketSplit, parse_filename
+-from .evaluation import Evaluation, metrics_by_camera
++from .evaluation import Evaluation, QueryResult, _aggregate_metrics, metrics_by_camera
+ from .execution import ExecutionState
+ 
+ 
+@@ -374,8 +378,9 @@ def finish_evaluation(
+     if saved_cameras != _camera_report(evaluation):
+         raise ValueError("Saved camera metrics do not match the evaluation.")
+ 
++    write_result_provenance(directory, dataset.gallery, include_gallery=False)
+     # New reports are inventoried; the core reuse requirements stay unchanged.
+-    write_manifest(directory, EVALUATION_FILES | {CAMERA_METRICS_FILE})
++    write_manifest(directory, EVALUATION_FILES | {CAMERA_METRICS_FILE, RESULT_PROVENANCE_FILE})
+ 
+ 
+ def _camera_report(evaluation: Evaluation) -> dict[str, object]:
+@@ -400,6 +405,84 @@ def _evaluation_metadata(evaluation: Evaluation) -> dict[str, object]:
+     assert_never(evaluation.reranking.method)
+ 
+ 
++@dataclass(frozen=True)
++class SavedScores:
++    """Decoded metric and per-query outputs after shared integrity checks."""
++
++    metrics: dict[str, Any]
++    queries: tuple[QueryResult, ...]
++    metrics_bytes: bytes
++    query_bytes: bytes
++    gallery_sha256: str | None
++    gallery_status: str
++
++
++def read_saved_scores(directory: Path) -> SavedScores:
++    """Decode and cross-check saved aggregates, queries, manifests, and bindings."""
++    gallery_sha256, gallery_status = read_result_provenance(directory)
++    try:
++        metrics_bytes = (directory / METRICS_FILE).read_bytes()
++        query_bytes = (directory / PER_QUERY_FILE).read_bytes()
++        metrics = json.loads(metrics_bytes)
++        queries = tuple(QueryResult(**row) for row in json.loads(query_bytes))
++        if not isinstance(metrics, dict) or not queries:
++            raise ValueError("Metrics must be an object with at least one query.")
++        for name in ("total_queries", "valid_queries", "skipped_queries"):
++            if type(metrics.get(name)) is not int or metrics[name] < 0:
++                raise ValueError("Saved query counts must be nonnegative integers.")
++        if len({query.filename for query in queries}) != len(queries):
++            raise ValueError("Saved query filenames must be unique.")
++        for query in queries:
++            if (
++                not isinstance(query.filename, str)
++                or not query.filename.strip()
++                or type(query.pid) is not int
++                or query.pid < 0
++                or type(query.camera) is not int
++                or query.camera < 0
++            ):
++                raise ValueError("Saved query identity fields are invalid.")
++            if query.first_match_rank is None:
++                if query.ap is not None:
++                    raise ValueError("Skipped queries must have null AP and rank.")
++            elif (
++                type(query.first_match_rank) is not int
++                or query.first_match_rank < 1
++                or isinstance(query.ap, bool)
++                or not isinstance(query.ap, (float, int))
++                or not math.isfinite(query.ap)
++                or not 0 <= query.ap <= 1
++            ):
++                raise ValueError(f"Invalid saved AP or rank for {query.filename}.")
++        if not any(query.ap is not None for query in queries):
++            raise ValueError("At least one evaluated query is required.")
++        aggregate = _aggregate_metrics(queries)
++        if (
++            aggregate.total_queries,
++            aggregate.valid_queries,
++            aggregate.skipped_queries,
++        ) != tuple(metrics[name] for name in ("total_queries", "valid_queries", "skipped_queries")):
++            raise ValueError("Saved query counts disagree with the metric summary.")
++        scores = {name: getattr(aggregate, name) for name in (
++            "mAP", "rank1", "rank2", "rank3", "rank5", "rank10"
++        )}
++        for name, expected in scores.items():
++            if name in {"mAP", "rank1"} or name in metrics:
++                recorded = metrics[name]
++                if (
++                    isinstance(recorded, bool)
++                    or not isinstance(recorded, (int, float))
++                    or not math.isfinite(recorded)
++                    or abs(recorded - expected) > 1e-12
++                ):
++                    raise ValueError(f"Saved {name} disagrees with per-query outcomes.")
++        return SavedScores(
++            metrics, queries, metrics_bytes, query_bytes, gallery_sha256, gallery_status
++        )
++    except (OSError, KeyError, TypeError, ValueError) as error:
++        raise ValueError(f"Cannot read saved evaluation in {directory}: {error}") from error
++
++
+ def save_metrics(directory: Path, evaluation: Evaluation) -> None:
+     """Write overall, per-query, and query-camera results as JSON.
+ 

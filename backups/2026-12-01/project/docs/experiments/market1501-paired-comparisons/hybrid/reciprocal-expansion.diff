@@ -1,0 +1,27 @@
+--- production
++++ private-hybrid
+@@ -89,7 +89,7 @@
+     original = original.T
+     global_rank = None
+     if camera.neighbors is NeighborMode.GLOBAL or camera.expansion is NeighborMode.GLOBAL:
+-        width = max(settings.k1 + 1 if camera.neighbors is NeighborMode.GLOBAL else 0,
++        width = max(settings.k1 + 1,
+                     settings.k2 if camera.expansion is NeighborMode.GLOBAL else 0)
+         global_rank = _global_rank(original, width)
+     intra_rank = inter_rank = None
+@@ -117,6 +117,15 @@
+                     if len(np.intersect1d(half, reciprocal)) > 2 / 3 * len(half):
+                         expanded.append(half)
+                 neighbors = np.unique(np.concatenate(expanded))
++        # Diagnostic intervention: ordinary expansion of camera-aware seeds.
++        assert global_rank is not None
++        reciprocal = neighbors
++        expanded = [reciprocal]
++        for candidate in reciprocal:
++            half = _reciprocal(global_rank, candidate, int(np.around(settings.k1 / 2.0)))
++            if len(np.intersect1d(half, reciprocal)) > 2 / 3 * len(half):
++                expanded.append(half)
++        neighbors = np.unique(np.concatenate(expanded))
+         weight = np.exp(-original[index, neighbors])
+         encoding[index, neighbors] = weight / np.sum(weight)
+     input_rows = original[:query_count].copy()

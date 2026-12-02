@@ -1,0 +1,13 @@
+M	README.md
+M	docs/ca-jaccard-reproduction.md
+M	docs/experiment-log.md
+M	docs/paired-comparisons.md
+M	src/reid_baseline/analysis.py
+M	src/reid_baseline/artifacts.py
+M	src/reid_baseline/ca_jaccard.py
+M	src/reid_baseline/configuration.py
+M	src/reid_baseline/evaluation.py
+M	src/reid_baseline/pipeline.py
+M	src/reid_baseline/plotting.py
+M	src/reid_baseline/query.py
+M	src/reid_baseline/results.py

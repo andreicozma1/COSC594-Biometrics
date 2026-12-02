@@ -1,0 +1,26 @@
+{
+  "distance": "cosine",
+  "reranking": {
+    "method": "ca_jaccard",
+    "k1": 20,
+    "k2": 6,
+    "lambda_value": 0.3,
+    "camera_aware": {
+      "neighbors": "camera_aware",
+      "expansion": "global",
+      "k1_intra": 5,
+      "k1_inter": 20,
+      "k2_intra": 2,
+      "k2_inter": 4
+    }
+  },
+  "mAP": 0.9436782518165958,
+  "rank1": 0.956353919239905,
+  "rank2": 0.9706057007125891,
+  "rank3": 0.9750593824228029,
+  "rank5": 0.9792161520190024,
+  "rank10": 0.9860451306413301,
+  "total_queries": 3368,
+  "valid_queries": 3368,
+  "skipped_queries": 0
+}

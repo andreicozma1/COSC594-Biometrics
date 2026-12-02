@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_ms_d_c.pth/embeddings.npz",
+    "sha256": "65c62b4e0c2e0b4369e5d7e5491dfce03fdaea5bd6f52908f1e88a10682f52d3",
+    "pre_deletion_evidence": {
+      "log": "/Users/acozma/.codex/sessions/2026/12/01/rollout-2026-12-01T13-35-36-01a232e4-0e0a-7af2-b5d4-4d6ab2e92e7c.jsonl",
+      "line": 960,
+      "time": "2026-12-01T19:14:02.445Z"
+    }
+  },
+  {
+    "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+    "sha256": "5719fc78c7b32fa4fd1537bf092235155bc92a9eb387da370b1eaabb1946eda6",
+    "pre_deletion_evidence": {
+      "log": "/Users/acozma/.codex/sessions/2026/12/01/rollout-2026-12-01T13-35-36-01a232e4-0e0a-7af2-b5d4-4d6ab2e92e7c.jsonl",
+      "line": 960,
+      "time": "2026-12-01T19:14:02.445Z"
+    }
+  },
+  {
+    "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ms_d_c.pth/embeddings.npz",
+    "sha256": "c672249b9c8f651ca2be85ae21c3b1a90709b0f61058f44c7721e22041ed5952",
+    "pre_deletion_evidence": {
+      "log": "/Users/acozma/.codex/sessions/2026/12/01/rollout-2026-12-01T13-35-36-01a232e4-0e0a-7af2-b5d4-4d6ab2e92e7c.jsonl",
+      "line": 960,
+      "time": "2026-12-01T19:14:02.445Z"
+    }
+  },
+  {
+    "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+    "sha256": "42d8c22a9c3daf894822d99a356824b7296234eb828afbb08d1aa92ea5e94b07",
+    "pre_deletion_evidence": {
+      "log": "/Users/acozma/.codex/sessions/2026/10/24/rollout-2026-10-24T00-36-18-01a16c31-fdea-7523-8317-4e882e1435e3.jsonl",
+      "line": 5104,
+      "time": "2026-10-30T20:51:13.219Z"
+    }
+  },
+  {
+    "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/embeddings.npz",
+    "sha256": "74b64cbcae33e367fd08b02845c390cf137eab7645f57f613ab75bedff11dc48",
+    "pre_deletion_evidence": {
+      "log": "/Users/acozma/.codex/sessions/2026/10/24/rollout-2026-10-24T00-36-18-01a16c31-fdea-7523-8317-4e882e1435e3.jsonl",
+      "line": 6947,
+      "time": "2026-11-04T23:57:33.530Z"
+    }
+  }
+]

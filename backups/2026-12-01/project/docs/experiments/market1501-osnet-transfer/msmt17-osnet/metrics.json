@@ -1,0 +1,10 @@
+{
+  "distance": "squared_euclidean",
+  "mAP": 0.37367918204910644,
+  "rank1": 0.6633016627078385,
+  "rank5": 0.8028503562945368,
+  "rank10": 0.8574821852731591,
+  "total_queries": 3368,
+  "valid_queries": 3368,
+  "skipped_queries": 0
+}

@@ -1,0 +1,143 @@
+{
+  "experiment": "Market-1501 BoT direct retrieval",
+  "status": "completed",
+  "code_revision": "2aa36e0c76dd4be6a7a21e6d44a91a6f26aad999",
+  "dependency_lock_sha256": "2c78ad50c4ffaed6384fb61aec0bacaa0c751f319fc9b5f645b3435936de5891",
+  "checkpoint": {
+    "filename": "market_resnet50_model_120_rank1_945.pth",
+    "bytes": 100486291,
+    "sha256": "ce179f4f5b1458f6bc5309ab23700c430c4b51bc60b573ddddf59479673137d0",
+    "source_folder": "https://drive.google.com/drive/folders/1hn0sXLZ5yJcxtmuY-ItQfYD7hBtHwt7A",
+    "archive_sha256": "733b3d21863a6f08c21a05cd7907f838fcf6e8c0d3425226f50d58bad1e3480f",
+    "archive_segment_count": 45
+  },
+  "model": {
+    "architecture": "bot_resnet50",
+    "feature_layer": "bnneck",
+    "embedding_dimensions": 2048,
+    "feature_normalization_after_extraction": false,
+    "preprocessing": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "color": "RGB",
+      "height": 256,
+      "width": 128,
+      "interpolation": "bilinear"
+    },
+    "distance": "cosine",
+    "distance_normalization": "L2 within cosine calculation",
+    "batch_size": 64
+  },
+  "dataset": {
+    "name": "Market-1501",
+    "protocol": "standard single-query",
+    "raw_queries": 3368,
+    "raw_gallery": 19732,
+    "queries": 3368,
+    "gallery_after_junk_removal": 15913,
+    "junk_identity": -1,
+    "retained_distractor_identity": 0,
+    "per_query_exclusion": "same identity and camera",
+    "tie_breaking": "gallery filename order",
+    "ordered_record_sha256": "a117ce2fddfaf6658f82fc18ed64f7c49201ed6a5dfc5e8c78470dbc90c10689"
+  },
+  "environment": {
+    "hardware": "Apple M5",
+    "memory_bytes": 25769803776,
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.12.12",
+    "torch": "2.14.0",
+    "torchvision": "0.29.0",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.1",
+    "mps_built": true,
+    "mps_available": true,
+    "torch_threads": 4,
+    "dtype": "float32"
+  },
+  "execution": {
+    "extraction_device": "mps",
+    "evaluation_device": "cpu",
+    "installed_package_versions_match_lock": true,
+    "timings": {
+      "extraction": {
+        "wall_seconds": 110.2,
+        "user_seconds": 11.79,
+        "system_seconds": 5.72,
+        "peak_process_rss_bytes": 791773184
+      },
+      "evaluation": {
+        "wall_seconds": 87.96,
+        "user_seconds": 81.72,
+        "system_seconds": 2.52,
+        "peak_process_rss_bytes": 732168192
+      }
+    },
+    "combined_command_wall_seconds": 198.16,
+    "memory_measurement": "macOS /usr/bin/time -l maximum resident set size; does not measure total GPU or unified-memory peak"
+  },
+  "metrics": {
+    "distance": "cosine",
+    "mAP": 0.8594719002816965,
+    "rank1": 0.9462589073634204,
+    "rank2": 0.9658551068883611,
+    "rank3": 0.9735748218527316,
+    "rank5": 0.982185273159145,
+    "rank10": 0.9899049881235155,
+    "total_queries": 3368,
+    "valid_queries": 3368,
+    "skipped_queries": 0
+  },
+  "published_reference": {
+    "source": "https://openaccess.thecvf.com/content/CVPR2024/papers/Chen_CA-Jaccard_Camera-aware_Jaccard_Distance_for_Person_Re-identification_CVPR_2024_paper.pdf",
+    "table": 2,
+    "model": "BoT",
+    "reported_percentage_precision": 1,
+    "metrics": {
+      "mAP": 0.859,
+      "rank1": 0.945
+    },
+    "difference_percentage_points": {
+      "mAP": 0.047190028169652454,
+      "rank1": 0.12589073634204917
+    }
+  },
+  "project_1_reference": {
+    "model": "osnet_x1_0",
+    "training_data": "Market-1501",
+    "distance": "squared_euclidean",
+    "checkpoint_sha256": "2809d3227f7d078f6045f7feb874a34d0684f0e0057b264b99adccf7d4519154",
+    "source_results": "results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter",
+    "original_producer_code_revision": null,
+    "ordered_query_and_gallery_records_match": true,
+    "paired_outcomes": {
+      "ap_improved": 1775,
+      "ap_regressed": 999,
+      "ap_unchanged": 594,
+      "rank1_corrected": 84,
+      "rank1_lost": 75,
+      "osnet_last_first_match_rank": 3867,
+      "bot_last_first_match_rank": 6725
+    },
+    "difference_percentage_points": {
+      "mAP": 3.397548323431665,
+      "rank1": 0.26722090261283027,
+      "rank5": 0.3859857482185314,
+      "rank10": 0.3859857482185314
+    },
+    "comparison_scope": "Different architectures, training recipes, and distances; a configuration comparison."
+  },
+  "commands": {
+    "extract": "uv run --locked --no-sync reid-baseline extract --dataset-root datasets/Market-1501-v15.09.15 --checkpoint checkpoints/market_resnet50_model_120_rank1_945.pth --architecture bot_resnet50 --device mps --batch-size 64 --output results/2026-10-24/bot-market1501-direct/extraction",
+    "evaluate": "uv run --locked --no-sync reid-baseline evaluate --extraction results/2026-10-24/bot-market1501-direct/extraction --distance cosine --batch-size 64 --output results/2026-10-24/bot-market1501-direct/evaluation",
+    "plot": "uv run --locked --no-sync reid-baseline plot --run docs/experiments/market1501-bot-direct/osnet-market-reference --label 'OSNet-x1.0' --run docs/experiments/market1501-bot-direct/bot --label 'BoT ResNet-50 BNNeck' --output results/2026-10-24/bot-market1501-direct/curves"
+  }
+}

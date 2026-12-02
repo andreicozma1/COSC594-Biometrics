@@ -1,0 +1,93 @@
+{
+  "contrast": "camera-aware augmentation gain minus ordinary augmentation gain",
+  "units": "score fractions",
+  "settings": {
+    "resamples": 10000,
+    "confidence_level": 0.95,
+    "seed": 0
+  },
+  "sources": {
+    "ordinary-off": {
+      "directory": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/bot/global-off",
+      "metrics": {
+        "bytes": 564,
+        "sha256": "14b579d6fce55d9d1ea79be8366b56eec046e98aaff4196189659148f95fe6d1"
+      },
+      "per_query": {
+        "bytes": 439946,
+        "sha256": "c72563d2b638918567bd71b141af439fa1f0f356b6ea383923c3820a50a2b75e"
+      }
+    },
+    "ordinary-on": {
+      "directory": "docs/experiments/market1501-bot-ca-jaccard/expansion",
+      "metrics": {
+        "bytes": 564,
+        "sha256": "2fce4f827519dd8ce2b62d0122203d3d324aca88f8599ae718f82a590fa0ddcc"
+      },
+      "per_query": {
+        "bytes": 327945,
+        "sha256": "c5fc3eb5831e47bed37e268e7b67a756ad8efc00b5e0ad7814849084f3a03974"
+      }
+    },
+    "camera-off": {
+      "directory": "docs/experiments/market1501-bot-ca-jaccard/both",
+      "metrics": {
+        "bytes": 570,
+        "sha256": "1fe57903c9ff8d05116b1d70ec783220e615c0be4f356151c2747c6f785bab9a"
+      },
+      "per_query": {
+        "bytes": 327852,
+        "sha256": "804f468a19f9f392627f89fad1b0e3336fd9a122d26ffc0c1d6502794d2c8e11"
+      }
+    },
+    "camera-on": {
+      "directory": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/bot/camera-on",
+      "metrics": {
+        "bytes": 569,
+        "sha256": "d1cfef86c9799bd6bf19a3a295934324222b1193244519ac62d957d9649acd73"
+      },
+      "per_query": {
+        "bytes": 438396,
+        "sha256": "aab64eee35b7041b91c70bbb15633173b22e93ed2e8353f3b6b505f71328a6fa"
+      }
+    }
+  },
+  "metrics": {
+    "mAP": {
+      "estimate": -0.00010593974801419162,
+      "lower": -0.000691775654507279,
+      "upper": 0.0005241166116157684,
+      "status": "estimated"
+    },
+    "rank1": {
+      "estimate": 0.0,
+      "lower": -0.0029430744448194525,
+      "upper": 0.002954488063873081,
+      "status": "estimated"
+    },
+    "rank2": {
+      "estimate": 0.0002969121140142518,
+      "lower": -0.0026857654431512983,
+      "upper": 0.0032584768704620034,
+      "status": "estimated"
+    },
+    "rank3": {
+      "estimate": 0.0035629453681710215,
+      "lower": 0.0015036153478977434,
+      "upper": 0.006824283754835883,
+      "status": "estimated"
+    },
+    "rank5": {
+      "estimate": 0.0,
+      "lower": -0.0014746067753280572,
+      "upper": 0.0014835047159253282,
+      "status": "estimated"
+    },
+    "rank10": {
+      "estimate": 0.0,
+      "lower": -0.001482245498191231,
+      "upper": 0.0014867677668748143,
+      "status": "estimated"
+    }
+  }
+}

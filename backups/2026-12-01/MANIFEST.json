@@ -1,0 +1,1987 @@
+{
+  "backup_date": "2026-12-01",
+  "git_baseline": "916c19ce65da39c3fa4c175129610bb7c564244a",
+  "recovered_tracked_diff_sha256": "c8706bb95a0aec43ee354632fc7316055c02bb13a4e5d85a553d4b319361bfb4",
+  "copies": [
+    {
+      "backup_path": "embedding-provenance/osnet-ain-msmt17.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/manifest.json",
+      "kind": "file",
+      "bytes": 737,
+      "sha256": "e64bff793a4cd35f848f8b9e8e28388b31562e406992d8a592c2e42b9b2e5c66",
+      "mode": 420
+    },
+    {
+      "backup_path": "embedding-provenance/osnet-ain-three-source.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_ms_d_c.pth/manifest.json",
+      "kind": "file",
+      "bytes": 737,
+      "sha256": "12be9834fff18154895976cb095b1e58d6919230ea035ea91784a874760d5aad",
+      "mode": 420
+    },
+    {
+      "backup_path": "embedding-provenance/osnet-plain-market1501.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/manifest.json",
+      "kind": "file",
+      "bytes": 737,
+      "sha256": "37628cc6c539257acef5d46a167768caa839295c45a5a3f0395c1bd3ad5157f1",
+      "mode": 420
+    },
+    {
+      "backup_path": "embedding-provenance/osnet-plain-msmt17.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/manifest.json",
+      "kind": "file",
+      "bytes": 737,
+      "sha256": "cb62015063f738e949f6f52e39eb4c54f80f2d2ae66d166d3f14063ec8253ba1",
+      "mode": 420
+    },
+    {
+      "backup_path": "embedding-provenance/osnet-plain-three-source.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ms_d_c.pth/manifest.json",
+      "kind": "file",
+      "bytes": 737,
+      "sha256": "aff97c7a89830e3cceec5e2116a086ca16388878302cae7d57f624ac4868ae6e",
+      "mode": 420
+    },
+    {
+      "backup_path": "presentations/Camera Context in Person Retrieval.pdf",
+      "source_path": "/Users/acozma/.codex/visualizations/2026/12/01/01a23256-a8b5-7cb2-8bb1-af91e9d74355/cosc594-project-3/Camera Context in Person Retrieval.pdf",
+      "kind": "file",
+      "bytes": 11649203,
+      "sha256": "0d312aab8052f28d74e28bedd717c9b0a7348ec606f3f2a1651dbf800990edc0",
+      "mode": 420
+    },
+    {
+      "backup_path": "presentations/Camera Context in Person Retrieval.pptx",
+      "source_path": "/Users/acozma/.codex/visualizations/2026/12/01/01a23256-a8b5-7cb2-8bb1-af91e9d74355/cosc594-project-3/Camera Context in Person Retrieval.pptx",
+      "kind": "file",
+      "bytes": 6489133,
+      "sha256": "096c73e0b36e59df22afd8899b625b459015745b203201e99af36636c75cf8a2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-29/paired-identity-bootstrap/run_campaign.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-29/paired-identity-bootstrap/run_campaign.py",
+      "kind": "file",
+      "bytes": 7393,
+      "sha256": "29d4086a75bf427d1456041375dfe85f3b1f3de2afca274dafa76cbe61608dd8",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-29/paired-identity-bootstrap/summarize.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-29/paired-identity-bootstrap/summarize.py",
+      "kind": "file",
+      "bytes": 11021,
+      "sha256": "c607df097aabf1eaea0697243e0a3c52653795a290cc94c1a64cf45136f52012",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-29/paired-identity-bootstrap/task.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-29/paired-identity-bootstrap/task.md",
+      "kind": "file",
+      "bytes": 4507,
+      "sha256": "99ab470c5b1c4bd66c23d65201b92aaf7d383f791bbca0376e82e78b90360122",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-30/paired-comparison-record/export_record.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-30/paired-comparison-record/export_record.py",
+      "kind": "file",
+      "bytes": 4349,
+      "sha256": "bd8e3fd55cd36612b266b6b5917ca3fc5a499145f882b2d7f10af1ad9f459160",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-30/paired-comparison-record/task.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-30/paired-comparison-record/task.md",
+      "kind": "file",
+      "bytes": 2920,
+      "sha256": "cc7b9d634aa71c3f940f96e159f4a5756538c08437739e5c4ce25cc365dad694",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-30/paired-comparison-record/verify_record.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-30/paired-comparison-record/verify_record.py",
+      "kind": "file",
+      "bytes": 6929,
+      "sha256": "61190d5120adb3c9053df1708d32a37093ed15ebb6aa3bc0e703114fa4df0490",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-10-30/paired-comparison-record/write_tables.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-10-30/paired-comparison-record/write_tables.py",
+      "kind": "file",
+      "bytes": 7541,
+      "sha256": "ea51b4e3713a17cd285244a48e59887e0f6856ba68ef31d026416b6eed809cc2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/analyze.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/analyze.sh",
+      "kind": "file",
+      "bytes": 1048,
+      "sha256": "efe79587bbca555e7911c66d4469a34c4ce8990375018e7969060fd87fae78b1",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/analyze-paired.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/analyze-paired.py",
+      "kind": "file",
+      "bytes": 9889,
+      "sha256": "930f89cef072e9af79cde579c80ce1dffe252050cb40aa9dc7ad2a0d440783d2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/bot/global-off/intervention.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/bot/global-off/intervention.json",
+      "kind": "file",
+      "bytes": 774,
+      "sha256": "18241016b3627b52669da0119f75a3c63e9664597b083c75e700fc92b2e22737",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/design.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/design.md",
+      "kind": "file",
+      "bytes": 1829,
+      "sha256": "3d74c7cdcd7c237612b397fb45bdb46dd1c3e785c9afb13572d4fa8cb3c5f326",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/replay-bot.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/replay-bot.py",
+      "kind": "file",
+      "bytes": 11300,
+      "sha256": "84d95291236c473674e6421a8f0e8d1279d323533eb0ef07cd9e2d7d330a2b79",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/replay.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/replay.sh",
+      "kind": "file",
+      "bytes": 564,
+      "sha256": "3ee765122fb1183604ca1c9a0b710ee6471eb943c823e49ff0184136ae8dfeed",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/report.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/bot-repeat-and-osnet-camera/report.md",
+      "kind": "file",
+      "bytes": 5155,
+      "sha256": "754e5d41bb9a6b8a2e1f80dace83e3b3616d1d4610b6d6d03fa78c9d7a165101",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/design.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/design.md",
+      "kind": "file",
+      "bytes": 1582,
+      "sha256": "474b59881f1ffdf3b8fb11fc73e38948566298176649dc610bbc21bc7ec4043b",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/README.md",
+      "kind": "file",
+      "bytes": 5559,
+      "sha256": "838c928d9dd99b42e8d06f7b81aec09bb8019c14fc8fa4eb28192b2a9a2e5218",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/README.md",
+      "kind": "file",
+      "bytes": 4982,
+      "sha256": "5af211f0bcfe32307de153e6764e00602e38c3caef76a6a7bb5918bdfa659834",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/README.md",
+      "kind": "file",
+      "bytes": 4519,
+      "sha256": "4612f2aa9484a715899e760731545a313c64feb60dd1d41022b63e02d9b70764",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/figures/camera-pairs.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/figures/camera-pairs.json",
+      "kind": "file",
+      "bytes": 126979,
+      "sha256": "2c3188587f536ad610ae2b794f73ec4bbad7debb94b88bdce62b1e07c417afd7",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/figures/paired-summary.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/figures/paired-summary.json",
+      "kind": "file",
+      "bytes": 5306,
+      "sha256": "86ea0cb03f9f7653fe0a69a8ec599d323dc56d4adc83333d2f3067faf1635893",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/plot-encoders.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/plot-encoders.py",
+      "kind": "file",
+      "bytes": 11022,
+      "sha256": "7a2c8a3b35b5a6f395c3c249b8edd5d5f640c0a68a2c9eb59e3ebc7e9ba01af2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/replay-bot.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/bot-comparison/replay-bot.py",
+      "kind": "file",
+      "bytes": 8495,
+      "sha256": "560e84baa28a3dc5dabdb27783a90333a2a1b8b71fa18aac3ed13d90f890540f",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/camera-shuffle/protocol.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/camera-shuffle/protocol.md",
+      "kind": "file",
+      "bytes": 2313,
+      "sha256": "0a17ea75c1f8e9cfd6bce420ceba1959eda4c7d50928b172071114d158122d4c",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/camera-shuffle/run.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/camera-shuffle/run.py",
+      "kind": "file",
+      "bytes": 16974,
+      "sha256": "5a20249236c9d85e431f177359103144c0bef6093ab33862670190b2509a5f27",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/matched-kernel.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/matched-kernel.py",
+      "kind": "file",
+      "bytes": 8423,
+      "sha256": "e9d9e70abafb1e543485617671232611b1e53f9fcc2546600f58c1d346959451",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/plot-matched.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/plot-matched.py",
+      "kind": "file",
+      "bytes": 10720,
+      "sha256": "17f9744b6a380e7af50fcc8813e9c521b15fa669e190664367ccfd7bab795c4c",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/replay-matched.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/matched-neighbor-budget/replay-matched.py",
+      "kind": "file",
+      "bytes": 8332,
+      "sha256": "232ba90120623f64dc6dfc2bbc67c713d0b739460e1a437b11b71ca73b0b31cd",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/plot-results.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/plot-results.py",
+      "kind": "file",
+      "bytes": 23393,
+      "sha256": "7e95b57c5ee14d3832881c685d3c8082d058e1ea69a835141efa6d183e31acc1",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/replay-ranks.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/osnet-camera-pairs/replay-ranks.py",
+      "kind": "file",
+      "bytes": 7140,
+      "sha256": "5621af81e8d410086a4e8c5b5bcec6c25d040537519e9687f2ded1956c3e9ae2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/run-arm.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/run-arm.py",
+      "kind": "file",
+      "bytes": 3022,
+      "sha256": "ce56bb555f9d1d8ff4acf337f61a25314c4526a7d2d90bb69628188343700b85",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/run.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/run.sh",
+      "kind": "file",
+      "bytes": 3893,
+      "sha256": "152f7e31f7be38f189a9ff90737afe948f0be1e2ae91c82f3259d896c28809de",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/summarize.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/summarize.py",
+      "kind": "file",
+      "bytes": 3319,
+      "sha256": "0f7e125a65b31118a654a2e8f07081b76a1bf4980d52894fd287a32926f13fca",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/camera-control-design.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/camera-control-design.md",
+      "kind": "file",
+      "bytes": 1962,
+      "sha256": "e3b5c4f88de00e8f991253edc31b1705e6e770865f1f7b1b1d1ced03467362bb",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/camera-control.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/camera-control.py",
+      "kind": "file",
+      "bytes": 3608,
+      "sha256": "c7fce2aaf782a193d39d866f3dfa64588a0c85ac3b2c4d4ac75eb928303e625c",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/run-camera.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/run-camera.sh",
+      "kind": "file",
+      "bytes": 861,
+      "sha256": "3bb37fb90cef7a8a4de3030a6d601f66cc5f9bfc36463a636d4136f25e9b63a3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/run-transfer.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/run-transfer.sh",
+      "kind": "file",
+      "bytes": 1469,
+      "sha256": "157b75bda8b822512ea737e18bbc06143242ebb555a5477a4520ebe92a0cf179",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/summarize-camera.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/summarize-camera.py",
+      "kind": "file",
+      "bytes": 3732,
+      "sha256": "fb5675777a22607ce85984057ef454c2843875f43cc95071f2fcf60c25417b26",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/summarize-distance.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/summarize-distance.py",
+      "kind": "file",
+      "bytes": 5712,
+      "sha256": "bd6a8fe0183eca70e5b75e79ab2cd2080042996fa5245d5c0b55375281ffb4f0",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/summarize-transfer.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/summarize-transfer.py",
+      "kind": "file",
+      "bytes": 4980,
+      "sha256": "e981c8fdb67527833d2bbbd92844f8a160fce512df504ca4acee82ddeb1e5a33",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/trace-expansion.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/trace-expansion.py",
+      "kind": "file",
+      "bytes": 9894,
+      "sha256": "5a50f4d938602895712466d622c433532334fc59e543b0d2d5ce37a598e3e681",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/transfer-design.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/transfer-design.md",
+      "kind": "file",
+      "bytes": 1816,
+      "sha256": "4187bed03b1f40d490088a922c05f9436a187bca81b347c09fb0fca0f9d66c01",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/ca-jaccard-followups/verify-camera-control.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/ca-jaccard-followups/verify-camera-control.py",
+      "kind": "file",
+      "bytes": 2193,
+      "sha256": "5cdd89d0543bb87d64e3ccc5a65dd7a26f90afd1d422a3fc5362c7ccefc84c60",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/reid-context-diagnostics/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/reid-context-diagnostics/README.md",
+      "kind": "file",
+      "bytes": 9690,
+      "sha256": "8d86f7dcd162033501de16814e9e36042beab915c8e9e873ca92b0a7aa4b548d",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/reid-context-diagnostics/witness/design.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/reid-context-diagnostics/witness/design.md",
+      "kind": "file",
+      "bytes": 2079,
+      "sha256": "d5e00f0a969dc8779115cb62e21f8fa864386d311d2f63aaf467aae6ffe2aa54",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-04/reid-context-diagnostics/witness/witness.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-04/reid-context-diagnostics/witness/witness.py",
+      "kind": "file",
+      "bytes": 13393,
+      "sha256": "2e73e6f5c0907c3db80abe0cee3b603710c5c0bfe0d10a45175c25a9bceb3c42",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-05/evaluation-guidance/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-05/evaluation-guidance/README.md",
+      "kind": "file",
+      "bytes": 4473,
+      "sha256": "550331fd9b7a662364acb2c1d9892b65a2e06dd1c4832f9f5b9ba3b0aeca8ffc",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-11-05/research-reviewer-agents/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-11-05/research-reviewer-agents/README.md",
+      "kind": "file",
+      "bytes": 5025,
+      "sha256": "f9c4d58209e84adc1d4c9af4634205bf5e89183c59411a82aea478020cc2eec0",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/2026-12-01/ca-jaccard-tie-impact/audit.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/2026-12-01/ca-jaccard-tie-impact/audit.py",
+      "kind": "file",
+      "bytes": 13956,
+      "sha256": "7962a474b59e2616c5d0ff915742803b69b28eb9ab183bc6bc7838cb6729ffbd",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/artifacts/AGENTS.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/artifacts/AGENTS.md",
+      "kind": "file",
+      "bytes": 1899,
+      "sha256": "e708bdb2a313852865dc19dbe931c16152e01ccad0a646cbf1b34c71fab3c497",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.codex/references/person-retrieval-checkpoints.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.codex/references/person-retrieval-checkpoints.md",
+      "kind": "file",
+      "bytes": 5941,
+      "sha256": "7624b5a0687872ff1ec98f7254e916933692047764d0fe40b2ad584709e05320",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.gitignore",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.gitignore",
+      "kind": "file",
+      "bytes": 130,
+      "sha256": "8b20d5afcd531af079e03ef2b1d0e925fd5f19e3466081b2cd6a33e4385486c9",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/.python-version",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/.python-version",
+      "kind": "file",
+      "bytes": 5,
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/AGENTS.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/AGENTS.md",
+      "kind": "file",
+      "bytes": 12532,
+      "sha256": "18cf8b8f2742fe993d172f6c09155f1189e9eea94b20d809e80f4b4b5f1c7115",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/LICENSES/CA-Jaccard.txt",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/LICENSES/CA-Jaccard.txt",
+      "kind": "file",
+      "bytes": 1064,
+      "sha256": "b39aac8c5548fad65180c73d5f28c763a489dedafe9b32edfde92e145fe20766",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/README.md",
+      "kind": "file",
+      "bytes": 21980,
+      "sha256": "7c3de3018fe424d4cb007d67c8585bda2bb646ab53d668c4de0b6381ca1581b7",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/checkpoints",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/checkpoints",
+      "kind": "symlink",
+      "target": "/Users/acozma/checkpoints"
+    },
+    {
+      "backup_path": "project/datasets/Market-1501-v15.09.15",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/datasets/Market-1501-v15.09.15",
+      "kind": "symlink",
+      "target": "/Users/acozma/datasets/Market-1501-v15.09.15"
+    },
+    {
+      "backup_path": "project/docs/AGENTS.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/AGENTS.md",
+      "kind": "file",
+      "bytes": 4791,
+      "sha256": "64a7509cd8291bfac6801786a5d3e91684e73ed95955848d5c59cb85f8ec2157",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/ca-jaccard-reproduction.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/ca-jaccard-reproduction.md",
+      "kind": "file",
+      "bytes": 15997,
+      "sha256": "b601db4b6ef5afeab8b6bf3c956a9176031b652599b8a42ce6547d273eb67921",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/contender-datasets.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/contender-datasets.md",
+      "kind": "file",
+      "bytes": 44789,
+      "sha256": "9aa4d4ef70694805380f6ef360a72b40954013cfeff92554191c58fd4a0fda04",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiment-log.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiment-log.md",
+      "kind": "file",
+      "bytes": 23493,
+      "sha256": "d9e76d8d773b3aa0adc40fc9679217dd767cc0c5410ec7e80857460208f38472",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/AGENTS.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/AGENTS.md",
+      "kind": "file",
+      "bytes": 1965,
+      "sha256": "c2d4e4c60494f1227509b8f5c003b5a47f660b4893bebaeb899ff2702bfd4baf",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/README.md",
+      "kind": "file",
+      "bytes": 2149,
+      "sha256": "a5e4429b37f66c0a89a3c16909914391ac2c96a5655a6ae7d485412cd886f830",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/both/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/both/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2273,
+      "sha256": "ef393d28207b1ff269deee5f05334640c119208ea905e3182eb9d1531fda7734",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/both/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/both/metrics.json",
+      "kind": "file",
+      "bytes": 570,
+      "sha256": "1fe57903c9ff8d05116b1d70ec783220e615c0be4f356151c2747c6f785bab9a",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/both/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/both/per-query.json",
+      "kind": "file",
+      "bytes": 327852,
+      "sha256": "804f468a19f9f392627f89fad1b0e3336fd9a122d26ffc0c1d6502794d2c8e11",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/expansion/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/expansion/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2265,
+      "sha256": "7884a86ee83656bd8e911aa3f32405d7ef3a148b4701c417b23be698823f7145",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/expansion/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/expansion/metrics.json",
+      "kind": "file",
+      "bytes": 564,
+      "sha256": "2fce4f827519dd8ce2b62d0122203d3d324aca88f8599ae718f82a590fa0ddcc",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/expansion/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/expansion/per-query.json",
+      "kind": "file",
+      "bytes": 327945,
+      "sha256": "c5fc3eb5831e47bed37e268e7b67a756ad8efc00b5e0ad7814849084f3a03974",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/neighborhoods/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/neighborhoods/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2265,
+      "sha256": "a186fda95628396d34458bc87c105c6a469c76fa27536daebff093a1388faded",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/neighborhoods/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/neighborhoods/metrics.json",
+      "kind": "file",
+      "bytes": 563,
+      "sha256": "ad129fc6b5736ccc7327e36f1ed3ce1e3bafa6822407c85da6681725d0cc3d38",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-ca-jaccard/neighborhoods/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-ca-jaccard/neighborhoods/per-query.json",
+      "kind": "file",
+      "bytes": 327292,
+      "sha256": "bbe6a1f2e0f738f2dd5d4c7845bebeaa8923f5f57dc15d44987855f7434ffa93",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/README.md",
+      "kind": "file",
+      "bytes": 1645,
+      "sha256": "6f4a001a9860366e6b18ca093275769b8a6054a3066bcf8c1e9e79ac098fbe05",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/bot/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/bot/camera-metrics.json",
+      "kind": "file",
+      "bytes": 1987,
+      "sha256": "596f7a745cba331dfedf39fc34ab1a0c010c64f5ef41745d35dd0e9710921318",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/bot/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/bot/metrics.json",
+      "kind": "file",
+      "bytes": 285,
+      "sha256": "730053837172e077f42f4679a147a6120da0147dc53253a45071e4b4a4862245",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/bot/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/bot/per-query.json",
+      "kind": "file",
+      "bytes": 350028,
+      "sha256": "9baa147472ee19160c809ff983b4c1f608e9053ceb93225385e1d34f43698a40",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/osnet-market-reference/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/osnet-market-reference/metrics.json",
+      "kind": "file",
+      "bytes": 235,
+      "sha256": "f324b8d543a3bbd6e58c5a0fc501126f2ed974ba679597192f036bb9ddc4e01c",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/osnet-market-reference/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/osnet-market-reference/per-query.json",
+      "kind": "file",
+      "bytes": 352186,
+      "sha256": "ad1d3057e5e316bc9aef48e8577aaa42ad50ec8ab8f1888a5a67e51230675ef1",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-direct/provenance.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-direct/provenance.json",
+      "kind": "file",
+      "bytes": 5307,
+      "sha256": "db4f7c44811a1d7f4809be419b482aaffe407cc1327eabaf252f782765fab86b",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-k-reciprocal/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-k-reciprocal/README.md",
+      "kind": "file",
+      "bytes": 1226,
+      "sha256": "b042fbda388e51380fce97a6f1348fabd003887f71d22b88c3de83236487b2bb",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-k-reciprocal/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-k-reciprocal/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2093,
+      "sha256": "115256c5eabbd5a9c6bb3dff6dfecb66d0c09d6ce2bb5b2606c405f9695f6b46",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-k-reciprocal/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-k-reciprocal/metrics.json",
+      "kind": "file",
+      "bytes": 389,
+      "sha256": "b2992a0f84c4a62a734b335b03bbb64595ffd6b0fff182e39f078fcb2a5da938",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-bot-k-reciprocal/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-bot-k-reciprocal/per-query.json",
+      "kind": "file",
+      "bytes": 327800,
+      "sha256": "e8873d908bd5e5a31f06e25f6166bb12f1d29223f58427d189711257c93efeba",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-ca-jaccard-followups/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-ca-jaccard-followups/README.md",
+      "kind": "file",
+      "bytes": 13979,
+      "sha256": "7856f42a19866ebe1661850561f32428d42e619868580e024d19bb51cca0627d",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-ca-jaccard-followups/camera-control.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-ca-jaccard-followups/camera-control.py",
+      "kind": "file",
+      "bytes": 3982,
+      "sha256": "29fc546b5a8199cc16e41b855c7e6e03ad555e8b7a9099b798068f97dc4e5bfa",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-ca-jaccard-followups/compare-interaction.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-ca-jaccard-followups/compare-interaction.py",
+      "kind": "file",
+      "bytes": 3748,
+      "sha256": "1491fa4b68429b1ab489e8a5773ec093d93fa95c6d27d511f30f07b7a6678dde",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-ca-jaccard-followups/trace-expansion.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-ca-jaccard-followups/trace-expansion.py",
+      "kind": "file",
+      "bytes": 11000,
+      "sha256": "cd973f9732021c11a21d8248d21ae6553f73dfbb7d251cc7c6664f9af1744238",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/README.md",
+      "kind": "file",
+      "bytes": 2477,
+      "sha256": "72ff0fcb1c7b2ffd2393458a607a65e5fdb710d3c3fcde4a734b52b926e38b71",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/both/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/both/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2283,
+      "sha256": "2e75a5ace7c495ceba4a02263bc50d68571b6a97a3e0ff825ba55da1f2b22dc9",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/both/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/both/metrics.json",
+      "kind": "file",
+      "bytes": 581,
+      "sha256": "176a102ca7a78fb0c591ba79a036fde9a260f97b12cb8796e8feec8e9b601d07",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/both/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/both/per-query.json",
+      "kind": "file",
+      "bytes": 333481,
+      "sha256": "8fad2c9d66e2754b3c6188f24af31c63db7f69ea0513a94c02f41743777a44f2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/expansion/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/expansion/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2280,
+      "sha256": "565bda1a60f3e0dbd5d0c0c693f7b426ccb158db54a76db9041b4dd21374323e",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/expansion/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/expansion/metrics.json",
+      "kind": "file",
+      "bytes": 575,
+      "sha256": "fa2546dd73f56e2c089a2c21282c31e2ba1219b10e9caf07917ffeb2f8551f55",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/expansion/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/expansion/per-query.json",
+      "kind": "file",
+      "bytes": 332972,
+      "sha256": "b0f2c8c8fdd9055667137d10ab6fa6240ac7c9f949735ef7e9b5437c262087a3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/neighborhoods/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/neighborhoods/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2277,
+      "sha256": "eb219e78e4b3fb0e8319f2ae0a4528b10fb1e4904455c223c1335e5c8f194d56",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/neighborhoods/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/neighborhoods/metrics.json",
+      "kind": "file",
+      "bytes": 574,
+      "sha256": "9536bd04af5fca1f1fe1db96328b7ad97be24f557983d5f88b6e00f60584797a",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-ca-jaccard/neighborhoods/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-ca-jaccard/neighborhoods/per-query.json",
+      "kind": "file",
+      "bytes": 332922,
+      "sha256": "4b1319687fee5f8d83ecfd3d0322a0ca6db16e692d3afbab6d96f89ab35e64d5",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-k-reciprocal/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-k-reciprocal/README.md",
+      "kind": "file",
+      "bytes": 1747,
+      "sha256": "f357a818bf9f315601fe11d4ec37ebe815a241b887be854cd334b53345dd0e65",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-k-reciprocal/camera-metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-k-reciprocal/camera-metrics.json",
+      "kind": "file",
+      "bytes": 2104,
+      "sha256": "f07dbbc50ba11cd85655c6d5daa581389f45ee683c1f497090bccf7c22f358ae",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-k-reciprocal/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-k-reciprocal/metrics.json",
+      "kind": "file",
+      "bytes": 399,
+      "sha256": "d59f8dd469e6334e1dd979074eb7238c292d537524d3a7f0543fd27dbbf7dd89",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-k-reciprocal/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-k-reciprocal/per-query.json",
+      "kind": "file",
+      "bytes": 363236,
+      "sha256": "50db50f5997aa7a620ce649e21aa67204c421a6ba87cc50b19f1f17cc50ab5e9",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/README.md",
+      "kind": "file",
+      "bytes": 2053,
+      "sha256": "0859e8e6775cb4ae136126e20f71c6d5f2aee6ea4f9c7c56b85bf3297ee888b1",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/config.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/config.json",
+      "kind": "file",
+      "bytes": 2021,
+      "sha256": "cfaa0e7936611b8891a853c7bdf46b60c0e948cb256ee20340cdeff12f70d497",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/msmt17-osnet-ain/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/msmt17-osnet-ain/metrics.json",
+      "kind": "file",
+      "bytes": 224,
+      "sha256": "3e244922d99092352c48db0881ee88d7fe9f0470ebd15e85b29dfd43bddf7417",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/msmt17-osnet-ain/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/msmt17-osnet-ain/per-query.json",
+      "kind": "file",
+      "bytes": 476414,
+      "sha256": "c4b036ac2baa59d62707edd8faf1d6fcc052c520b823732bac67f0d4b4f0a239",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/msmt17-osnet/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/msmt17-osnet/metrics.json",
+      "kind": "file",
+      "bytes": 236,
+      "sha256": "34de79c66f24f17451e0ae1e209cf79b3700c797cd9129847bb42696fd1e523d",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/msmt17-osnet/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/msmt17-osnet/per-query.json",
+      "kind": "file",
+      "bytes": 477640,
+      "sha256": "7645daf574d84f13406fe59f550ee2f9edb77581b068e4e19960598991f0b952",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/multi-source-osnet-ain/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/multi-source-osnet-ain/metrics.json",
+      "kind": "file",
+      "bytes": 224,
+      "sha256": "d53b83ec62bdeb5796571bf2cfec99d1f2e95e70e4abf1bcc79367670b88b2db",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/multi-source-osnet-ain/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/multi-source-osnet-ain/per-query.json",
+      "kind": "file",
+      "bytes": 476022,
+      "sha256": "99590c86964ea41d354fbf7f1672abd149d08d3d1fe50ae1c29c4c77a7798005",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/multi-source-osnet/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/multi-source-osnet/metrics.json",
+      "kind": "file",
+      "bytes": 224,
+      "sha256": "ff64c30915e9ac870f20eba145145086811d8f3961811b193cad050ea48466cf",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-osnet-transfer/multi-source-osnet/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-osnet-transfer/multi-source-osnet/per-query.json",
+      "kind": "file",
+      "bytes": 476522,
+      "sha256": "5e0611470fe96a2c720886b3a7d1c8a217d602330b1e862a90484249ae2e4ae5",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-paired-comparisons/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-paired-comparisons/README.md",
+      "kind": "file",
+      "bytes": 6956,
+      "sha256": "ac39fd380375862f2f66b556432bf0c5b6c130d44eadc81d7d69ed8aac1ce94f",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-paired-comparisons/comparisons.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-paired-comparisons/comparisons.json",
+      "kind": "file",
+      "bytes": 98037,
+      "sha256": "8cbfbb235de227812705954c3292fb1f2703632d5bc2a5495e165fbe4e2c6d39",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-paired-comparisons/hybrid/metrics.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-paired-comparisons/hybrid/metrics.json",
+      "kind": "file",
+      "bytes": 261,
+      "sha256": "2723fa77a87567cb6960a3e52799d819b7bcb9dfd831cd4c967b341c84f20192",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-paired-comparisons/hybrid/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-paired-comparisons/hybrid/per-query.json",
+      "kind": "file",
+      "bytes": 442961,
+      "sha256": "b9f0aadc1a5838cc191b417fe33a8211badf73c5e2702fcd0288c103747da2f1",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-paired-comparisons/hybrid/reciprocal-expansion.diff",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-paired-comparisons/hybrid/reciprocal-expansion.diff",
+      "kind": "file",
+      "bytes": 1357,
+      "sha256": "f12a9480053b2d114542706c32c8d4cc19c1708057728959d506ef8147bbd3e8",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-paired-comparisons/reproduce.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-paired-comparisons/reproduce.py",
+      "kind": "file",
+      "bytes": 3680,
+      "sha256": "f789386735ef069d08c7f1d6265157453900a4dd62404e9975088537ebcdc1d3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-reciprocal-expansion/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-reciprocal-expansion/README.md",
+      "kind": "file",
+      "bytes": 6333,
+      "sha256": "3415d381ce805fb8f904728a1e332288c0896018224eca4560c80cf4d49a1b97",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-reciprocal-expansion/archived-evaluations.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-reciprocal-expansion/archived-evaluations.json",
+      "kind": "file",
+      "bytes": 1623,
+      "sha256": "bb46dbe2982fb02b99280025133e5e3ce53d9a04107b103bfb380c2538a1c030",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/experiments/market1501-reciprocal-expansion/replay-expansion.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/experiments/market1501-reciprocal-expansion/replay-expansion.py",
+      "kind": "file",
+      "bytes": 14794,
+      "sha256": "8dce596b0ce8fe05946aa70b44f6345b9a0828ff1939908b1006051cc75317e7",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501-bot-osnet-matched-neighbor-budget--camera-pair-change--v01.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501-bot-osnet-matched-neighbor-budget--camera-pair-change--v01.png",
+      "kind": "file",
+      "bytes": 130044,
+      "sha256": "4ead0e92a95c32d423820ceb9d55ce18b908b65e73a05aa85bdeb465c8068f22",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501-bot-osnet-matched-neighbor-budget--paired-effects--v01.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501-bot-osnet-matched-neighbor-budget--paired-effects--v01.png",
+      "kind": "file",
+      "bytes": 65618,
+      "sha256": "d00a47a39bb453b9a7b5ba199450ad4cf014ba4fe31c1aeb45f846565fad495b",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__bot-resnet-50-ca-jaccard-ablations__cmc__01-ranks-001-050__linear.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__bot-resnet-50-ca-jaccard-ablations__cmc__01-ranks-001-050__linear.png",
+      "kind": "file",
+      "bytes": 85945,
+      "sha256": "8fde037df7b1887f6a92815ceb6f7fdf952ecc801bf7d2b18ce76400f0adeee3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__bot-resnet-50-ca-jaccard-ablations__cmc__02-full-rank-range__log-x.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__bot-resnet-50-ca-jaccard-ablations__cmc__02-full-rank-range__log-x.png",
+      "kind": "file",
+      "bytes": 86100,
+      "sha256": "6a225dee58e763a553dfd5afe3e2483bc02708d28084de0bd73d049441f67ac5",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__bot-resnet-50-direct-and-bot-resnet-50-k-reciprocal__cmc__01-ranks-001-050__linear.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__bot-resnet-50-direct-and-bot-resnet-50-k-reciprocal__cmc__01-ranks-001-050__linear.png",
+      "kind": "file",
+      "bytes": 68126,
+      "sha256": "fc8cea099a1407a635df08770b11fe61e297f2e65cdb65674577af558d59527e",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__bot-resnet-50-direct-and-bot-resnet-50-k-reciprocal__cmc__02-full-rank-range__log-x.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__bot-resnet-50-direct-and-bot-resnet-50-k-reciprocal__cmc__02-full-rank-range__log-x.png",
+      "kind": "file",
+      "bytes": 68084,
+      "sha256": "2667d2190957dbf1746bdb60efe921080d497d5b91422292a7b459aae7f6c5ce",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-and-bot-resnet-50-bnneck__cmc__01-ranks-001-050__linear.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-and-bot-resnet-50-bnneck__cmc__01-ranks-001-050__linear.png",
+      "kind": "file",
+      "bytes": 62068,
+      "sha256": "340ed70d283f2c9ac986f473fa5ef93574d9cc2e0375350dfec1a41a2b7a7a92",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-and-bot-resnet-50-bnneck__cmc__02-full-rank-range__log-x.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-and-bot-resnet-50-bnneck__cmc__02-full-rank-range__log-x.png",
+      "kind": "file",
+      "bytes": 63031,
+      "sha256": "cd1dde9849306ca14b6c96f89f98d4ee7ea3480a4af574a28dc2c77294cb0046",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-and-osnet-ain-x1-0__cmc__01-ranks-001-050__linear.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-and-osnet-ain-x1-0__cmc__01-ranks-001-050__linear.png",
+      "kind": "file",
+      "bytes": 82821,
+      "sha256": "ff89ff2370bec990812062649d484bf55051561b9d7504c5e5074e38a01c2f71",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-and-osnet-ain-x1-0__cmc__02-full-rank-range__log-x.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-and-osnet-ain-x1-0__cmc__02-full-rank-range__log-x.png",
+      "kind": "file",
+      "bytes": 93144,
+      "sha256": "6edf9eed7fb9ecf2a8acd4012b6d87b2e86768c605d2653682cb703254944468",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-market-ca-jaccard-ablations__cmc__01-ranks-001-050__linear.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-market-ca-jaccard-ablations__cmc__01-ranks-001-050__linear.png",
+      "kind": "file",
+      "bytes": 100382,
+      "sha256": "54da26b04d939ba09ac83c18d29fc894e5d16bc9cb2693a612f05b13be02feb6",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-market-ca-jaccard-ablations__cmc__02-full-rank-range__log-x.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-market-ca-jaccard-ablations__cmc__02-full-rank-range__log-x.png",
+      "kind": "file",
+      "bytes": 100699,
+      "sha256": "c75746e0b1e03061e8cb33d9f71b85b26bbfdc1407190e44976f4b521a85a765",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-market-direct-and-osnet-x1-0-market__cmc__01-ranks-001-050__linear.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-market-direct-and-osnet-x1-0-market__cmc__01-ranks-001-050__linear.png",
+      "kind": "file",
+      "bytes": 70598,
+      "sha256": "7994f99f051bac9afb3e4d1476769d4e6e9716b65b8444f84c25226a752a2a46",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/figures/market1501__osnet-x1-0-market-direct-and-osnet-x1-0-market__cmc__02-full-rank-range__log-x.png",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/figures/market1501__osnet-x1-0-market-direct-and-osnet-x1-0-market__cmc__02-full-rank-range__log-x.png",
+      "kind": "file",
+      "bytes": 71423,
+      "sha256": "ef35106bcbebfeeb9da7deec3c260f799bb3b1604c7130bc29df830329683f16",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/paired-comparisons.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/paired-comparisons.md",
+      "kind": "file",
+      "bytes": 1824,
+      "sha256": "54b6b83c7217df766ab06e6b2cc39c2c3befc496336f5e7b742ae59a5dd7bcbf",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/project-1-assignment.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/project-1-assignment.md",
+      "kind": "file",
+      "bytes": 1449,
+      "sha256": "aeb29f5d785f06672a9fbed074db40812591f1a3b1abfe0aec4df0076b832fcb",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/project-2-assignment.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/project-2-assignment.md",
+      "kind": "file",
+      "bytes": 1937,
+      "sha256": "375c73ce4b27dd44e4fb630966f64cbd3eba895415236efc836b4a53d7fd6e8a",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/project-3.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/project-3.md",
+      "kind": "file",
+      "bytes": 8413,
+      "sha256": "d6264fe0feb6f05d48b9f65975e155d361025ababb2d0417ba23a161e0ab277d",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/docs/reranking-literature-review.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/docs/reranking-literature-review.md",
+      "kind": "file",
+      "bytes": 16451,
+      "sha256": "61c703b269a4a68f705011d116cdc8cc88352f27ab7e92a0ce82d56b446234c6",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/pyproject.toml",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/pyproject.toml",
+      "kind": "file",
+      "bytes": 1199,
+      "sha256": "b605382fc5611636a37422c0214ffafe522c6f57da0e1610cc171a638874f0f2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-10-24/bot-market1501-direct/extraction/settings.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-10-24/bot-market1501-direct/extraction/settings.json",
+      "kind": "file",
+      "bytes": 637,
+      "sha256": "ac72c02f512474f4813603ea1d22d078d2b21b17e3ca386ced7ee66f71db75fe",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-ain-transfer-gap/replay.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-ain-transfer-gap/replay.sh",
+      "kind": "file",
+      "bytes": 1971,
+      "sha256": "025d665a18e90954407c2ad8b38edeee048f1d73a66256a17ae9c76d0e4aa357",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-ain-transfer-gap/summarize.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-ain-transfer-gap/summarize.py",
+      "kind": "file",
+      "bytes": 6321,
+      "sha256": "365789482132ddba75020b5fd417d69907726bae68ba48d1bee5a236517c18af",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-ain-transfer-gap/summary.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-ain-transfer-gap/summary.json",
+      "kind": "file",
+      "bytes": 4431,
+      "sha256": "5eeb63efa8ec6c1aea6feda0d3a37f709b1090d4dd4598f238661467f539931a",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-camera-transfer/run.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-camera-transfer/run.sh",
+      "kind": "file",
+      "bytes": 1076,
+      "sha256": "95bba2c4780276c237a06a6dedfa24fe84fcf1ab6a760088f0ebda10edefe763",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-camera-transfer/summarize.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-camera-transfer/summarize.py",
+      "kind": "file",
+      "bytes": 5726,
+      "sha256": "bd4a61162569af6c7a12bf93009c30adee4eb444e0077a4636c55068e05f5040",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-camera-transfer/summary.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-camera-transfer/summary.json",
+      "kind": "file",
+      "bytes": 2120,
+      "sha256": "cb7add2a6a6cca74b12bd1b04d70b436f3223a15b895f0f65b3907edef119778",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-transfer-gap/replay.sh",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-transfer-gap/replay.sh",
+      "kind": "file",
+      "bytes": 2249,
+      "sha256": "837196cd6ddf7cd58e6c220a3798c889a4f3fa6a2aefadde719a400e1772b8be",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-transfer-gap/summarize.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-transfer-gap/summarize.py",
+      "kind": "file",
+      "bytes": 7594,
+      "sha256": "fa0750146b63cd7dcf0b80dab55399916f5bb178108dd377f152d3f282eda9fb",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/results/2026-12-01/osnet-transfer-gap/summary.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/results/2026-12-01/osnet-transfer-gap/summary.json",
+      "kind": "file",
+      "bytes": 6400,
+      "sha256": "21e8960a6e376d6223f84a9a88af00f46b0fd52f37d9b7dcef4d92322c009d63",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/AGENTS.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/AGENTS.md",
+      "kind": "file",
+      "bytes": 3058,
+      "sha256": "166293de84fb75633b3d90c816ff8be16a2b191c1666f2189c02c41d6f489bea",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/__init__.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/__init__.py",
+      "kind": "file",
+      "bytes": 201,
+      "sha256": "84f241bd50f4cd05cfac10e0552d9e84cb64390cd799c3bf79738c4e125638e2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/analysis.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/analysis.py",
+      "kind": "file",
+      "bytes": 18962,
+      "sha256": "99e1232e1fd3e213beb65adff4403e9aca0a1d52a31a1d163830c4709193a7cb",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/artifacts.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/artifacts.py",
+      "kind": "file",
+      "bytes": 9111,
+      "sha256": "d0fa419ae205eccbf90c617189c74059aa3a016697d3c7404f1273dbcab38097",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/bot.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/bot.py",
+      "kind": "file",
+      "bytes": 1616,
+      "sha256": "7bd42a901820aea5c10df5bc326e706d6c106b9a94281caf49e1812d8131f2a3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/ca_jaccard.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/ca_jaccard.py",
+      "kind": "file",
+      "bytes": 9137,
+      "sha256": "0b1e0fdff20e1fee240cf0336b661fc375a38ea8b4bffd7b39aa2f917ac9c506",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/cli.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/cli.py",
+      "kind": "file",
+      "bytes": 16574,
+      "sha256": "ef39ec7c9565c9231f03f4047ae3e0cf02b62207062823598a314b5333e87c92",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/configuration.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/configuration.py",
+      "kind": "file",
+      "bytes": 16571,
+      "sha256": "a72bef48ecc177acee9c1fb14ff8fd2eaef6f569c5be3eb2bbb820a35caadeff",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/data.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/data.py",
+      "kind": "file",
+      "bytes": 5684,
+      "sha256": "f320e147584a2909d1a89ae357bea3af104e7012b9f984ab2e34e20590d969b2",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/evaluation.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/evaluation.py",
+      "kind": "file",
+      "bytes": 15100,
+      "sha256": "e321d9ba02ba61360be6da05876f2ce3a244b96dfe9f48d2176a4fb9b9083b0e",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/execution.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/execution.py",
+      "kind": "file",
+      "bytes": 7850,
+      "sha256": "d2de95cca02b95075d3dea91351be27848e242e96efe4b99390e50e6e131b709",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/model.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/model.py",
+      "kind": "file",
+      "bytes": 12088,
+      "sha256": "a34635903457a17db355e15d9a6f3995ae95fb3897cc9dde6c8bd4ddea669b04",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/pipeline.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/pipeline.py",
+      "kind": "file",
+      "bytes": 17182,
+      "sha256": "bd78a41c38f9505cccfc9d20ea40efe44ac32d2f0f3032d7ae298a7203ac0bae",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/plotting.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/plotting.py",
+      "kind": "file",
+      "bytes": 13889,
+      "sha256": "fc710ce331b9fbf1f5a1e3caa84dffe729cadb7f7623b456df1b976dd51a8403",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/query.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/query.py",
+      "kind": "file",
+      "bytes": 5879,
+      "sha256": "4925c44d82736d2478267625dbc1059bb2373105d7aa25dd9a79e44441ae19f0",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/reranking.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/reranking.py",
+      "kind": "file",
+      "bytes": 2332,
+      "sha256": "d22d3d397f830a9f6dd4f6fd19f1ef7dcea12f3db54df3a8ecfbd73bb40db58d",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/results.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/results.py",
+      "kind": "file",
+      "bytes": 21493,
+      "sha256": "9f00537c08af4763e4a8d957c6b7fc722f0082a99222e88925a78f82f27bae83",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/status.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/status.py",
+      "kind": "file",
+      "bytes": 6239,
+      "sha256": "41cd7d72ca0b5ba3ecb0b9c104ee5506e7ddccd37b769231d3c40f7510530e19",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/src/reid_baseline/visualization.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/src/reid_baseline/visualization.py",
+      "kind": "file",
+      "bytes": 12113,
+      "sha256": "6bbbc8ad757d758644d66a1ba5b67405f16aace236f65090991264cc70d0eabe",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/AGENTS.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/AGENTS.md",
+      "kind": "file",
+      "bytes": 1790,
+      "sha256": "600d99f48efb2d3491a25825a976ae5f4075cd855fc0e215ce3f04aff60f3f64",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_baseline_data.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_baseline_data.py",
+      "kind": "file",
+      "bytes": 1916,
+      "sha256": "4a463c345a7da311ef9a55915336af360261954bc2a22ada6da5a57d930394ee",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_baseline_evaluation.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_baseline_evaluation.py",
+      "kind": "file",
+      "bytes": 2713,
+      "sha256": "cb2f445454aa78741d0f5c6b8449ce47a60e07cb2bf0d05fe580a357e262137c",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_ca_jaccard.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_ca_jaccard.py",
+      "kind": "file",
+      "bytes": 13998,
+      "sha256": "d57333d3c1ed3a5991eacbc522c1f04d446185ec04b519bdf514d2b48f64e060",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_cli.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_cli.py",
+      "kind": "file",
+      "bytes": 12290,
+      "sha256": "fdb1f767cd8b2deccdb69dbb22711894ba46830254d5b0735ed8438d4081c3af",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_cmc.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_cmc.py",
+      "kind": "file",
+      "bytes": 5469,
+      "sha256": "75f104113c3abe6add9b81bd988bbe320d0e441567bbae9258b6f822608237a9",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_execution.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_execution.py",
+      "kind": "file",
+      "bytes": 3706,
+      "sha256": "de635b4c491c6efa9dbfe9d53830fc97e352cbe2db9f476b149d26fcad7f24b7",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_paired_analysis.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_paired_analysis.py",
+      "kind": "file",
+      "bytes": 8197,
+      "sha256": "306abe8e3413e0db1e9bc3ed4f6ab813050e6d0ab29390fcebd45878e2f204a3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_results.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_results.py",
+      "kind": "file",
+      "bytes": 9697,
+      "sha256": "d8ffefb5e560c0e9db74d6c76aa6c6bdb135dac25a517beea07e4b03c7267ba3",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/tests/test_saved_evaluation.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/tests/test_saved_evaluation.py",
+      "kind": "file",
+      "bytes": 5497,
+      "sha256": "145f765c7833fe8cb2da80a136c23dbc01350641d55edae6e943732dfa399936",
+      "mode": 420
+    },
+    {
+      "backup_path": "project/uv.lock",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/uv.lock",
+      "kind": "file",
+      "bytes": 120823,
+      "sha256": "ef32db5e451fca24257e1942ed9d33ca105de3b472a87c0a6600f72c2504e3f5",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/RECOVERY-AUDIT-original.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/RECOVERY-AUDIT.md",
+      "kind": "file",
+      "bytes": 5170,
+      "sha256": "38c13872741a2ad11fc25f465da4e8b040e8631b27eb11d2b1a741af29dc5a7e",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/archives.txt",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/archives.txt",
+      "kind": "file",
+      "bytes": 168,
+      "sha256": "1e0d51ea33e9dad1ec53e62b6f00a0fe58e221bafb0c8dc972b22b3cacca6c2a",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/.codex/artifacts/2026-10-24/ca-jaccard-investigation/reference/rerank.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01/.codex/artifacts/2026-10-24/ca-jaccard-investigation/reference/rerank.py",
+      "kind": "file",
+      "bytes": 6475,
+      "sha256": "75ea25170204baf67f61d48d5f43e6282bed548f4e0076f14d769dfa07f15d36",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/.codex/recovery-backup-verification.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/.codex/recovery-backup-verification.json",
+      "kind": "file",
+      "bytes": 21903,
+      "sha256": "7565535f47204cdfd117fa7facdd865e357e295f3388e74f16b2d3379ec69db3",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/.codex/recovery-trace-index.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01/.codex/recovery-trace-index.json",
+      "kind": "file",
+      "bytes": 113274,
+      "sha256": "001e2e634106807035b6037732bf1eec18e13e0d980fee4171df4377418146a0",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/docs/experiments/market1501-reciprocal-expansion/augmentation.diff",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01/docs/experiments/market1501-reciprocal-expansion/augmentation.diff",
+      "kind": "file",
+      "bytes": 2467,
+      "sha256": "6b57dd052c08c177f164b0ab4b80b20b1a40288f6d3ade21675dd70b45a49e79",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/results/2026-12-01/reciprocal-expansion-review/bot.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/results/2026-12-01/reciprocal-expansion-review/bot.json",
+      "kind": "file",
+      "bytes": 2937,
+      "sha256": "2c47ad91dd4458f7ad35108581b7819a9d57afad934c6309e0d9258332b3d70a",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/results/2026-12-01/reciprocal-expansion-review/osnet.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/results/2026-12-01/reciprocal-expansion-review/osnet.json",
+      "kind": "file",
+      "bytes": 55608,
+      "sha256": "1119a6e65d60f09166520d236270a6c6db3672d22245426402488910aa07fe44",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/results/market1501-osnet-benchmark/dataset.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/results/market1501-osnet-benchmark/dataset.json",
+      "kind": "file",
+      "bytes": 2040986,
+      "sha256": "3072e6d390717d4d62cce9edb97c24dcd10bedfa534fd7ecee39be1bfa66bbe5",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/per-query.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/per-query.json",
+      "kind": "file",
+      "bytes": 463330,
+      "sha256": "f1fdd8057b342fefd049e0974ffa94091c892c12a7d73b68880decd39464cde3",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/execution.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/execution.json",
+      "kind": "file",
+      "bytes": 1015,
+      "sha256": "c7e0fcdbadde1aac12d662f3e2d7ced7d69e5257c4e3a1c987d8df7cd05f6681",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/conftest.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01/tests/conftest.py",
+      "kind": "file",
+      "bytes": 1475,
+      "sha256": "2b92a3953e0381193407ca136f7c3578abb2987cb2ca0578678eb4604325ff10",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_bot.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_bot.py",
+      "kind": "file",
+      "bytes": 7300,
+      "sha256": "2b29d375c9456f18d7e68b920fff2c16d7fd2f6af619c58dbff69d195ad611aa",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_camera_metrics.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_camera_metrics.py",
+      "kind": "file",
+      "bytes": 5623,
+      "sha256": "36e514eac529b8593e9d20ce886b97fc81c9230d2b3277a49be2ee4e07910887",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_data.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_data.py",
+      "kind": "file",
+      "bytes": 1556,
+      "sha256": "6e28f22a04ab164adb276087ee3ea7839776fb3d8ea5288327a1128862a5c65f",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_device.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_device.py",
+      "kind": "file",
+      "bytes": 1573,
+      "sha256": "2de688ade135823c52d322752ded11b321e05b582b2ce58342df93287fd13ae6",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_dispatch.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_dispatch.py",
+      "kind": "file",
+      "bytes": 3088,
+      "sha256": "f8faa5f2a7af4b208a51ac3185ed27c2bea45ec9a9f23d01f8a915f46eb5bcc1",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_evaluation.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_evaluation.py",
+      "kind": "file",
+      "bytes": 5262,
+      "sha256": "49103c6a5dfab354c91981f5200a59fdfb58f20d4c03201c42a139d90e730634",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_extraction.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_extraction.py",
+      "kind": "file",
+      "bytes": 2698,
+      "sha256": "cabe058db171e23370eccac8622ee8a22970df5d0332c01913f4a024e9698452",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_model.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_model.py",
+      "kind": "file",
+      "bytes": 4482,
+      "sha256": "2e4a62911362cd7f22113fc8207e03c0859f494dbaaf0646191d3f75a49ff075",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_paired_analysis.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01/tests/test_paired_analysis.py",
+      "kind": "file",
+      "bytes": 9747,
+      "sha256": "e4a00e3f022157d444a3d3ff9500fcca8682693060eaacb673098279d7172e32",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_rank_reporting.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_rank_reporting.py",
+      "kind": "file",
+      "bytes": 2946,
+      "sha256": "e2b07cfbf4e595f10e881828340b75062b5ecf56a8888e189a0ba706fcb06e56",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_reranking.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_reranking.py",
+      "kind": "file",
+      "bytes": 8343,
+      "sha256": "bb49ce888bde980f98f15dc25342aa21986e99b5b85eda0a71ae808964002c6d",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_saved_evaluation.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01/tests/test_saved_evaluation.py",
+      "kind": "file",
+      "bytes": 6514,
+      "sha256": "d67ef3b9e4baa18a88a08a3ba3c9a6e86908f0c956a9f3b32bf929f14904f266",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/dated-recovery/tests/test_visualization.py",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/backups/2026-12-01/earlier-snapshots/02-alternate/tests/test_visualization.py",
+      "kind": "file",
+      "bytes": 8466,
+      "sha256": "0e6f9e29c225ff47524be8f4623ca71ef308da999273e0aedf5bc5c4bab721db",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/embedding-copies.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/embedding-copies.json",
+      "kind": "file",
+      "bytes": 2606,
+      "sha256": "17a9df5b950a671d8670ce51596ba137be118efade75256cf2c479b33d040f6c",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/expanded-replay-inventory.jsonl",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/expanded-replay-inventory.jsonl",
+      "kind": "file",
+      "bytes": 99017,
+      "sha256": "a93b53ed23d435df60f9a726e27ef7bf9f767afaf29fdbf66d3b0f86655b6a90",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/file-provenance.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/file-provenance.json",
+      "kind": "file",
+      "bytes": 12170,
+      "sha256": "26c925a28f0e24e7f3e3a3f753f252f131d769e95df06f0f8a38fb3124210dbf",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/first-recovery/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered/README.md",
+      "kind": "file",
+      "bytes": 21263,
+      "sha256": "3234390d6e7c02fe748690868105bee89fb2f98e1e168ef2170ae5cbb55a48fe",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/first-recovery/RECOVERY.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered/RECOVERY.md",
+      "kind": "file",
+      "bytes": 1370,
+      "sha256": "0887b88e795cb8552066211541133129b692fce7f13027174f1865eb3297c89f",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/first-recovery/docs/ca-jaccard-reproduction.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered/docs/ca-jaccard-reproduction.md",
+      "kind": "file",
+      "bytes": 14918,
+      "sha256": "a904b7cb8e9902c253863d821e56cbd2757855284c89f9c185ae1247b3786fef",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/first-recovery/docs/experiment-log.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered/docs/experiment-log.md",
+      "kind": "file",
+      "bytes": 21798,
+      "sha256": "a8425678fda5b353370804a9cd10b7b9626cc564b4d086bf1d1951f7ff48035a",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/first-recovery/docs/experiments/market1501-ca-jaccard-followups/README.md",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered/docs/experiments/market1501-ca-jaccard-followups/README.md",
+      "kind": "file",
+      "bytes": 13588,
+      "sha256": "7bdd3a2c9b40156cf3e78afd8c92722afcd9e9bf0a49c034f141530c0b7642dd",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/manual-read-captures.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/manual-read-captures.json",
+      "kind": "file",
+      "bytes": 3099,
+      "sha256": "377b25190e81ec0a78eecc759f2e740c9d6fa84010bf2ee8ac7cca0f542c5430",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/parent-unreachable.txt",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/parent-unreachable.txt",
+      "kind": "file",
+      "bytes": 11484,
+      "sha256": "1b9ccfdefdbd2be881d9c3bf08735a72396bf722f4430e8ffcf5d6002a69625a",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/patches.jsonl",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/patches.jsonl",
+      "kind": "file",
+      "bytes": 641044,
+      "sha256": "adb8688013c7c12d705146ae186fc342639fffd8b8eb5cf827d971d2f07bba26",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/project-unreachable.txt",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/project-unreachable.txt",
+      "kind": "file",
+      "bytes": 5586,
+      "sha256": "4d04ea26426ccb41b2638661f778ad99503606e2d7fef524e988881d93f7fa75",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/recovered-tracked-paths.txt",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/recovered-tracked-paths.txt",
+      "kind": "file",
+      "bytes": 394,
+      "sha256": "6233430c3309482c84ba223fd74f1c63350553a88daaa2da585d26a82ed901f4",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/replay-inventory.jsonl",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/replay-inventory.jsonl",
+      "kind": "file",
+      "bytes": 81286,
+      "sha256": "7e7c2f948f99cc25f54cfc4db7810cb098b47c3b8aa3382b70667d4794a691c0",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/shell-write-locators.jsonl",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/shell-write-locators.jsonl",
+      "kind": "file",
+      "bytes": 63990,
+      "sha256": "cdba15238fad20e397cfb25bc0e4e390589aae840004dba964267bf04a43e3b2",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/tracked-diff-recovery.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/tracked-diff-recovery.json",
+      "kind": "file",
+      "bytes": 731,
+      "sha256": "9cf3159c4b200bcb5575f7946add24cbd6858628feb3c25040b5e4970a1c9a46",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/tracked-worktree.patch",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/tracked-worktree.patch",
+      "kind": "file",
+      "bytes": 48943,
+      "sha256": "c8706bb95a0aec43ee354632fc7316055c02bb13a4e5d85a553d4b319361bfb4",
+      "mode": 420
+    },
+    {
+      "backup_path": "recovery-evidence/verification.json",
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded/recovery-evidence/verification.json",
+      "kind": "file",
+      "bytes": 575,
+      "sha256": "d1bd92a7e1f0e4f1ea7d0be7cf66b5455b31de0c5bd8336412abc48099d869c4",
+      "mode": 420
+    }
+  ],
+  "embeddings": [
+    {
+      "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_ms_d_c.pth/embeddings.npz",
+      "sha256": "65c62b4e0c2e0b4369e5d7e5491dfce03fdaea5bd6f52908f1e88a10682f52d3",
+      "pre_deletion_evidence": {
+        "log": "/Users/acozma/.codex/sessions/2026/12/01/rollout-2026-12-01T13-35-36-01a232e4-0e0a-7af2-b5d4-4d6ab2e92e7c.jsonl",
+        "line": 960,
+        "time": "2026-12-01T19:14:02.445Z"
+      },
+      "payload_status": "removed; re-extraction required for replay",
+      "former_backup_path": "embeddings/osnet_ain_ms_d_c.pth/embeddings.npz",
+      "extraction_manifest_path": "embedding-provenance/osnet-ain-three-source.json"
+    },
+    {
+      "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "sha256": "5719fc78c7b32fa4fd1537bf092235155bc92a9eb387da370b1eaabb1946eda6",
+      "pre_deletion_evidence": {
+        "log": "/Users/acozma/.codex/sessions/2026/12/01/rollout-2026-12-01T13-35-36-01a232e4-0e0a-7af2-b5d4-4d6ab2e92e7c.jsonl",
+        "line": 960,
+        "time": "2026-12-01T19:14:02.445Z"
+      },
+      "payload_status": "removed; re-extraction required for replay",
+      "former_backup_path": "embeddings/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "extraction_manifest_path": "embedding-provenance/osnet-ain-msmt17.json"
+    },
+    {
+      "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ms_d_c.pth/embeddings.npz",
+      "sha256": "c672249b9c8f651ca2be85ae21c3b1a90709b0f61058f44c7721e22041ed5952",
+      "pre_deletion_evidence": {
+        "log": "/Users/acozma/.codex/sessions/2026/12/01/rollout-2026-12-01T13-35-36-01a232e4-0e0a-7af2-b5d4-4d6ab2e92e7c.jsonl",
+        "line": 960,
+        "time": "2026-12-01T19:14:02.445Z"
+      },
+      "payload_status": "removed; re-extraction required for replay",
+      "former_backup_path": "embeddings/osnet_ms_d_c.pth/embeddings.npz",
+      "extraction_manifest_path": "embedding-provenance/osnet-plain-three-source.json"
+    },
+    {
+      "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "sha256": "42d8c22a9c3daf894822d99a356824b7296234eb828afbb08d1aa92ea5e94b07",
+      "pre_deletion_evidence": {
+        "log": "/Users/acozma/.codex/sessions/2026/10/24/rollout-2026-10-24T00-36-18-01a16c31-fdea-7523-8317-4e882e1435e3.jsonl",
+        "line": 5104,
+        "time": "2026-10-30T20:51:13.219Z"
+      },
+      "payload_status": "removed; re-extraction required for replay",
+      "former_backup_path": "embeddings/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "extraction_manifest_path": "embedding-provenance/osnet-plain-market1501.json"
+    },
+    {
+      "path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/embeddings.npz",
+      "sha256": "74b64cbcae33e367fd08b02845c390cf137eab7645f57f613ab75bedff11dc48",
+      "pre_deletion_evidence": {
+        "log": "/Users/acozma/.codex/sessions/2026/10/24/rollout-2026-10-24T00-36-18-01a16c31-fdea-7523-8317-4e882e1435e3.jsonl",
+        "line": 6947,
+        "time": "2026-11-04T23:57:33.530Z"
+      },
+      "payload_status": "removed; re-extraction required for replay",
+      "former_backup_path": "embeddings/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/embeddings.npz",
+      "extraction_manifest_path": "embedding-provenance/osnet-plain-msmt17.json"
+    }
+  ],
+  "retired_embedding_files": [
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_ms_d_c.pth/embeddings.npz",
+      "kind": "file",
+      "bytes": 39487998,
+      "sha256": "65c62b4e0c2e0b4369e5d7e5491dfce03fdaea5bd6f52908f1e88a10682f52d3",
+      "mode": 420,
+      "disposition": "removed; provenance retained",
+      "former_backup_path": "embeddings/osnet_ain_ms_d_c.pth/embeddings.npz"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "kind": "file",
+      "bytes": 39487998,
+      "sha256": "5719fc78c7b32fa4fd1537bf092235155bc92a9eb387da370b1eaabb1946eda6",
+      "mode": 420,
+      "disposition": "removed; provenance retained",
+      "former_backup_path": "embeddings/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ms_d_c.pth/embeddings.npz",
+      "kind": "file",
+      "bytes": 39487998,
+      "sha256": "c672249b9c8f651ca2be85ae21c3b1a90709b0f61058f44c7721e22041ed5952",
+      "mode": 420,
+      "disposition": "removed; provenance retained",
+      "former_backup_path": "embeddings/osnet_ms_d_c.pth/embeddings.npz"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "kind": "file",
+      "bytes": 39487998,
+      "sha256": "42d8c22a9c3daf894822d99a356824b7296234eb828afbb08d1aa92ea5e94b07",
+      "mode": 420,
+      "disposition": "removed; provenance retained",
+      "former_backup_path": "embeddings/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/embeddings.npz",
+      "kind": "file",
+      "bytes": 39487998,
+      "sha256": "74b64cbcae33e367fd08b02845c390cf137eab7645f57f613ab75bedff11dc48",
+      "mode": 420,
+      "disposition": "removed; provenance retained",
+      "former_backup_path": "embeddings/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/embeddings.npz"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/first-msmt17/msmt17-trained/embeddings.npz",
+      "sha256": "74b64cbcae33e367fd08b02845c390cf137eab7645f57f613ab75bedff11dc48",
+      "disposition": "removed duplicate; provenance retained"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_ms_d_c.pth/embeddings.npz",
+      "sha256": "65c62b4e0c2e0b4369e5d7e5491dfce03fdaea5bd6f52908f1e88a10682f52d3",
+      "disposition": "removed duplicate; provenance retained"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "sha256": "5719fc78c7b32fa4fd1537bf092235155bc92a9eb387da370b1eaabb1946eda6",
+      "disposition": "removed duplicate; provenance retained"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_ms_d_c.pth/embeddings.npz",
+      "sha256": "c672249b9c8f651ca2be85ae21c3b1a90709b0f61058f44c7721e22041ed5952",
+      "disposition": "removed duplicate; provenance retained"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_market1501_256x128_amsgrad_ep100_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter/embeddings.npz",
+      "sha256": "42d8c22a9c3daf894822d99a356824b7296234eb828afbb08d1aa92ea5e94b07",
+      "disposition": "removed duplicate; provenance retained"
+    },
+    {
+      "source_path": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project copy/results/market1501-osnet-benchmark/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter/embeddings.npz",
+      "sha256": "74b64cbcae33e367fd08b02845c390cf137eab7645f57f613ab75bedff11dc48",
+      "disposition": "removed duplicate; provenance retained"
+    }
+  ],
+  "retired_source_snapshots": {
+    "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered": "earlier-snapshots/01-initial",
+    "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-2026-12-01": "earlier-snapshots/02-alternate",
+    "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project-recovered-expanded": "earlier-snapshots/03-expanded"
+  }
+}

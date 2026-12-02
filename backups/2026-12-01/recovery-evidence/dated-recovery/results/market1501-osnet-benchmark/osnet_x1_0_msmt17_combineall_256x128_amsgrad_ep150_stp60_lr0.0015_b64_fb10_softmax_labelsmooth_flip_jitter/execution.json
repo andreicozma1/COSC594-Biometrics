@@ -1,0 +1,24 @@
+{
+  "checkpoint_name": "osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter",
+  "checkpoint": "/Users/acozma/checkpoints/osnet_x1_0_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth",
+  "checkpoint_sha256": "48df972f72887b95cf3b43b3a07c3a7d2398381aea0f9cae64a7ef11d512b727",
+  "architecture": "osnet_x1_0",
+  "distance": "squared_euclidean",
+  "schema_version": 2,
+  "state": "completed",
+  "stage": null,
+  "progress": null,
+  "started_utc": "2026-09-12T04:42:59.285450+00:00",
+  "updated_utc": "2026-09-12T04:45:45.017052+00:00",
+  "finished_utc": "2026-09-12T04:45:45.017052+00:00",
+  "timings_seconds": {
+    "load_checkpoint": 0.22979720798321068,
+    "extract_embeddings": 83.74934954103082,
+    "evaluate": 81.57224624999799,
+    "save_outputs": 0.024844124913215637,
+    "validate_outputs": 0.1556857090909034,
+    "total_before_completion": 165.7335791660007
+  },
+  "error": null,
+  "device": "mps"
+}

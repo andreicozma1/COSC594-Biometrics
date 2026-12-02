@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "files": {
+    "embeddings.npz": {
+      "bytes": 39487998,
+      "sha256": "c672249b9c8f651ca2be85ae21c3b1a90709b0f61058f44c7721e22041ed5952"
+    },
+    "metrics.json": {
+      "bytes": 224,
+      "sha256": "ff64c30915e9ac870f20eba145145086811d8f3961811b193cad050ea48466cf"
+    },
+    "per-query.json": {
+      "bytes": 476522,
+      "sha256": "5e0611470fe96a2c720886b3a7d1c8a217d602330b1e862a90484249ae2e4ae5"
+    }
+  },
+  "inputs": {
+    "config.json": {
+      "bytes": 2021,
+      "sha256": "cfaa0e7936611b8891a853c7bdf46b60c0e948cb256ee20340cdeff12f70d497"
+    },
+    "dataset.json": {
+      "bytes": 2040986,
+      "sha256": "3072e6d390717d4d62cce9edb97c24dcd10bedfa534fd7ecee39be1bfa66bbe5"
+    }
+  }
+}

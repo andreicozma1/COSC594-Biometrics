@@ -1,0 +1,10 @@
+{
+  "distance": "cosine",
+  "mAP": 0.4430274397404802,
+  "rank1": 0.7262470308788599,
+  "rank5": 0.8592636579572447,
+  "rank10": 0.9038004750593824,
+  "total_queries": 3368,
+  "valid_queries": 3368,
+  "skipped_queries": 0
+}

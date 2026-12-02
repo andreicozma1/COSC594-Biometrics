@@ -1,0 +1,91 @@
+{
+  "distance": "cosine",
+  "reranking": {
+    "method": "ca_jaccard",
+    "k1": 20,
+    "k2": 6,
+    "lambda_value": 0.3,
+    "camera_aware": {
+      "neighbors": "global",
+      "expansion": "camera_aware",
+      "k1_intra": 5,
+      "k1_inter": 20,
+      "k2_intra": 2,
+      "k2_inter": 4
+    }
+  },
+  "query_cameras": [
+    {
+      "camera": 1,
+      "total_queries": 668,
+      "valid_queries": 668,
+      "skipped_queries": 0,
+      "mAP": 0.9420251644302133,
+      "rank1": 0.9535928143712575,
+      "rank2": 0.968562874251497,
+      "rank3": 0.9715568862275449,
+      "rank5": 0.9745508982035929,
+      "rank10": 0.9820359281437125
+    },
+    {
+      "camera": 2,
+      "total_queries": 530,
+      "valid_queries": 530,
+      "skipped_queries": 0,
+      "mAP": 0.9549438331288992,
+      "rank1": 0.9754716981132076,
+      "rank2": 0.9886792452830189,
+      "rank3": 0.9905660377358491,
+      "rank5": 0.9924528301886792,
+      "rank10": 0.9943396226415094
+    },
+    {
+      "camera": 3,
+      "total_queries": 717,
+      "valid_queries": 717,
+      "skipped_queries": 0,
+      "mAP": 0.9590239375090843,
+      "rank1": 0.9874476987447699,
+      "rank2": 0.9916317991631799,
+      "rank3": 0.99302649930265,
+      "rank5": 0.99302649930265,
+      "rank10": 0.99721059972106
+    },
+    {
+      "camera": 4,
+      "total_queries": 248,
+      "valid_queries": 248,
+      "skipped_queries": 0,
+      "mAP": 0.8853362748588046,
+      "rank1": 0.9233870967741935,
+      "rank2": 0.9274193548387096,
+      "rank3": 0.9274193548387096,
+      "rank5": 0.9354838709677419,
+      "rank10": 0.9435483870967742
+    },
+    {
+      "camera": 5,
+      "total_queries": 622,
+      "valid_queries": 622,
+      "skipped_queries": 0,
+      "mAP": 0.936326618147546,
+      "rank1": 0.9581993569131833,
+      "rank2": 0.9726688102893891,
+      "rank3": 0.9726688102893891,
+      "rank5": 0.977491961414791,
+      "rank10": 0.9823151125401929
+    },
+    {
+      "camera": 6,
+      "total_queries": 583,
+      "valid_queries": 583,
+      "skipped_queries": 0,
+      "mAP": 0.9559625571541337,
+      "rank1": 0.9622641509433962,
+      "rank2": 0.9708404802744426,
+      "rank3": 0.9742710120068611,
+      "rank5": 0.9777015437392796,
+      "rank10": 0.9862778730703259
+    }
+  ]
+}

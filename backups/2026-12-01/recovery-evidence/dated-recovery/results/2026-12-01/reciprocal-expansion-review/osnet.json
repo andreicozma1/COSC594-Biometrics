@@ -1,0 +1,1787 @@
+{
+  "units": "score fractions",
+  "sources": {
+    "ordinary-off": {
+      "directory": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/global-off",
+      "metrics": {
+        "bytes": 574,
+        "sha256": "ace91c140ed484d9f9fb47197021132d20f7e89cb2a893dbf0d5faa11a455c85"
+      },
+      "per_query": {
+        "bytes": 445840,
+        "sha256": "a832be341249df993ecdfda9f3167ad3c008a8a2af8c4bc495e40bc96af2e4f1"
+      }
+    },
+    "ordinary-on": {
+      "directory": "docs/experiments/market1501-osnet-ca-jaccard/expansion",
+      "metrics": {
+        "bytes": 575,
+        "sha256": "fa2546dd73f56e2c089a2c21282c31e2ba1219b10e9caf07917ffeb2f8551f55"
+      },
+      "per_query": {
+        "bytes": 332972,
+        "sha256": "b0f2c8c8fdd9055667137d10ab6fa6240ac7c9f949735ef7e9b5437c262087a3"
+      }
+    },
+    "camera-off": {
+      "directory": "docs/experiments/market1501-osnet-ca-jaccard/both",
+      "metrics": {
+        "bytes": 581,
+        "sha256": "176a102ca7a78fb0c591ba79a036fde9a260f97b12cb8796e8feec8e9b601d07"
+      },
+      "per_query": {
+        "bytes": 333481,
+        "sha256": "8fad2c9d66e2754b3c6188f24af31c63db7f69ea0513a94c02f41743777a44f2"
+      }
+    },
+    "camera-on": {
+      "directory": "/Users/acozma/GitHub/COSC594-Biometrics/COSC594-Biometrics-Project/.codex/artifacts/2026-11-04/ca-jaccard-followups/augmentation-001/camera-on",
+      "metrics": {
+        "bytes": 581,
+        "sha256": "af7ec32d8f47f8868b0a36d620f40d3b5ddfe0b9a104b7eb61429297d801b8d8"
+      },
+      "per_query": {
+        "bytes": 443816,
+        "sha256": "6a81be19f814634e8cbd2c6bac681b9168e58a4ff8c4b385bbc73bfa8b5ffd8c"
+      }
+    }
+  },
+  "contrasts": {
+    "camera-minus-ordinary-off": {
+      "1": {
+        "queries": 668,
+        "identities": 668,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9209678549494072,
+              "lower": 0.9050140980816226,
+              "upper": 0.9346554954390106,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9234233931166614,
+              "lower": 0.9075576815432218,
+              "upper": 0.9368919704068217,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0024555381672542774,
+              "lower": -0.0007101709209040123,
+              "upper": 0.005014268019945973,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9356287425149701,
+              "lower": 0.9146706586826348,
+              "upper": 0.9520958083832335,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9356287425149701,
+              "lower": 0.9146706586826348,
+              "upper": 0.9520958083832335,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0,
+              "lower": -0.0074850299401197605,
+              "upper": 0.0074850299401197605,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 156,
+          "regressed": 89,
+          "unchanged": 423,
+          "mean_delta": 0.0024555381672542757,
+          "positive_contribution": 0.0066943397573916465,
+          "negative_contribution": -0.00423880159013737,
+          "quantiles": {
+            "minimum": -0.49312169312169307,
+            "p05": -0.01835784313725498,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03689560802399622,
+            "maximum": 0.2935474234090541
+          }
+        },
+        "first_match_changes": {
+          "improved": 18,
+          "regressed": 13,
+          "unchanged": 637,
+          "rank1_gained": 3,
+          "rank1_lost": 3
+        }
+      },
+      "2": {
+        "queries": 530,
+        "identities": 530,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9407994239166496,
+              "lower": 0.9263854421309505,
+              "upper": 0.9525112103008974,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9439237871482766,
+              "lower": 0.9298003729147553,
+              "upper": 0.9554404755745338,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0031243632316267844,
+              "lower": 0.0003745809966030161,
+              "upper": 0.006553431222419708,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9754716981132076,
+              "lower": 0.9584905660377359,
+              "upper": 0.9867924528301887,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9735849056603774,
+              "lower": 0.9566037735849058,
+              "upper": 0.9849056603773585,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0018867924528301887,
+              "lower": -0.011320754716981131,
+              "upper": 0.007547169811320755,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 111,
+          "regressed": 65,
+          "unchanged": 354,
+          "mean_delta": 0.0031243632316267827,
+          "positive_contribution": 0.007278174283995111,
+          "negative_contribution": -0.004153811052368329,
+          "quantiles": {
+            "minimum": -0.26666598600560865,
+            "p05": -0.021674073735229237,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.0393740433265748,
+            "maximum": 0.38757977411243866
+          }
+        },
+        "first_match_changes": {
+          "improved": 5,
+          "regressed": 7,
+          "unchanged": 518,
+          "rank1_gained": 3,
+          "rank1_lost": 4
+        }
+      },
+      "3": {
+        "queries": 717,
+        "identities": 717,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9462285025594259,
+              "lower": 0.9347620955245605,
+              "upper": 0.9552167272729176,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.948475843241569,
+              "lower": 0.9374330534744318,
+              "upper": 0.9573243132571527,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0022473406821432495,
+              "lower": 7.06442352532242e-05,
+              "upper": 0.004731874039025636,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9832635983263598,
+              "lower": 0.9721059972105998,
+              "upper": 0.9902370990237099,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9860529986052998,
+              "lower": 0.9748953974895398,
+              "upper": 0.99302649930265,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.002789400278940028,
+              "lower": -0.001394700139470014,
+              "upper": 0.009762900976290097,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 145,
+          "regressed": 110,
+          "unchanged": 462,
+          "mean_delta": 0.0022473406821432486,
+          "positive_contribution": 0.006097200878863198,
+          "negative_contribution": -0.0038498601967199494,
+          "quantiles": {
+            "minimum": -0.2591963314771306,
+            "p05": -0.024324549987380005,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03787734265877598,
+            "maximum": 0.36250000000000004
+          }
+        },
+        "first_match_changes": {
+          "improved": 4,
+          "regressed": 4,
+          "unchanged": 709,
+          "rank1_gained": 3,
+          "rank1_lost": 1
+        }
+      },
+      "4": {
+        "queries": 248,
+        "identities": 248,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.8660548018931581,
+              "lower": 0.8281841162165107,
+              "upper": 0.894785236965211,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.8656375912386846,
+              "lower": 0.8272766636579229,
+              "upper": 0.8946046092463644,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0004172106544733694,
+              "lower": -0.005538531671757544,
+              "upper": 0.0029889054058422257,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9314516129032258,
+              "lower": 0.8951612903225806,
+              "upper": 0.9596774193548387,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9193548387096774,
+              "lower": 0.8790322580645161,
+              "upper": 0.9475806451612904,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.012096774193548387,
+              "lower": -0.03225806451612903,
+              "upper": -0.004032258064516129,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 71,
+          "regressed": 55,
+          "unchanged": 122,
+          "mean_delta": -0.0004172106544733693,
+          "positive_contribution": 0.0061325850712828835,
+          "negative_contribution": -0.006549795725756253,
+          "quantiles": {
+            "minimum": -0.33333347523613643,
+            "p05": -0.04206073793153626,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0019762845849803368,
+            "p95": 0.039335967287100086,
+            "maximum": 0.1278656873182784
+          }
+        },
+        "first_match_changes": {
+          "improved": 5,
+          "regressed": 12,
+          "unchanged": 231,
+          "rank1_gained": 0,
+          "rank1_lost": 3
+        }
+      },
+      "5": {
+        "queries": 622,
+        "identities": 622,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9106537708982627,
+              "lower": 0.8927467444271124,
+              "upper": 0.9256806357422758,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9125864112124075,
+              "lower": 0.8947731137256051,
+              "upper": 0.9277338948653598,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.001932640314144828,
+              "lower": -0.0002444730409397882,
+              "upper": 0.004122080199365287,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9533762057877814,
+              "lower": 0.9340836012861736,
+              "upper": 0.967845659163987,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9501607717041801,
+              "lower": 0.9308681672025725,
+              "upper": 0.9662379421221865,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.003215434083601286,
+              "lower": -0.011254019292604502,
+              "upper": 0.003215434083601286,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 148,
+          "regressed": 106,
+          "unchanged": 368,
+          "mean_delta": 0.001932640314144827,
+          "positive_contribution": 0.006535688001586159,
+          "negative_contribution": -0.004603047687441331,
+          "quantiles": {
+            "minimum": -0.1909430438842204,
+            "p05": -0.02882013484175584,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.04233627719584672,
+            "maximum": 0.17163682277318637
+          }
+        },
+        "first_match_changes": {
+          "improved": 8,
+          "regressed": 15,
+          "unchanged": 599,
+          "rank1_gained": 2,
+          "rank1_lost": 4
+        }
+      },
+      "6": {
+        "queries": 583,
+        "identities": 583,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9295895947289019,
+              "lower": 0.9135574477810418,
+              "upper": 0.9431431624573536,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9318016673826905,
+              "lower": 0.9154931437638376,
+              "upper": 0.9452040515601583,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0022120726537887612,
+              "lower": -0.0023589364838210577,
+              "upper": 0.004830451916630727,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9433962264150944,
+              "lower": 0.9228130360205832,
+              "upper": 0.9605488850771869,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9468267581475128,
+              "lower": 0.9262435677530018,
+              "upper": 0.9622641509433962,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.003430531732418525,
+              "lower": -0.00686106346483705,
+              "upper": 0.0137221269296741,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 151,
+          "regressed": 69,
+          "unchanged": 363,
+          "mean_delta": 0.002212072653788758,
+          "positive_contribution": 0.006790412041750688,
+          "negative_contribution": -0.004578339387961928,
+          "quantiles": {
+            "minimum": -0.7063509724065065,
+            "p05": -0.016620144540946402,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0013892243692968376,
+            "p95": 0.03748303078137765,
+            "maximum": 0.2614463241436926
+          }
+        },
+        "first_match_changes": {
+          "improved": 13,
+          "regressed": 13,
+          "unchanged": 557,
+          "rank1_gained": 6,
+          "rank1_lost": 4
+        }
+      }
+    },
+    "camera-minus-ordinary-on": {
+      "1": {
+        "queries": 668,
+        "identities": 668,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9256154572680849,
+              "lower": 0.9098447199751103,
+              "upper": 0.9387477127993731,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9258359043115978,
+              "lower": 0.9100426012304603,
+              "upper": 0.9392154404029489,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0002204470435138554,
+              "lower": -0.002920544184778063,
+              "upper": 0.002869753195402243,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.938622754491018,
+              "lower": 0.9176646706586826,
+              "upper": 0.9550898203592815,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9341317365269461,
+              "lower": 0.9131736526946108,
+              "upper": 0.9505988023952096,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.004491017964071856,
+              "lower": -0.011976047904191617,
+              "upper": 0.0014970059880239522,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 132,
+          "regressed": 97,
+          "unchanged": 439,
+          "mean_delta": 0.0002204470435138564,
+          "positive_contribution": 0.005211399973698169,
+          "negative_contribution": -0.004990952930184314,
+          "quantiles": {
+            "minimum": -0.43416942534589587,
+            "p05": -0.02086733561809735,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.02551824016142996,
+            "maximum": 0.3175069733366719
+          }
+        },
+        "first_match_changes": {
+          "improved": 15,
+          "regressed": 13,
+          "unchanged": 640,
+          "rank1_gained": 1,
+          "rank1_lost": 4
+        }
+      },
+      "2": {
+        "queries": 530,
+        "identities": 530,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9431031916554085,
+              "lower": 0.9286044085265496,
+              "upper": 0.9549277427778724,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9437686262516153,
+              "lower": 0.9292860805353981,
+              "upper": 0.9552470860383716,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0006654345962064835,
+              "lower": -0.002904193228033668,
+              "upper": 0.0041318022414586035,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9754716981132076,
+              "lower": 0.9584905660377359,
+              "upper": 0.9867924528301887,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9716981132075472,
+              "lower": 0.9547169811320755,
+              "upper": 0.9830188679245283,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0037735849056603774,
+              "lower": -0.013207547169811321,
+              "upper": 0.0037735849056603774,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 91,
+          "regressed": 68,
+          "unchanged": 371,
+          "mean_delta": 0.0006654345962064833,
+          "positive_contribution": 0.006304417291071242,
+          "negative_contribution": -0.00563898269486476,
+          "quantiles": {
+            "minimum": -0.3917027417027418,
+            "p05": -0.030510204081632655,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03186515355109139,
+            "maximum": 0.344035015624438
+          }
+        },
+        "first_match_changes": {
+          "improved": 7,
+          "regressed": 6,
+          "unchanged": 517,
+          "rank1_gained": 2,
+          "rank1_lost": 4
+        }
+      },
+      "3": {
+        "queries": 717,
+        "identities": 717,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9494099895217765,
+              "lower": 0.938229276535322,
+              "upper": 0.9583409236109762,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9517329425276976,
+              "lower": 0.9411035076245204,
+              "upper": 0.9603183137446518,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0023229530059206446,
+              "lower": 0.0001011921660695765,
+              "upper": 0.005031920967695546,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9846582984658299,
+              "lower": 0.9735006973500697,
+              "upper": 0.99163179916318,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9860529986052998,
+              "lower": 0.9748953974895398,
+              "upper": 0.99302649930265,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.001394700139470014,
+              "lower": -0.002789400278940028,
+              "upper": 0.00697350069735007,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 128,
+          "regressed": 97,
+          "unchanged": 492,
+          "mean_delta": 0.002322953005920643,
+          "positive_contribution": 0.00595497886089968,
+          "negative_contribution": -0.003632025854979037,
+          "quantiles": {
+            "minimum": -0.25,
+            "p05": -0.021687451588552762,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.031199892291670372,
+            "maximum": 0.370343137254902
+          }
+        },
+        "first_match_changes": {
+          "improved": 3,
+          "regressed": 4,
+          "unchanged": 710,
+          "rank1_gained": 2,
+          "rank1_lost": 1
+        }
+      },
+      "4": {
+        "queries": 248,
+        "identities": 248,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.8706818508483382,
+              "lower": 0.8330555889954747,
+              "upper": 0.8991434834101732,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.869108614521208,
+              "lower": 0.8313108835196341,
+              "upper": 0.8978338466350166,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0015732363271305282,
+              "lower": -0.0067368628571197785,
+              "upper": 0.0019947666605720712,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9233870967741935,
+              "lower": 0.8830645161290323,
+              "upper": 0.9516129032258065,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9153225806451613,
+              "lower": 0.875,
+              "upper": 0.9435483870967742,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.008064516129032258,
+              "lower": -0.028225806451612906,
+              "upper": 0.004032258064516129,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 64,
+          "regressed": 56,
+          "unchanged": 128,
+          "mean_delta": -0.0015732363271305282,
+          "positive_contribution": 0.005329768400966195,
+          "negative_contribution": -0.0069030047280967234,
+          "quantiles": {
+            "minimum": -0.3333334955310705,
+            "p05": -0.041541431994218336,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.00142473118279568,
+            "p95": 0.03551398405871939,
+            "maximum": 0.12290695503811977
+          }
+        },
+        "first_match_changes": {
+          "improved": 6,
+          "regressed": 13,
+          "unchanged": 229,
+          "rank1_gained": 1,
+          "rank1_lost": 3
+        }
+      },
+      "5": {
+        "queries": 622,
+        "identities": 622,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.914717381982505,
+              "lower": 0.8967431885841706,
+              "upper": 0.9296596964887304,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9158284386634774,
+              "lower": 0.8981935414197105,
+              "upper": 0.9308906778999456,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0011110566809722322,
+              "lower": -0.0011832557349275193,
+              "upper": 0.0033897311694877485,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9501607717041801,
+              "lower": 0.9308681672025724,
+              "upper": 0.9662379421221865,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9501607717041801,
+              "lower": 0.9308681672025724,
+              "upper": 0.9662379421221865,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0,
+              "lower": -0.006430868167202572,
+              "upper": 0.006430868167202572,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 113,
+          "regressed": 106,
+          "unchanged": 403,
+          "mean_delta": 0.0011110566809722326,
+          "positive_contribution": 0.005585056051946174,
+          "negative_contribution": -0.004473999370973942,
+          "quantiles": {
+            "minimum": -0.29302641802641805,
+            "p05": -0.02576466757037051,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03431695290152404,
+            "maximum": 0.20843589961237002
+          }
+        },
+        "first_match_changes": {
+          "improved": 10,
+          "regressed": 14,
+          "unchanged": 598,
+          "rank1_gained": 2,
+          "rank1_lost": 2
+        }
+      },
+      "6": {
+        "queries": 583,
+        "identities": 583,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9352829607231053,
+              "lower": 0.9195159297026237,
+              "upper": 0.9484618308541988,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9356467658967788,
+              "lower": 0.9197812151844234,
+              "upper": 0.9486174722083014,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.00036380517367376887,
+              "lower": -0.003901801137311951,
+              "upper": 0.0030997658483387625,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9502572898799314,
+              "lower": 0.9296740994854202,
+              "upper": 0.9656946826758147,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9519725557461407,
+              "lower": 0.9313893653516295,
+              "upper": 0.967409948542024,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0017152658662092624,
+              "lower": -0.005145797598627788,
+              "upper": 0.010291595197255575,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 124,
+          "regressed": 76,
+          "unchanged": 383,
+          "mean_delta": 0.0003638051736737691,
+          "positive_contribution": 0.00555396114129641,
+          "negative_contribution": -0.005190155967622641,
+          "quantiles": {
+            "minimum": -0.6363287141779789,
+            "p05": -0.02208334318721731,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03187732105510495,
+            "maximum": 0.3090066795949148
+          }
+        },
+        "first_match_changes": {
+          "improved": 11,
+          "regressed": 15,
+          "unchanged": 557,
+          "rank1_gained": 3,
+          "rank1_lost": 2
+        }
+      }
+    },
+    "ordinary-augmentation": {
+      "1": {
+        "queries": 668,
+        "identities": 668,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9209678549494072,
+              "lower": 0.9050140980816226,
+              "upper": 0.9346554954390106,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9256154572680849,
+              "lower": 0.9098447199751103,
+              "upper": 0.9387477127993731,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.004647602318677093,
+              "lower": 0.0031059235483520786,
+              "upper": 0.007161513542307568,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9356287425149701,
+              "lower": 0.9146706586826348,
+              "upper": 0.9520958083832335,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.938622754491018,
+              "lower": 0.9176646706586826,
+              "upper": 0.9550898203592815,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0029940119760479044,
+              "lower": 0.0,
+              "upper": 0.010479041916167664,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 149,
+          "regressed": 71,
+          "unchanged": 448,
+          "mean_delta": 0.004647602318677094,
+          "positive_contribution": 0.0056724757010133235,
+          "negative_contribution": -0.0010248733823362288,
+          "quantiles": {
+            "minimum": -0.098015873015873,
+            "p05": -0.004233955346844736,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.022441594243580738,
+            "maximum": 0.39699456842997527
+          }
+        },
+        "first_match_changes": {
+          "improved": 12,
+          "regressed": 7,
+          "unchanged": 649,
+          "rank1_gained": 2,
+          "rank1_lost": 0
+        }
+      },
+      "2": {
+        "queries": 530,
+        "identities": 530,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9407994239166496,
+              "lower": 0.9263854421309505,
+              "upper": 0.9525112103008974,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9431031916554085,
+              "lower": 0.9286044085265496,
+              "upper": 0.9549277427778724,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0023037677387590656,
+              "lower": 0.0003040118759822007,
+              "upper": 0.004399258221005882,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9754716981132076,
+              "lower": 0.9584905660377359,
+              "upper": 0.9867924528301887,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9754716981132076,
+              "lower": 0.9584905660377359,
+              "upper": 0.9867924528301887,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0,
+              "lower": -0.005660377358490566,
+              "upper": 0.005660377358490566,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 107,
+          "regressed": 49,
+          "unchanged": 374,
+          "mean_delta": 0.0023037677387590665,
+          "positive_contribution": 0.004659439973484562,
+          "negative_contribution": -0.0023556722347254956,
+          "quantiles": {
+            "minimum": -0.20756688698711667,
+            "p05": -0.005715264959770785,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.026116637050532632,
+            "maximum": 0.2623274646067272
+          }
+        },
+        "first_match_changes": {
+          "improved": 3,
+          "regressed": 7,
+          "unchanged": 520,
+          "rank1_gained": 1,
+          "rank1_lost": 1
+        }
+      },
+      "3": {
+        "queries": 717,
+        "identities": 717,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9462285025594259,
+              "lower": 0.9347620955245605,
+              "upper": 0.9552167272729176,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9494099895217765,
+              "lower": 0.938229276535322,
+              "upper": 0.9583409236109762,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0031814869623507697,
+              "lower": 0.0014380621230521348,
+              "upper": 0.0053108574980466625,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9832635983263598,
+              "lower": 0.9721059972105998,
+              "upper": 0.9902370990237099,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9846582984658299,
+              "lower": 0.9735006973500697,
+              "upper": 0.99163179916318,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.001394700139470014,
+              "lower": -0.002789400278940028,
+              "upper": 0.00697350069735007,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 155,
+          "regressed": 75,
+          "unchanged": 487,
+          "mean_delta": 0.0031814869623507723,
+          "positive_contribution": 0.005418286675773247,
+          "negative_contribution": -0.002236799713422475,
+          "quantiles": {
+            "minimum": -0.18444055944055948,
+            "p05": -0.006472742943331065,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.027493690374519167,
+            "maximum": 0.35307953072288784
+          }
+        },
+        "first_match_changes": {
+          "improved": 3,
+          "regressed": 4,
+          "unchanged": 710,
+          "rank1_gained": 2,
+          "rank1_lost": 1
+        }
+      },
+      "4": {
+        "queries": 248,
+        "identities": 248,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.8660548018931581,
+              "lower": 0.8281841162165107,
+              "upper": 0.894785236965211,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.8706818508483382,
+              "lower": 0.8330555889954747,
+              "upper": 0.8991434834101732,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.004627048955180448,
+              "lower": 0.001960273387755627,
+              "upper": 0.008904701002354319,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9314516129032258,
+              "lower": 0.8951612903225806,
+              "upper": 0.9596774193548387,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9233870967741935,
+              "lower": 0.8830645161290323,
+              "upper": 0.9516129032258065,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.008064516129032258,
+              "lower": -0.028225806451612902,
+              "upper": 0.0,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 70,
+          "regressed": 42,
+          "unchanged": 136,
+          "mean_delta": 0.004627048955180444,
+          "positive_contribution": 0.006651595755663493,
+          "negative_contribution": -0.002024546800483049,
+          "quantiles": {
+            "minimum": -0.11613095238095245,
+            "p05": -0.010503130127112442,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.001580193163238236,
+            "p95": 0.03008990585334581,
+            "maximum": 0.2886136845555691
+          }
+        },
+        "first_match_changes": {
+          "improved": 2,
+          "regressed": 14,
+          "unchanged": 232,
+          "rank1_gained": 0,
+          "rank1_lost": 2
+        }
+      },
+      "5": {
+        "queries": 622,
+        "identities": 622,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9106537708982627,
+              "lower": 0.8927467444271124,
+              "upper": 0.9256806357422758,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.914717381982505,
+              "lower": 0.8967431885841706,
+              "upper": 0.9296596964887304,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.004063611084242803,
+              "lower": 0.002232034067399787,
+              "upper": 0.0059329127012801245,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9533762057877814,
+              "lower": 0.9340836012861736,
+              "upper": 0.967845659163987,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9501607717041801,
+              "lower": 0.9308681672025724,
+              "upper": 0.9662379421221865,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.003215434083601286,
+              "lower": -0.011254019292604504,
+              "upper": 0.0,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 145,
+          "regressed": 65,
+          "unchanged": 412,
+          "mean_delta": 0.004063611084242805,
+          "positive_contribution": 0.0058665283101234375,
+          "negative_contribution": -0.0018029172258806326,
+          "quantiles": {
+            "minimum": -0.2475932248529502,
+            "p05": -0.005047909362239977,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03820778608116269,
+            "maximum": 0.21140276785766043
+          }
+        },
+        "first_match_changes": {
+          "improved": 6,
+          "regressed": 11,
+          "unchanged": 605,
+          "rank1_gained": 0,
+          "rank1_lost": 2
+        }
+      },
+      "6": {
+        "queries": 583,
+        "identities": 583,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9295895947289019,
+              "lower": 0.9135574477810418,
+              "upper": 0.9431431624573536,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9352829607231053,
+              "lower": 0.9195159297026237,
+              "upper": 0.9484618308541988,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.005693365994203328,
+              "lower": 0.003741780694839055,
+              "upper": 0.009147118927743728,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9433962264150944,
+              "lower": 0.9228130360205832,
+              "upper": 0.9605488850771869,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9502572898799314,
+              "lower": 0.9296740994854202,
+              "upper": 0.9656946826758147,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.00686106346483705,
+              "lower": 0.0,
+              "upper": 0.017152658662092625,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 140,
+          "regressed": 50,
+          "unchanged": 393,
+          "mean_delta": 0.005693365994203327,
+          "positive_contribution": 0.0069719991831600535,
+          "negative_contribution": -0.001278633188956725,
+          "quantiles": {
+            "minimum": -0.1001734026944111,
+            "p05": -0.004985552962866946,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.03097305472305481,
+            "maximum": 0.41954776454776443
+          }
+        },
+        "first_match_changes": {
+          "improved": 13,
+          "regressed": 11,
+          "unchanged": 559,
+          "rank1_gained": 5,
+          "rank1_lost": 1
+        }
+      }
+    },
+    "camera-augmentation": {
+      "1": {
+        "queries": 668,
+        "identities": 668,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9234233931166614,
+              "lower": 0.9075576815432218,
+              "upper": 0.9368919704068217,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9258359043115978,
+              "lower": 0.9100426012304603,
+              "upper": 0.9392154404029489,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.002412511194936676,
+              "lower": 0.0008187215615287457,
+              "upper": 0.004375321931872402,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9356287425149701,
+              "lower": 0.9146706586826348,
+              "upper": 0.9520958083832335,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9341317365269461,
+              "lower": 0.9131736526946108,
+              "upper": 0.9505988023952096,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0014970059880239522,
+              "lower": -0.008982035928143712,
+              "upper": 0.0,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 127,
+          "regressed": 66,
+          "unchanged": 475,
+          "mean_delta": 0.0024125111949366753,
+          "positive_contribution": 0.004502889763628236,
+          "negative_contribution": -0.0020903785686915612,
+          "quantiles": {
+            "minimum": -0.15281986531986524,
+            "p05": -0.009087632442391084,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.022313744787894323,
+            "maximum": 0.27263035793120594
+          }
+        },
+        "first_match_changes": {
+          "improved": 6,
+          "regressed": 12,
+          "unchanged": 650,
+          "rank1_gained": 0,
+          "rank1_lost": 1
+        }
+      },
+      "2": {
+        "queries": 530,
+        "identities": 530,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9439237871482766,
+              "lower": 0.9298003729147553,
+              "upper": 0.9554404755745338,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9437686262516153,
+              "lower": 0.9292860805353981,
+              "upper": 0.9552470860383716,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0001551608966612329,
+              "lower": -0.002806823254306458,
+              "upper": 0.0018138000509497008,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9735849056603774,
+              "lower": 0.9566037735849058,
+              "upper": 0.9849056603773585,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9716981132075472,
+              "lower": 0.9547169811320755,
+              "upper": 0.9830188679245283,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.0018867924528301887,
+              "lower": -0.009433962264150943,
+              "upper": 0.0037735849056603774,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 97,
+          "regressed": 51,
+          "unchanged": 382,
+          "mean_delta": -0.000155160896661233,
+          "positive_contribution": 0.003418324044568725,
+          "negative_contribution": -0.003573484941229957,
+          "quantiles": {
+            "minimum": -0.2889249639249639,
+            "p05": -0.006683830764251758,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.023620739661411073,
+            "maximum": 0.17231934731934728
+          }
+        },
+        "first_match_changes": {
+          "improved": 3,
+          "regressed": 6,
+          "unchanged": 521,
+          "rank1_gained": 1,
+          "rank1_lost": 2
+        }
+      },
+      "3": {
+        "queries": 717,
+        "identities": 717,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.948475843241569,
+              "lower": 0.9374330534744318,
+              "upper": 0.9573243132571527,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9517329425276976,
+              "lower": 0.9411035076245204,
+              "upper": 0.9603183137446518,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.003257099286128166,
+              "lower": 0.0018892011274510192,
+              "upper": 0.004985389555816823,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9860529986052998,
+              "lower": 0.9748953974895398,
+              "upper": 0.99302649930265,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9860529986052998,
+              "lower": 0.9748953974895398,
+              "upper": 0.99302649930265,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "status": "constant_across_observed_identities"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 140,
+          "regressed": 71,
+          "unchanged": 506,
+          "mean_delta": 0.0032570992861281653,
+          "positive_contribution": 0.0048593324683005425,
+          "negative_contribution": -0.0016022331821723766,
+          "quantiles": {
+            "minimum": -0.0805555555555556,
+            "p05": -0.006524580846831563,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.028537520271266388,
+            "maximum": 0.2125473281449196
+          }
+        },
+        "first_match_changes": {
+          "improved": 1,
+          "regressed": 4,
+          "unchanged": 712,
+          "rank1_gained": 0,
+          "rank1_lost": 0
+        }
+      },
+      "4": {
+        "queries": 248,
+        "identities": 248,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.8656375912386846,
+              "lower": 0.8272766636579229,
+              "upper": 0.8946046092463644,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.869108614521208,
+              "lower": 0.8313108835196341,
+              "upper": 0.8978338466350166,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0034710232825232857,
+              "lower": 0.00027868639685337947,
+              "upper": 0.007799991738607137,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9193548387096774,
+              "lower": 0.8790322580645161,
+              "upper": 0.9475806451612904,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9153225806451613,
+              "lower": 0.875,
+              "upper": 0.9435483870967742,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": -0.004032258064516129,
+              "lower": -0.020161290322580645,
+              "upper": 0.008064516129032258,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 64,
+          "regressed": 38,
+          "unchanged": 146,
+          "mean_delta": 0.0034710232825232853,
+          "positive_contribution": 0.005857906530499014,
+          "negative_contribution": -0.0023868832479757287,
+          "quantiles": {
+            "minimum": -0.20833333333333337,
+            "p05": -0.014298664121524935,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0005482037178255739,
+            "p95": 0.023624152559574525,
+            "maximum": 0.26766800451010986
+          }
+        },
+        "first_match_changes": {
+          "improved": 3,
+          "regressed": 15,
+          "unchanged": 230,
+          "rank1_gained": 1,
+          "rank1_lost": 2
+        }
+      },
+      "5": {
+        "queries": 622,
+        "identities": 622,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9125864112124075,
+              "lower": 0.8947731137256051,
+              "upper": 0.9277338948653598,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9158284386634774,
+              "lower": 0.8981935414197105,
+              "upper": 0.9308906778999456,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.003242027451070209,
+              "lower": 0.0015727803644580488,
+              "upper": 0.005156781490853664,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9501607717041801,
+              "lower": 0.9308681672025725,
+              "upper": 0.9662379421221865,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9501607717041801,
+              "lower": 0.9308681672025724,
+              "upper": 0.9662379421221865,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0,
+              "lower": -0.006430868167202572,
+              "upper": 0.006430868167202572,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 130,
+          "regressed": 82,
+          "unchanged": 410,
+          "mean_delta": 0.003242027451070211,
+          "positive_contribution": 0.005228813034681794,
+          "negative_contribution": -0.0019867855836115823,
+          "quantiles": {
+            "minimum": -0.17040737040737042,
+            "p05": -0.007933490524928937,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.029972405816628158,
+            "maximum": 0.19822159445024723
+          }
+        },
+        "first_match_changes": {
+          "improved": 7,
+          "regressed": 14,
+          "unchanged": 601,
+          "rank1_gained": 2,
+          "rank1_lost": 2
+        }
+      },
+      "6": {
+        "queries": 583,
+        "identities": 583,
+        "metrics": {
+          "mAP": {
+            "metric": "mAP",
+            "reference": {
+              "estimate": 0.9318016673826905,
+              "lower": 0.9154931437638376,
+              "upper": 0.9452040515601583,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9356467658967788,
+              "lower": 0.9197812151844234,
+              "upper": 0.9486174722083014,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.0038450985140883374,
+              "lower": 0.0022368208660626327,
+              "upper": 0.006089685234999084,
+              "status": "estimated"
+            }
+          },
+          "rank1": {
+            "metric": "rank1",
+            "reference": {
+              "estimate": 0.9468267581475128,
+              "lower": 0.9262435677530018,
+              "upper": 0.9622641509433962,
+              "status": "estimated"
+            },
+            "candidate": {
+              "estimate": 0.9519725557461407,
+              "lower": 0.9313893653516295,
+              "upper": 0.967409948542024,
+              "status": "estimated"
+            },
+            "difference": {
+              "estimate": 0.005145797598627788,
+              "lower": -0.0017152658662092624,
+              "upper": 0.0137221269296741,
+              "status": "estimated"
+            }
+          }
+        },
+        "ap_changes": {
+          "improved": 109,
+          "regressed": 49,
+          "unchanged": 425,
+          "mean_delta": 0.0038450985140883374,
+          "positive_contribution": 0.005274216094618966,
+          "negative_contribution": -0.0014291175805306287,
+          "quantiles": {
+            "minimum": -0.10148809523809521,
+            "p05": -0.0034195219272481585,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p95": 0.022511330669216987,
+            "maximum": 0.21654105154105158
+          }
+        },
+        "first_match_changes": {
+          "improved": 13,
+          "regressed": 5,
+          "unchanged": 565,
+          "rank1_gained": 4,
+          "rank1_lost": 1
+        }
+      }
+    }
+  }
+}
